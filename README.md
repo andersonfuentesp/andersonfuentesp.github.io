@@ -15,7 +15,7 @@ npm run preview  # previsualizar el build
 ## Estructura
 
 ```
-public/                  Recursos estáticos (foto, CV en PDF, favicon)
+public/                  Recursos estáticos (foto, logos, favicon)
 src/
   data/
     profile.ts           Contenido bilingüe (experiencia, skills, etc.) — fuente única
@@ -44,7 +44,7 @@ Casi todo el contenido vive en [`src/data/profile.ts`](src/data/profile.ts).
 Editar ahí actualiza ambos idiomas y todas las páginas.
 
 - **Foto de perfil:** `public/anderson-fuentes.jpg`
-- **CV descargable:** `public/cv-anderson-fuentes.pdf`
+- **CV digital:** página `/cv/` generada desde los mismos datos, con opción de imprimir/descargar como PDF desde el navegador
 
 ## Despliegue
 
