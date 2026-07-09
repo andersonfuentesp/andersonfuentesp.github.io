@@ -34,7 +34,6 @@ export const contact = {
   email: 'andersonfuent@gmail.com',
   linkedin: 'https://www.linkedin.com/in/andersonfuentes',
   github: 'https://github.com/andersonfuentesp',
-  cv: '/cv-anderson-fuentes.pdf',
   photo: '/anderson-fuentes.jpg',
 };
 
