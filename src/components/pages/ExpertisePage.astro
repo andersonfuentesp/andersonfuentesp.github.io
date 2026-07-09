@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../PageIntro.astro';
+import Skills from '../Skills.astro';
+import type { Lang } from '../../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const meta = {
+  es: {
+    title: 'Expertise — Anderson Fuentes',
+    description: 'Áreas de expertise técnico y de gestión: arquitecturas backend, datos, automatización (RPA), cloud/DevOps y seguridad.',
+    kicker: 'Expertise',
+    heading: 'Áreas de especialización',
+    lead: 'Un perfil híbrido técnico-funcional que combina arquitectura de software, ingeniería de datos, automatización inteligente y prácticas de seguridad y gestión.',
+  },
+  en: {
+    title: 'Expertise — Anderson Fuentes',
+    description: 'Technical and management areas of expertise: backend architectures, data, automation (RPA), cloud/DevOps and security.',
+    kicker: 'Expertise',
+    heading: 'Areas of specialization',
+    lead: 'A hybrid technical-functional profile combining software architecture, data engineering, intelligent automation and security & management practices.',
+  },
+} as const;
+---
+
+<Base lang={lang} routeId="expertise" title={meta[lang].title} description={meta[lang].description}>
+  <PageIntro kicker={meta[lang].kicker} title={meta[lang].heading} lead={meta[lang].lead} />
+  <Skills lang={lang} />
+</Base>

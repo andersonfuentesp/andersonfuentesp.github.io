@@ -1,0 +1,201 @@
+@import 'tailwindcss';
+
+/* ===== Tema ejecutivo / editorial ===== */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+
+  /* Neutros cálidos tipo papel */
+  --color-paper: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-surface-2: #fbfaf7;
+
+  /* Tinta y azul marino corporativo */
+  --color-ink: #16181d;
+  --color-navy: #1a2740;
+  --color-navy-700: #26365a;
+  --color-slate: #55606f;
+  --color-slate-light: #7c8592;
+
+  /* Hairlines */
+  --color-hairline: #e6e2d8;
+  --color-hairline-2: #d9d4c7;
+
+  /* Acento brass sobrio */
+  --color-brass: #9a7b43;
+  --color-brass-light: #b79361;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-slate);
+  font-family: var(--font-sans);
+  font-feature-settings: 'kern', 'liga';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Encabezados serif con tracking ajustado */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-navy);
+  line-height: 1.05;
+}
+
+/* Kicker / etiqueta de sección */
+.kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+/* Regla superior fina para secciones */
+.rule {
+  height: 1px;
+  background: var(--color-hairline-2);
+}
+
+/* Selección */
+::selection {
+  background: rgba(26, 39, 64, 0.12);
+  color: var(--color-navy);
+}
+
+/* Scrollbar sobrio */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc9bb;
+  border: 3px solid var(--color-paper);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brass-light);
+}
+
+/* Aparición sutil al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===== Animación de entrada ejecutiva (hero) ===== */
+@keyframes heroUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-enter {
+  opacity: 0;
+  animation: heroUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hero-underline {
+  position: relative;
+}
+.hero-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  background: linear-gradient(to right, var(--color-brass), var(--color-brass-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: drawLine 0.9s 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    opacity: 1;
+    animation: none;
+  }
+  .hero-underline::after {
+    transform: scaleX(1);
+    animation: none;
+  }
+}
+
+/* Enlaces de navegación con subrayado brass */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+  color: var(--color-slate);
+  transition: color 0.2s ease;
+}
+.nav-link:hover {
+  color: var(--color-navy);
+}
+.nav-link[aria-current='page'] {
+  color: var(--color-navy);
+}
+.nav-link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background: var(--color-brass);
+}
+
+/* Enlace de texto con subrayado animado */
+.link-underline {
+  background-image: linear-gradient(var(--color-brass), var(--color-brass));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  transition: background-size 0.3s ease;
+  padding-bottom: 1px;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}

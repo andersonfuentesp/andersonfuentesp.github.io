@@ -1,0 +1,303 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  hero,
+  contact,
+  about,
+  experience,
+  skillGroups,
+  certifications,
+  education,
+  languages,
+  leadership,
+  type Lang,
+} from '../../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const meta = {
+  es: {
+    title: 'Currículum — Anderson Fuentes',
+    description: 'Currículum profesional de Anderson Fuentes, Senior Backend Engineer.',
+  },
+  en: {
+    title: 'Résumé — Anderson Fuentes',
+    description: 'Professional résumé of Anderson Fuentes, Senior Backend Engineer.',
+  },
+}[lang];
+
+const t = {
+  es: {
+    label: 'Currículum',
+    download: 'Descargar PDF',
+    downloadHint: 'Se abrirá el diálogo de impresión — elige “Guardar como PDF”',
+    print: 'Imprimir',
+    profile: 'Perfil profesional',
+    experience: 'Experiencia profesional',
+    education: 'Formación académica',
+    certifications: 'Certificaciones',
+    skills: 'Competencias clave',
+    languages: 'Idiomas',
+    leadership: 'Liderazgo y voluntariado',
+  },
+  en: {
+    label: 'Résumé',
+    download: 'Download PDF',
+    downloadHint: 'The print dialog will open — choose “Save as PDF”',
+    print: 'Print',
+    profile: 'Professional profile',
+    experience: 'Professional experience',
+    education: 'Education',
+    certifications: 'Certifications',
+    skills: 'Core competencies',
+    languages: 'Languages',
+    leadership: 'Leadership & volunteering',
+  },
+}[lang];
+---
+
+<Base lang={lang} routeId="cv" title={meta.title} description={meta.description}>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <!-- Barra de acciones (oculta al imprimir) -->
+    <div class="cv-actions mb-6 flex items-center justify-between gap-3">
+      <span class="kicker">{t.label}</span>
+      <div class="flex items-center gap-3">
+        <button id="cv-print" type="button" class="inline-flex items-center gap-2 border border-hairline-2 px-4 py-2 text-sm font-medium text-navy transition hover:border-brass">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4v-6a2 2 0 012-2h12a2 2 0 012 2v6h-2M6 14h12v6H6z" /></svg>
+          {t.print}
+        </button>
+        <button id="cv-download" type="button" title={t.downloadHint} class="inline-flex items-center gap-2 bg-navy px-4 py-2 text-sm font-medium text-paper transition hover:bg-navy-700">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" /></svg>
+          {t.download}
+        </button>
+      </div>
+    </div>
+
+    <!-- Hoja de CV (lineal, tipo ATS) -->
+    <article class="cv-sheet border border-hairline-2 bg-white px-8 py-9 shadow-[0_30px_80px_-40px_rgba(26,39,64,0.4)] sm:px-12 sm:py-11">
+      <!-- Encabezado -->
+      <header class="border-b border-hairline pb-6 text-center">
+        <h1 class="font-serif text-3xl leading-none text-navy sm:text-[40px]">{hero.name}</h1>
+        <p class="mt-2.5 text-sm font-semibold uppercase tracking-[0.18em] text-brass">{hero.title[lang]}</p>
+        <ul class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12.5px] text-slate">
+          <li>{contact.location[lang]}</li>
+          <li class="text-hairline-2">|</li>
+          <li><a href={`mailto:${contact.email}`} class="hover:text-navy">{contact.email}</a></li>
+          <li class="text-hairline-2">|</li>
+          <li><a href={contact.linkedin} target="_blank" rel="noopener" class="hover:text-navy">linkedin.com/in/andersonfuentes</a></li>
+          <li class="text-hairline-2">|</li>
+          <li>{hero.credentials.role[lang]} · {hero.credentials.cip}</li>
+        </ul>
+      </header>
+
+      <!-- Perfil -->
+      <section class="cv-section">
+        <h2 class="cv-h2">{t.profile}</h2>
+        <div class="space-y-2.5 text-[13px] leading-relaxed text-slate">
+          {about.paragraphs[lang].map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+
+      <!-- Experiencia -->
+      <section class="cv-section">
+        <h2 class="cv-h2">{t.experience}</h2>
+        <div class="space-y-6">
+          {
+            experience.map((job) => (
+              <div class="cv-item">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 class="text-[14px] font-semibold text-ink">{job.role[lang]}</h3>
+                  <span class="text-[11.5px] font-semibold uppercase tracking-wider text-brass">{job.period[lang]}</span>
+                </div>
+                <p class="mt-0.5 text-[13px] italic text-slate">
+                  <span class="font-medium not-italic text-navy">{job.company}</span> — {job.context[lang]}
+                </p>
+                <ul class="mt-2.5 space-y-1.5">
+                  {job.highlights[lang].map((h) => (
+                    <li class="flex gap-2.5 text-[12.5px] leading-relaxed text-slate">
+                      <span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-brass" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-2 text-[11.5px] text-slate-light">{job.stack.join(' · ')}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Formación -->
+      <section class="cv-section">
+        <h2 class="cv-h2">{t.education}</h2>
+        <div class="space-y-3">
+          {
+            education.map((ed) => (
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 class="text-[13.5px] font-semibold text-ink">{ed.title[lang]}</h3>
+                  <span class="text-[11.5px] font-semibold uppercase tracking-wider text-brass">{ed.period}</span>
+                </div>
+                <p class="text-[12.5px] text-navy">{ed.org}</p>
+                {ed.lines && (
+                  <p class="mt-0.5 text-[12px] text-slate">{ed.lines[lang].join(' · ')}</p>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Certificaciones -->
+      <section class="cv-section">
+        <h2 class="cv-h2">{t.certifications}</h2>
+        <ul class="space-y-2">
+          {
+            certifications.map((c) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-x-4 text-[12.5px]">
+                <span class="text-ink">
+                  <span class="font-medium">{c.name}</span>
+                  <span class="text-slate"> — {c.issuer}</span>
+                </span>
+                <span class="text-[11.5px] font-semibold text-brass">{c.year}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Competencias -->
+      <section class="cv-section">
+        <h2 class="cv-h2">{t.skills}</h2>
+        <div class="space-y-2">
+          {
+            skillGroups.map((g) => (
+              <p class="text-[12.5px] leading-relaxed text-slate">
+                <span class="font-semibold text-navy">{g.title[lang]}:</span> {g.items.join(' · ')}
+              </p>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Idiomas -->
+      <section class="cv-section">
+        <h2 class="cv-h2">{t.languages}</h2>
+        <p class="text-[12.5px] text-slate">
+          {
+            languages.map((l, i) => (
+              <>
+                {i > 0 && <span class="text-hairline-2"> · </span>}
+                <span class="font-medium text-ink">{l.name[lang]}</span> ({l.level[lang]})
+              </>
+            ))
+          }
+        </p>
+      </section>
+
+      <!-- Liderazgo -->
+      <section class="cv-section">
+        <h2 class="cv-h2">{t.leadership}</h2>
+        <ul class="space-y-1.5">
+          {
+            leadership.items.map((it) => (
+              <li class="text-[12.5px] text-slate">
+                <span class="font-medium text-ink">{it.role[lang]}</span> — {it.org[lang]}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style is:global>
+  .cv-section {
+    padding-top: 1.5rem;
+  }
+  .cv-h2 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-brass);
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  @media print {
+    /* Oculta el chrome del sitio */
+    header,
+    footer,
+    .cv-actions {
+      display: none !important;
+    }
+    html,
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+    }
+    main {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    /* Contenedor externo del CV a ancho completo */
+    main > div {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .cv-sheet {
+      max-width: 100% !important;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    /* Fidelidad de color: acentos brass y bordes */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .cv-section {
+      padding-top: 1.1rem !important;
+    }
+    .cv-item {
+      break-inside: avoid;
+    }
+    .cv-h2,
+    h1,
+    h3 {
+      break-after: avoid;
+    }
+    a {
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+  }
+</style>
+
+<script>
+  const printCv = () => {
+    const prev = document.title;
+    document.title = 'CV - Anderson Fuentes';
+    const restore = () => {
+      document.title = prev;
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    window.print();
+  };
+  document.getElementById('cv-print')?.addEventListener('click', printCv);
+  document.getElementById('cv-download')?.addEventListener('click', printCv);
+</script>

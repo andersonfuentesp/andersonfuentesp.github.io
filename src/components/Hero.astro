@@ -1,0 +1,88 @@
+---
+import { hero, contact, type Lang } from '../data/profile';
+import { routeById } from '../data/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const portfolioHref = routeById('portfolio').path[lang];
+const cvHref = routeById('cv').path[lang];
+const subtitleParts = hero.subtitle[lang].split(' · ');
+---
+
+<section class="mx-auto max-w-5xl px-6 pb-16 pt-14 sm:px-8 sm:pb-24 sm:pt-20">
+  <div class="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
+    <!-- Texto -->
+    <div class="order-2 md:order-1">
+      <p class="kicker hero-enter hero-underline mb-6 inline-block" style="animation-delay:.05s">{hero.title[lang]}</p>
+      <h1 class="display hero-enter mt-1 text-[2.7rem] leading-[1.02] sm:text-6xl" style="animation-delay:.15s">
+        Anderson<br />Fuentes
+      </h1>
+      <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] font-semibold uppercase tracking-[0.13em] text-navy sm:text-sm">
+        {
+          subtitleParts.map((part, i) => (
+            <>
+              {i > 0 && <span class="hero-enter text-brass" style={`animation-delay:${0.55 + i * 0.18}s`}>·</span>}
+              <span class="hero-enter" style={`animation-delay:${0.65 + i * 0.18}s`}>{part}</span>
+            </>
+          ))
+        }
+      </p>
+      <p class="hero-enter mt-6 max-w-xl text-[15px] leading-relaxed text-slate sm:text-base" style="animation-delay:1.2s">
+        {hero.tagline[lang]}
+      </p>
+
+      <div class="hero-enter mt-8 flex flex-wrap items-center gap-x-6 gap-y-4" style="animation-delay:1.35s">
+        <a
+          href={portfolioHref}
+          class="group inline-flex items-center gap-2 bg-navy px-6 py-3 text-sm font-medium text-paper transition hover:bg-navy-700"
+        >
+          {hero.ctaPrimary[lang]}
+          <span class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+        </a>
+        <a href={cvHref} class="link-underline text-sm font-medium text-navy">
+          {hero.ctaSecondary[lang]} &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Foto -->
+    <div class="reveal order-1 mx-auto w-full max-w-[248px] md:order-2">
+      <div class="relative">
+        <div class="absolute -right-2.5 -top-2.5 h-full w-full border border-brass/40"></div>
+        <img
+          src={contact.photo}
+          alt="Anderson Fuentes"
+          width="400"
+          height="400"
+          class="relative w-full object-cover shadow-[0_18px_44px_-22px_rgba(26,39,64,0.4)] grayscale-[15%]"
+        />
+      </div>
+
+      <div class="mt-6 space-y-3 border-t border-hairline pt-5">
+        <div class="flex items-center gap-3">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-hairline-2 text-brass">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z" />
+              <circle cx="12" cy="10" r="2.4" />
+            </svg>
+          </span>
+          <span class="text-sm text-slate">{hero.credentials.location[lang]}</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-hairline-2 text-brass">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6 2a8.5 8.5 0 11-17 0 8.5 8.5 0 0117 0z" />
+            </svg>
+          </span>
+          <span class="flex flex-wrap items-baseline gap-x-2 text-sm text-slate">
+            {hero.credentials.role[lang]}
+            <span class="text-hairline-2">·</span>
+            <span class="font-serif text-brass">{hero.credentials.cip}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

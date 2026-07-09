@@ -1,0 +1,160 @@
+---
+import { projects, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Región derivada del país (para los filtros).
+const regionOf = (countryEs: string): 'mx' | 'pe' | 'ca' =>
+  countryEs.includes('México') ? 'mx' : countryEs.includes('Perú') ? 'pe' : 'ca';
+
+const items = projects.map((p) => ({ ...p, region: regionOf(p.country.es) }));
+
+const filterDefs: { key: string; label: Record<Lang, string> }[] = [
+  { key: 'all', label: { es: 'Todos', en: 'All' } },
+  { key: 'pe', label: { es: 'Perú', en: 'Peru' } },
+  { key: 'mx', label: { es: 'México', en: 'Mexico' } },
+  { key: 'ca', label: { es: 'Centroamérica', en: 'Central America' } },
+];
+const count = (k: string) => (k === 'all' ? items.length : items.filter((p) => p.region === k).length);
+const filters = filterDefs.filter((f) => count(f.key) > 0);
+---
+
+<section class="mx-auto max-w-5xl px-6 py-12 sm:px-8 sm:py-16">
+  <!-- Filtro ejecutivo por región -->
+  <div class="reveal mb-10 flex flex-wrap items-center gap-2.5" role="group" aria-label={lang === 'es' ? 'Filtrar por región' : 'Filter by region'}>
+    <span class="mr-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-light">{lang === 'es' ? 'Región' : 'Region'}</span>
+    {
+      filters.map((f, i) => (
+        <button type="button" class:list={['pf-filter', { 'is-active': i === 0 }]} data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {f.label[lang]}
+          <span class="pf-count">{count(f.key)}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div id="pf-grid" class="grid gap-x-7 gap-y-8 sm:grid-cols-2">
+    {
+      items.map((p, i) => (
+        <article class="pf-card reveal group relative flex flex-col overflow-hidden border border-hairline-2 bg-surface p-7 transition duration-300 hover:-translate-y-1 hover:border-brass/50 hover:shadow-[0_28px_60px_-32px_rgba(26,39,64,0.45)]" data-region={p.region}>
+          <span class="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-brass to-brass-light transition-transform duration-300 group-hover:scale-x-100" />
+
+          <div class="mb-5 flex items-center justify-between gap-3">
+            <span class="font-serif text-lg text-brass">{String(i + 1).padStart(2, '0')}</span>
+            <span class="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-slate-light">
+              <svg class="h-3 w-3 shrink-0 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.4" />
+              </svg>
+              <span>{p.country[lang]}</span>
+              <span class="text-hairline-2">·</span>
+              <span>{p.period}</span>
+            </span>
+          </div>
+
+          <h3 class="font-serif text-xl leading-snug text-navy sm:text-[22px]">{p.name[lang]}</h3>
+          <p class="mt-2 text-[13px] font-medium text-ink">
+            {p.client}
+            {p.org && <span class="text-slate-light"> · {p.org}</span>}
+          </p>
+
+          <p class="mt-4 flex-1 text-sm leading-relaxed text-slate">{p.summary[lang]}</p>
+
+          <div class="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-hairline pt-4">
+            {p.stack.map((t) => (
+              <span class="text-xs text-slate">{t}</span>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .pf-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-hairline-2);
+    padding: 0.5rem 1rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-slate);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .pf-filter:hover {
+    border-color: var(--color-brass);
+    color: var(--color-navy);
+  }
+  .pf-filter.is-active {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-paper);
+  }
+  .pf-count {
+    font-size: 11px;
+    opacity: 0.65;
+    font-variant-numeric: tabular-nums;
+  }
+  .pf-filter.is-active .pf-count {
+    opacity: 0.85;
+  }
+
+  @keyframes pfIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .pf-card.pf-anim {
+    animation: pfIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-card.pf-anim {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const grid = document.getElementById('pf-grid');
+  const btns = Array.from(document.querySelectorAll('.pf-filter'));
+  if (grid) {
+    const cards = Array.from(grid.querySelectorAll('.pf-card'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter');
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        let shown = 0;
+        cards.forEach((card) => {
+          const match = f === 'all' || card.getAttribute('data-region') === f;
+          if (match) {
+            card.classList.remove('hidden');
+            card.classList.remove('pf-anim');
+            void (card as HTMLElement).offsetWidth; // reinicia la animación
+            (card as HTMLElement).style.animationDelay = `${(shown % 6) * 0.05}s`;
+            card.classList.add('pf-anim');
+            shown++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+</script>

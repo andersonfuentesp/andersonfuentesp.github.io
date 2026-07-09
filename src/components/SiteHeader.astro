@@ -1,0 +1,65 @@
+---
+import { type Lang } from '../data/profile';
+import { navRoutes, altLangPath, type RouteDef } from '../data/routes';
+
+interface Props {
+  lang: Lang;
+  routeId: RouteDef['id'];
+}
+const { lang, routeId } = Astro.props;
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const otherHref = altLangPath(routeId, otherLang);
+const homeHref = lang === 'es' ? '/' : '/en/';
+---
+
+<header class="sticky top-0 z-50 border-b border-hairline bg-paper/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6 sm:px-8">
+    <a href={homeHref} class="flex items-center gap-3 group">
+      <span class="flex h-9 w-9 items-center justify-center rounded-full border border-navy/25 font-serif text-sm font-semibold text-navy transition group-hover:border-brass">AF</span>
+      <span class="hidden font-serif text-[15px] font-medium text-navy sm:block">Anderson Fuentes</span>
+    </a>
+
+    <nav class="flex items-center gap-6 sm:gap-8">
+      <ul class="hidden items-center gap-6 text-[13px] font-medium sm:flex sm:gap-8">
+        {
+          navRoutes.map((r) => (
+            <li>
+              <a
+                href={r.path[lang]}
+                class="nav-link"
+                aria-current={r.id === routeId ? 'page' : undefined}
+              >
+                {r.label[lang]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a
+        href={otherHref}
+        class="text-[12px] font-semibold tracking-wide text-slate-light transition hover:text-navy"
+        aria-label={`Switch to ${otherLang}`}
+      >
+        <span class={lang === 'es' ? 'text-navy' : ''}>ES</span>
+        <span class="mx-1 text-hairline-2">/</span>
+        <span class={lang === 'en' ? 'text-navy' : ''}>EN</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Navegación móvil secundaria -->
+  <div class="border-t border-hairline sm:hidden">
+    <ul class="mx-auto flex max-w-5xl items-center justify-between px-6 py-2.5 text-[12px] font-medium">
+      {
+        navRoutes.map((r) => (
+          <li>
+            <a href={r.path[lang]} class="nav-link" aria-current={r.id === routeId ? 'page' : undefined}>
+              {r.label[lang]}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>

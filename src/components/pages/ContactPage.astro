@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../Contact.astro';
+import type { Lang } from '../../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const meta = {
+  es: {
+    title: 'Contacto — Anderson Fuentes',
+    description: 'Datos de contacto de Anderson Fuentes, Senior Backend Engineer. Correo, LinkedIn, teléfono y currículum.',
+  },
+  en: {
+    title: 'Contact — Anderson Fuentes',
+    description: 'Contact details for Anderson Fuentes, Senior Backend Engineer. Email, LinkedIn, phone and résumé.',
+  },
+} as const;
+---
+
+<Base lang={lang} routeId="contact" title={meta[lang].title} description={meta[lang].description}>
+  <Contact lang={lang} />
+</Base>

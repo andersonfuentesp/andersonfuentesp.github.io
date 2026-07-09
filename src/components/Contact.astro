@@ -1,0 +1,83 @@
+---
+import SectionHead from './SectionHead.astro';
+import { contact, ui, type Lang } from '../data/profile';
+import { routeById } from '../data/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const cvHref = routeById('cv').path[lang];
+
+const cards = [
+  {
+    label: ui.contact.emailLabel[lang],
+    value: contact.email,
+    href: `mailto:${contact.email}`,
+    icon: 'M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z',
+    external: false,
+  },
+  {
+    label: ui.contact.linkedinLabel[lang],
+    value: 'in/andersonfuentes',
+    href: contact.linkedin,
+    brand: 'linkedin',
+    external: true,
+  },
+  {
+    label: ui.contact.locationLabel[lang],
+    value: contact.location[lang],
+    href: null,
+    icon: 'M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z M12 10a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+    external: false,
+  },
+  {
+    label: ui.contact.cvLabel[lang],
+    value: lang === 'es' ? 'Ver CV' : 'View CV',
+    href: cvHref,
+    icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z',
+    external: false,
+  },
+];
+---
+
+<section class="mx-auto max-w-5xl px-6 py-16 sm:px-8 sm:py-24">
+  <SectionHead kicker={ui.sections.contact[lang]} title={lang === 'es' ? 'Conversemos' : 'Get in touch'} />
+
+  <div class="grid gap-12 lg:grid-cols-[1fr_1.15fr]">
+    <p class="reveal max-w-md font-serif text-2xl leading-snug text-navy sm:text-[28px]">
+      {ui.contact.intro[lang]}
+    </p>
+
+    <div class="reveal grid gap-4 sm:grid-cols-2">
+      {
+        cards.map((c) => {
+          const Tag = c.href ? 'a' : 'div';
+          return (
+            <Tag
+              href={c.href ?? undefined}
+              target={c.external ? '_blank' : undefined}
+              rel={c.external ? 'noopener' : undefined}
+              class={`group flex items-center gap-4 border border-hairline-2 bg-surface p-5 transition ${c.href ? 'hover:border-brass hover:shadow-[0_16px_36px_-24px_rgba(26,39,64,0.4)]' : ''}`}
+            >
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-navy/20 bg-navy/[0.03] text-navy transition group-hover:border-brass group-hover:text-brass">
+                {c.brand === 'linkedin' ? (
+                  <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" /></svg>
+                ) : (
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={c.icon} /></svg>
+                )}
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-light">{c.label}</span>
+                <span class="block break-words text-[13.5px] font-medium text-navy">{c.value}</span>
+              </span>
+              {c.href && (
+                <span class="shrink-0 text-slate-light transition group-hover:translate-x-0.5 group-hover:text-brass">&rarr;</span>
+              )}
+            </Tag>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

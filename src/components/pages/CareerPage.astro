@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../PageIntro.astro';
+import Experience from '../Experience.astro';
+import Certifications from '../Certifications.astro';
+import Education from '../Education.astro';
+import type { Lang } from '../../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const meta = {
+  es: {
+    title: 'Trayectoria — Anderson Fuentes',
+    description: 'Experiencia profesional, formación académica y certificaciones de Anderson Fuentes, Senior Backend Engineer.',
+    kicker: 'Trayectoria',
+    heading: 'Experiencia y formación',
+    lead: 'Más de cinco años construyendo y liderando soluciones backend en banca, consultoría Big Four y servicios TI a escala empresarial.',
+  },
+  en: {
+    title: 'Career — Anderson Fuentes',
+    description: 'Professional experience, education and certifications of Anderson Fuentes, Senior Backend Engineer.',
+    kicker: 'Career',
+    heading: 'Experience and education',
+    lead: 'Over five years building and leading backend solutions across banking, Big Four consulting and enterprise-scale IT services.',
+  },
+} as const;
+---
+
+<Base lang={lang} routeId="career" title={meta[lang].title} description={meta[lang].description}>
+  <PageIntro kicker={meta[lang].kicker} title={meta[lang].heading} lead={meta[lang].lead} />
+  <Experience lang={lang} />
+  <Education lang={lang} />
+  <Certifications lang={lang} />
+</Base>

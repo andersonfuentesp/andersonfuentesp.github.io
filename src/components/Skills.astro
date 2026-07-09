@@ -1,0 +1,62 @@
+---
+import { leadershipAreas, skillGroups, type Lang } from '../data/profile';
+import { techIcon } from '../data/techIcons';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<!-- Primer plano: liderazgo y arquitectura (perfil senior) -->
+<section class="mx-auto max-w-5xl px-6 pt-14 pb-4 sm:px-8 sm:pt-20">
+  <div class="reveal mb-8 flex items-center gap-4">
+    <span class="kicker">{lang === 'es' ? 'Liderazgo & Arquitectura' : 'Leadership & Architecture'}</span>
+    <span class="h-px flex-1 bg-hairline-2"></span>
+  </div>
+
+  <div class="grid gap-px overflow-hidden rounded-lg border border-hairline-2 bg-hairline-2 sm:grid-cols-3">
+    {
+      leadershipAreas.map((area, i) => (
+        <div class="reveal flex flex-col bg-surface p-7">
+          <span class="font-serif text-2xl text-brass">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-3 font-serif text-xl leading-snug text-navy">{area.title[lang]}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate">{area.desc[lang]}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<!-- Stack técnico por área -->
+<section class="mx-auto max-w-5xl px-6 py-14 sm:px-8 sm:py-16">
+  <div class="reveal mb-8 flex items-center gap-4">
+    <span class="kicker">{lang === 'es' ? 'Stack técnico por área' : 'Technical stack by area'}</span>
+    <span class="h-px flex-1 bg-hairline-2"></span>
+  </div>
+
+  <div class="grid gap-x-12 gap-y-9 sm:grid-cols-2">
+    {
+      skillGroups.map((group) => (
+        <div class="reveal">
+          <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-navy">{group.title[lang]}</h3>
+          <div class="flex flex-wrap gap-2">
+            {group.items.map((item) => {
+              const ic = techIcon(item);
+              return (
+                <span class="inline-flex items-center gap-2 rounded-md border border-hairline-2 bg-surface px-3 py-1.5 text-[13px] text-slate transition hover:border-brass hover:text-navy hover:shadow-sm">
+                  {ic ? (
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" style={`fill:${ic.hex}`} aria-hidden="true"><path d={ic.path} /></svg>
+                  ) : (
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brass/60" />
+                  )}
+                  {item}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

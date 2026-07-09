@@ -1,0 +1,535 @@
+// Contenido bilingüe del portafolio. Fuente única de verdad para ES/EN.
+// Editar aquí actualiza ambos idiomas y todos los componentes.
+
+export type Lang = 'es' | 'en';
+
+export interface ExperienceItem {
+  role: Record<Lang, string>;
+  company: string;
+  context: Record<Lang, string>;
+  period: Record<Lang, string>;
+  current?: boolean;
+  highlights: Record<Lang, string[]>;
+  stack: string[];
+}
+
+export interface CertItem {
+  name: string;
+  issuer: string;
+  year: string;
+  url?: string;
+  logo: string; // ruta al logo de la entidad emisora
+}
+
+export interface EducationItem {
+  title: Record<Lang, string>;
+  org: string;
+  period: string;
+  lines?: Record<Lang, string[]>;
+}
+
+export const contact = {
+  name: 'Anderson Fuentes',
+  location: { es: 'Lima, Perú', en: 'Lima, Peru' } as Record<Lang, string>,
+  email: 'andersonfuent@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/andersonfuentes',
+  github: 'https://github.com/andersonfuentesp',
+  cv: '/cv-anderson-fuentes.pdf',
+  photo: '/anderson-fuentes.jpg',
+};
+
+export const hero = {
+  name: 'Anderson Fuentes',
+  title: {
+    es: 'Senior Backend Engineer',
+    en: 'Senior Backend Engineer',
+  } as Record<Lang, string>,
+  subtitle: {
+    es: 'Liderazgo técnico · Arquitectura de software · Automatización empresarial',
+    en: 'Technical leadership · Software architecture · Enterprise automation',
+  } as Record<Lang, string>,
+  credentials: {
+    location: { es: 'Lima, Perú', en: 'Lima, Peru' } as Record<Lang, string>,
+    role: { es: 'Ingeniero de Sistemas', en: 'Systems Engineer' } as Record<Lang, string>,
+    cip: 'CIP N.° 373783',
+  },
+  tagline: {
+    es: 'Ingeniero de Sistemas con más de 5 años diseñando y liderando soluciones backend de misión crítica en banca, consultoría Big Four y servicios TI a escala empresarial.',
+    en: 'Systems Engineer with 5+ years designing and leading mission-critical backend solutions across banking, Big Four consulting and enterprise-scale IT services.',
+  } as Record<Lang, string>,
+  ctaPrimary: { es: 'Ver portafolio', en: 'View portfolio' } as Record<Lang, string>,
+  ctaSecondary: { es: 'Ver CV', en: 'View CV' } as Record<Lang, string>,
+};
+
+export const about = {
+  title: { es: 'Sobre mí', en: 'About me' } as Record<Lang, string>,
+  paragraphs: {
+    es: [
+      'Ingeniero de Sistemas titulado (Summa Cum Laude, primer puesto) con más de 5 años de experiencia en desarrollo de software, automatización de procesos (RPA) y transformación digital en entornos de banca, consultoría Big Four y servicios TI a escala empresarial.',
+      'Me especializo en arquitecturas backend y full-stack (.NET, Python, Java, Node.js), integración de sistemas y APIs, ETL/datos (SQL Server, Oracle, SSIS) y soluciones de automatización inteligente en operaciones críticas.',
+      'Perfil híbrido técnico-funcional con historial comprobado de optimización operativa, despliegues productivos y coordinación con stakeholders bajo marcos ágiles (Scrum).',
+    ],
+    en: [
+      'Systems Engineer (Summa Cum Laude, top of class) with 5+ years of experience in software development, process automation (RPA) and digital transformation across banking, Big Four consulting and enterprise-scale IT services.',
+      'I specialize in backend and full-stack architectures (.NET, Python, Java, Node.js), system & API integration, ETL/data (SQL Server, Oracle, SSIS) and intelligent automation for mission-critical operations.',
+      'A hybrid technical-functional profile with a proven track record of operational optimization, production deployments and stakeholder coordination under agile frameworks (Scrum).',
+    ],
+  } as Record<Lang, string[]>,
+  stats: [
+    { value: '5+', label: { es: 'Años de experiencia', en: 'Years of experience' } },
+    { value: '50+', label: { es: 'Proyectos entregados', en: 'Projects delivered' } },
+    { value: '10K+', label: { es: 'Usuarios impactados en producción', en: 'Users impacted in production' } },
+    { value: '+40%', label: { es: 'Productividad operativa optimizada', en: 'Operational productivity gained' } },
+    { value: '6+', label: { es: 'Países en LATAM y Centroamérica', en: 'Countries across LATAM & Central America' } },
+    { value: '2K+', label: { es: 'Horas/año automatizadas', en: 'Hours/year automated' } },
+  ] as { value: string; label: Record<Lang, string> }[],
+};
+
+export const experience: ExperienceItem[] = [
+  {
+    role: { es: 'Senior Backend Engineer', en: 'Senior Backend Engineer' },
+    company: 'IDM Technology',
+    context: {
+      es: 'Compañía de tecnología y desarrollo de productos digitales.',
+      en: 'Technology company and digital product development.',
+    },
+    period: { es: 'Jul. 2026 – Actualidad', en: 'Jul 2026 – Present' },
+    current: true,
+    highlights: {
+      es: [
+        'Liderazgo técnico en el diseño y evolución de arquitecturas backend escalables para productos digitales de alto tráfico.',
+        'Definición de estándares de ingeniería, buenas prácticas (Clean Code, testing) y mentoring técnico del equipo de desarrollo.',
+        'Diseño de APIs, integraciones y servicios sobre infraestructura cloud, priorizando rendimiento, seguridad y observabilidad.',
+      ],
+      en: [
+        'Technical leadership in the design and evolution of scalable backend architectures for high-traffic digital products.',
+        'Definition of engineering standards, best practices (Clean Code, testing) and technical mentoring of the development team.',
+        'Design of APIs, integrations and services over cloud infrastructure, prioritizing performance, security and observability.',
+      ],
+    },
+    stack: ['Arquitectura de software', 'Liderazgo técnico', 'Cloud', 'Microservicios', 'CI/CD'],
+  },
+  {
+    role: { es: 'Software Engineer Semi Senior — Interbank', en: 'Semi Senior Software Engineer — Interbank' },
+    company: 'EVOL (TSnet)',
+    context: {
+      es: 'Consultoría de tecnología y servicios TI para banca y corporaciones.',
+      en: 'Technology consulting and IT services for banking and corporations.',
+    },
+    period: { es: 'Dic. 2025 – May. 2026', en: 'Dec 2025 – May 2026' },
+    highlights: {
+      es: [
+        'Implementación y evolución de componentes backend con Java y Spring Boot, diseñando soluciones escalables y de bajo acoplamiento para el procesamiento de servicios financieros en plataforma bancaria (Clean Code, pruebas unitarias con JUnit y Mockito).',
+        'Orquestación de despliegues y pases a certificación (UAT) sobre Microsoft Azure, validando estabilidad, seguridad y arquitectura previo a producción.',
+        'Reglas, validaciones y controles de calidad sobre core bancario con T-SQL, Stored Procedures y jobs/batches críticos para cumplimiento AML/PLAFT.',
+        'Diseño y ejecución de flujos ETL entre componentes host y distribuido con SQL Server Integration Services (SSIS).',
+        'Entregas bajo Scrum liderando ceremonias clave, gestión en Jira y pases DEV/UAT/PROD con runbooks.',
+      ],
+      en: [
+        'Built and evolved backend components with Java and Spring Boot, designing scalable, low-coupling solutions for financial-service processing on a banking platform (Clean Code, unit testing with JUnit and Mockito).',
+        'Orchestrated deployments and UAT promotions on Microsoft Azure, validating stability, security and architecture before production.',
+        'Rules, validations and quality controls over banking core with T-SQL, Stored Procedures and critical jobs/batches for AML/PLAFT compliance.',
+        'Designed and executed ETL flows between host and distributed components with SQL Server Integration Services (SSIS).',
+        'Delivered under Scrum leading key ceremonies, Jira management and DEV/UAT/PROD promotions with runbooks.',
+      ],
+    },
+    stack: ['Java', 'Spring Boot', 'JUnit', 'Mockito', 'Azure', 'T-SQL', 'SSIS', 'Jira'],
+  },
+  {
+    role: { es: 'Analista Encargado — Tax Technology & Transformation', en: 'Lead Analyst — Tax Technology & Transformation' },
+    company: 'Ernst & Young (EY)',
+    context: {
+      es: 'Líder global de las Big Four en auditoría, impuestos y consultoría.',
+      en: 'Global Big Four leader in audit, tax and consulting.',
+    },
+    period: { es: 'Ene. 2025 – Dic. 2025', en: 'Jan 2025 – Dec 2025' },
+    highlights: {
+      es: [
+        'Transformé el modelo operativo del área automatizando procesos con UiPath, Power Automate y desarrollos a medida: +40% de productividad y mayor rentabilidad.',
+        'Consolidé la plataforma de Tax Technology como arquitectura central (.NET) y canal único de servicios digitales, integrando IA/RPA para una operación escalable de 600+ usuarios.',
+        'Lideré la automatización en SAP B1 y Tax Outsourcing integrando Python, Power Automate y SQL.',
+        'Coordiné con socios y gerentes la priorización de iniciativas y despliegues bajo Scrum.',
+      ],
+      en: [
+        'Transformed the area operating model by automating processes with UiPath, Power Automate and custom development: +40% productivity and higher profitability.',
+        'Consolidated the Tax Technology platform as a central architecture (.NET) and single digital-services channel, integrating AI/RPA for a scalable 600+ user operation.',
+        'Led automation on SAP B1 and Tax Outsourcing integrating Python, Power Automate and SQL.',
+        'Coordinated with partners and managers on initiative prioritization and deployments under Scrum.',
+      ],
+    },
+    stack: ['.NET', 'C#', 'Python', 'UiPath', 'Power Automate', 'SQL', 'SAP B1'],
+  },
+  {
+    role: { es: 'Analista — Tax Technology & Transformation', en: 'Analyst — Tax Technology & Transformation' },
+    company: 'Ernst & Young (EY)',
+    context: {
+      es: 'Plataforma fiscal unificada e integración con SUNAT.',
+      en: 'Unified tax platform and SUNAT integration.',
+    },
+    period: { es: 'Ene. 2024 – Dic. 2024', en: 'Jan 2024 – Dec 2024' },
+    highlights: {
+      es: [
+        'Implementé una plataforma fiscal unificada (.NET + Power Platform + React.js) con control de accesos y monitoreo; orquestación de APIs y backend (.NET/Python) integrados con SUNAT.',
+        'Integré servicios clave (SIRE, IGV mensual, facturación electrónica, Invoice Portal) con impacto de +30% en ingresos.',
+        'Automaticé procesos en Outsourcing con SAP B1 y Adryan Web (Payroll), acortando el cierre mensual +40%.',
+        'BI/IA generativa e IBM SPSS Modeler (Big Data); administración de IIS y gestión de versiones/despliegues.',
+      ],
+      en: [
+        'Implemented a unified tax platform (.NET + Power Platform + React.js) with access control and monitoring; API and backend orchestration (.NET/Python) integrated with SUNAT.',
+        'Integrated key services (SIRE, monthly IGV, e-invoicing, Invoice Portal) with a +30% revenue impact.',
+        'Automated Outsourcing processes with SAP B1 and Adryan Web (Payroll), shortening monthly close by +40%.',
+        'BI/generative AI and IBM SPSS Modeler (Big Data); IIS administration and release/version management.',
+      ],
+    },
+    stack: ['.NET', 'React.js', 'Power Platform', 'Python', 'IIS', 'IBM SPSS Modeler'],
+  },
+  {
+    role: { es: 'Asistente — Tax Technology & Transformation', en: 'Associate — Tax Technology & Transformation' },
+    company: 'Ernst & Young (EY)',
+    context: {
+      es: 'Servicios backend/APIs, RPA y alta disponibilidad.',
+      en: 'Backend/API services, RPA and high availability.',
+    },
+    period: { es: 'Jun. 2022 – Dic. 2023', en: 'Jun 2022 – Dec 2023' },
+    highlights: {
+      es: [
+        'Diseñé y publiqué servicios backend/APIs con gestión de colas y monitoreo de procesos contables e interáreas.',
+        'Integré SUNAT mediante servicios web y RPA/web scraping (UiPath, Selenium); administración de QA e IIS.',
+        'Desplegué el Kardex automatizado y la extracción/validación masiva de GRE, mejorando tiempos de atención +50%.',
+      ],
+      en: [
+        'Designed and published backend/API services with queue management and monitoring of accounting and cross-area processes.',
+        'Integrated SUNAT via web services and RPA/web scraping (UiPath, Selenium); QA and IIS administration.',
+        'Deployed automated Kardex and massive GRE extraction/validation, improving response times by +50%.',
+      ],
+    },
+    stack: ['.NET', 'Python', 'UiPath', 'Selenium', 'REST APIs', 'IIS'],
+  },
+  {
+    role: { es: 'Asistente Junior — Tax Outsourcing Services', en: 'Junior Associate — Tax Outsourcing Services' },
+    company: 'Ernst & Young (EY)',
+    context: {
+      es: 'Automatización tributaria y calidad de datos.',
+      en: 'Tax automation and data quality.',
+    },
+    period: { es: 'May. 2021 – Jun. 2022', en: 'May 2021 – Jun 2022' },
+    highlights: {
+      es: [
+        'Automaticé validaciones y consultas tributarias ante SUNAT con web scraping y servicios web (Python, VBA, Power Automate): 100% de cumplimiento y trazabilidad auditable.',
+        'Lector/validador masivo de XML en Python, cruces de compras/ventas y bot Selenium para T.C. SUNAT.',
+        'Consolidé procesos en SAP B1 con SQL; EEFF automáticos y conciliaciones bancarias: ahorro de 120 h/mes.',
+      ],
+      en: [
+        'Automated SUNAT tax validations and queries via web scraping and web services (Python, VBA, Power Automate): 100% compliance and auditable traceability.',
+        'Massive XML reader/validator in Python, purchase/sales reconciliations and a Selenium bot for SUNAT exchange rates.',
+        'Consolidated SAP B1 processes with SQL; automated financial statements and bank reconciliations: 120 hours/month saved.',
+      ],
+    },
+    stack: ['Python', 'VBA', 'Power Automate', 'Selenium', 'SQL', 'SAP B1'],
+  },
+  {
+    role: { es: 'Software Engineer Semi Senior', en: 'Semi Senior Software Engineer' },
+    company: 'Brightcomms',
+    context: {
+      es: 'Ciudad de México (Remoto) — Consultoría TI y telecom con presencia en EE.UU. y LATAM.',
+      en: 'Mexico City (Remote) — IT & telecom consulting across the US and LATAM.',
+    },
+    period: { es: 'Ene. 2023 – Nov. 2023', en: 'Jan 2023 – Nov 2023' },
+    highlights: {
+      es: [
+        'Modernicé una plataforma B2B de e-commerce (Angular + Java/Spring Boot en Azure), diseñando APIs REST/JSON con Swagger/OpenAPI y pruebas unitarias (JUnit, Mockito).',
+        'Diseñé APIs backend con Laravel, Node.js y Python bajo estándares OWASP y OAuth/JWT, reduciendo 50% el tiempo de integración.',
+        'Procesamiento masivo de datos en Python sobre Oracle/MySQL y BigQuery (-45% en ciclos de reporting); ML y analítica geoespacial (Oracle/PostGIS).',
+        'Optimicé infraestructura Linux/Nginx/Tomcat con Docker y Node.js/PM2: -30% costos operativos, -40% tiempos.',
+      ],
+      en: [
+        'Modernized a B2B e-commerce platform (Angular + Java/Spring Boot on Azure), designing REST/JSON APIs with Swagger/OpenAPI and unit tests (JUnit, Mockito).',
+        'Designed backend APIs with Laravel, Node.js and Python under OWASP and OAuth/JWT standards, cutting integration time by 50%.',
+        'Massive data processing in Python over Oracle/MySQL and BigQuery (-45% reporting cycles); ML and geospatial analytics (Oracle/PostGIS).',
+        'Optimized Linux/Nginx/Tomcat infrastructure with Docker and Node.js/PM2: -30% operating costs, -40% processing time.',
+      ],
+    },
+    stack: ['Java', 'Spring Boot', 'Angular', 'Node.js', 'Laravel', 'Python', 'Docker', 'BigQuery'],
+  },
+];
+
+// Capacidades de liderazgo / arquitectura — primer plano del Expertise (perfil senior).
+export const leadershipAreas = [
+  {
+    title: { es: 'Arquitectura de Software', en: 'Software Architecture' } as Record<Lang, string>,
+    desc: {
+      es: 'Diseño de sistemas escalables y de bajo acoplamiento: microservicios, APIs, integración de plataformas y datos en operaciones de misión crítica.',
+      en: 'Design of scalable, low-coupling systems: microservices, APIs, platform and data integration for mission-critical operations.',
+    } as Record<Lang, string>,
+  },
+  {
+    title: { es: 'Liderazgo Técnico · Tech Lead', en: 'Technical Leadership · Tech Lead' } as Record<Lang, string>,
+    desc: {
+      es: 'Mentoring de equipos multidisciplinarios, definición de estándares de ingeniería, coordinación con stakeholders y entregas bajo marcos ágiles (Scrum).',
+      en: 'Mentoring of multidisciplinary teams, engineering standards, stakeholder coordination and delivery under agile frameworks (Scrum).',
+    } as Record<Lang, string>,
+  },
+  {
+    title: { es: 'Ingeniería Senior & Calidad', en: 'Senior Engineering & Quality' } as Record<Lang, string>,
+    desc: {
+      es: 'Clean Code, testing automatizado y alta cobertura, seguridad por diseño (OWASP, ISO 27001), CI/CD y despliegues productivos confiables end-to-end.',
+      en: 'Clean Code, automated testing and high coverage, security by design (OWASP, ISO 27001), CI/CD and reliable end-to-end production deployments.',
+    } as Record<Lang, string>,
+  },
+];
+
+export const skillGroups = [
+  {
+    title: { es: 'Desarrollo Full-Stack', en: 'Full-Stack Development' } as Record<Lang, string>,
+    items: ['.NET / C#', 'Java / Spring', 'Python', 'Node.js', 'Laravel', 'Angular', 'React.js', 'Microservicios'],
+  },
+  {
+    title: { es: 'Datos & ETL', en: 'Data & ETL' } as Record<Lang, string>,
+    items: ['SQL Server (T-SQL)', 'Oracle', 'PostgreSQL', 'SSIS', 'MySQL', 'BigQuery'],
+  },
+  {
+    title: { es: 'RPA & IA', en: 'RPA & AI' } as Record<Lang, string>,
+    items: ['UiPath', 'Power Automate', 'Machine Learning', 'Automatización inteligente'],
+  },
+  {
+    title: { es: 'Cloud, DevOps & Plataformas', en: 'Cloud, DevOps & Platforms' } as Record<Lang, string>,
+    items: ['Azure', 'AWS', 'Power Platform', 'Docker', 'CI/CD', 'Linux', 'APIs REST'],
+  },
+  {
+    title: { es: 'Gestión, Seguridad & Estándares', en: 'Management, Security & Standards' } as Record<Lang, string>,
+    items: ['Git', 'ISO 27001', 'Scrum', 'PMBOK', 'OWASP', 'OAuth / JWT'],
+  },
+];
+
+export const certifications: CertItem[] = [
+  {
+    name: 'Microsoft Certified: Power Platform Fundamentals (PL-900)',
+    issuer: 'Microsoft',
+    year: '2026',
+    url: 'https://learn.microsoft.com/es-es/users/andersonfuentes/credentials/980956dff277f011',
+    logo: '/logos/microsoft.svg',
+  },
+  {
+    name: 'Oracle Cloud Infrastructure 2025 Certified Foundations Associate',
+    issuer: 'Oracle',
+    year: '2025',
+    url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=37E2EAE6A58F080C9395467C98466F6D21884BFB62917E0EA0CD6DD77140E021',
+    logo: '/logos/oracle.svg',
+  },
+  {
+    name: 'Intelligent Automation',
+    issuer: 'Ernst & Young (EY)',
+    year: '2025',
+    url: 'https://www.credly.com/badges/927c1fab-adb6-4a17-bdc9-5b80b37ff8ba/public_url',
+    logo: '/logos/ey.svg',
+  },
+  {
+    name: 'Scrum Fundamentals Certified (SFC)',
+    issuer: 'SCRUMstudy',
+    year: '2025',
+    url: 'https://c46e136a583f7e334124-ac22991740ab4ff17e21daf2ed577041.ssl.cf1.rackcdn.com/Certificate/ScrumFundamentalsCertified-AndersonFuentes-1105547.pdf',
+    logo: '/logos/scrumstudy.svg',
+  },
+  {
+    name: 'Software Development, Secure Programming & Database Design (SQL · Java)',
+    issuer: 'Universidad Autónoma del Perú',
+    year: '2020 – 2023',
+    url: 'https://drive.google.com/file/d/14y3_kzXJISh7fjRJhYZDow3wQPZHNkbX/view?usp=sharing',
+    logo: '/logos/uap.svg',
+  },
+  {
+    name: 'IEEE Engineering International Research Conference (EIRCON 2021)',
+    issuer: 'Sección Perú del IEEE',
+    year: '2021',
+    url: 'https://drive.google.com/file/d/1vzs6_RsAfZJPpxX-cRcsTYtQTjDn39dZ/view?usp=sharing',
+    logo: '/logos/ieee.jpg',
+  },
+  {
+    name: 'Diseño de Proyectos de Innovación',
+    issuer: 'Pontificia Universidad Católica del Perú',
+    year: '2021',
+    url: 'https://drive.google.com/file/d/1XLCyBGxQZ9hUa_q27QhzLBjyWZ9ZUvlk/view?usp=sharing',
+    logo: '/logos/pucp.jpg',
+  },
+  {
+    name: 'Colegiatura Profesional · CIP N.° 373783',
+    issuer: 'Colegio de Ingenieros del Perú',
+    year: '2025',
+    logo: '/logos/cip.jpg',
+  },
+];
+
+export const education: EducationItem[] = [
+  {
+    title: { es: 'Ingeniería de Sistemas', en: 'Systems Engineering' },
+    org: 'Universidad Autónoma del Perú',
+    period: '2019 – 2023',
+    lines: {
+      es: ['Título profesional · Summa Cum Laude (Primer puesto)', 'Bachiller en Ingeniería de Sistemas'],
+      en: ['Professional degree · Summa Cum Laude (Top of class)', "Bachelor's in Systems Engineering"],
+    },
+  },
+];
+
+export const languages = [
+  { name: { es: 'Español', en: 'Spanish' } as Record<Lang, string>, level: { es: 'Nativo', en: 'Native' } as Record<Lang, string> },
+  { name: { es: 'Inglés', en: 'English' } as Record<Lang, string>, level: { es: 'Avanzado', en: 'Advanced' } as Record<Lang, string> },
+];
+
+export const leadership = {
+  title: { es: 'Liderazgo & Voluntariado', en: 'Leadership & Volunteering' } as Record<Lang, string>,
+  items: [
+    {
+      role: { es: 'Presidente — Rama IEEE', en: 'President — IEEE Branch' } as Record<Lang, string>,
+      org: { es: 'Sección Perú IEEE · 2022', en: 'IEEE Peru Section · 2022' } as Record<Lang, string>,
+    },
+    {
+      role: { es: 'Capacitador — Transformación Digital', en: 'Trainer — Digital Transformation' } as Record<Lang, string>,
+      org: { es: 'Colegio de Ingenieros del Perú · 2019 – 2020', en: 'Peruvian Engineers Association · 2019 – 2020' } as Record<Lang, string>,
+    },
+  ],
+};
+
+// ===== Portafolio de proyectos =====
+export interface Project {
+  name: Record<Lang, string>;
+  client: string;
+  org: string;
+  country: Record<Lang, string>;
+  period: string;
+  summary: Record<Lang, string>;
+  stack: string[];
+  featured?: boolean;
+}
+
+export const projects: Project[] = [
+  {
+    name: { es: 'Plataforma web de pedidos y tablero operativo', en: 'Order management web platform & operations dashboard' },
+    client: 'Vendemax',
+    org: 'Grupo ITAAI',
+    country: { es: 'México · CDMX', en: 'Mexico · CDMX' },
+    period: '2024',
+    summary: {
+      es: 'Portal web de registro y administración de pedidos con un tablero de indicadores en tiempo real (tacómetro) para el seguimiento operativo del negocio, permitiendo decisiones ágiles sobre datos actualizados al instante.',
+      en: 'Web portal for order registration and management with a real-time indicator dashboard (tachometer) for operational monitoring, enabling fast decisions on live data.',
+    },
+    stack: ['Laravel', 'Next.js', 'Node.js', 'MySQL'],
+    featured: true,
+  },
+  {
+    name: { es: 'App de pedidos en campo', en: 'Field ordering mobile app' },
+    client: 'Tortillas Mateo · Vendemax',
+    org: 'Grupo ITAAI',
+    country: { es: 'México · CDMX', en: 'Mexico · CDMX' },
+    period: '2024',
+    summary: {
+      es: 'Aplicación móvil nativa en Java / Android integrada con APIs REST para el registro, gestión y trazabilidad de órdenes en campo, agilizando la toma de pedidos del cliente y la sincronización con la operación central.',
+      en: 'Native Java / Android mobile app integrated with REST APIs for field order registration, management and traceability, streamlining customer ordering and sync with the central operation.',
+    },
+    stack: ['Java', 'Android', 'REST APIs', 'MySQL'],
+    featured: true,
+  },
+  {
+    name: { es: 'Transformación digital institucional', en: 'Institutional digital transformation' },
+    client: 'Instituto Peruano de Psicología Contextual',
+    org: '',
+    country: { es: 'Lima, Perú', en: 'Lima, Peru' },
+    period: '2024',
+    summary: {
+      es: 'Implementación integral de la plataforma institucional en la nube sobre Microsoft Azure, Laravel y MySQL, digitalizando y automatizando procesos académicos y administrativos sobre infraestructura escalable.',
+      en: 'End-to-end implementation of the institutional cloud platform on Microsoft Azure, Laravel and MySQL, digitizing and automating academic and administrative processes on scalable infrastructure.',
+    },
+    stack: ['Microsoft Azure', 'Laravel', 'MySQL', 'Linux / Plesk'],
+    featured: true,
+  },
+  {
+    name: { es: 'Plataforma web y automatización de procesos', en: 'Web platform & process automation' },
+    client: 'Instituto Peruano de Terapias Conductuales',
+    org: '',
+    country: { es: 'Lima, Perú', en: 'Lima, Peru' },
+    period: '2023',
+    summary: {
+      es: 'Presencia web institucional y digitalización de procesos internos, con integración de APIs REST y despliegue en infraestructura Linux/Plesk bajo entregas iterativas coordinadas directamente con el cliente.',
+      en: 'Institutional web presence and internal process digitization, with REST API integration and deployment on Linux/Plesk infrastructure through iterative delivery coordinated directly with the client.',
+    },
+    stack: ['Laravel', 'MySQL', 'REST APIs', 'Linux / Plesk'],
+  },
+  {
+    name: { es: 'Procesamiento y analítica de datos geoespaciales', en: 'Geospatial data processing & analytics' },
+    client: 'Brightcomms',
+    org: 'Brightcomms',
+    country: { es: 'Guatemala · Nicaragua · El Salvador', en: 'Guatemala · Nicaragua · El Salvador' },
+    period: '2023',
+    summary: {
+      es: 'Soluciones de procesamiento masivo de datos y analítica geoespacial en Python sobre Oracle/PostGIS y BigQuery, con Machine Learning para cartografía y segmentación de operaciones en Centroamérica.',
+      en: 'Massive data processing and geospatial analytics in Python over Oracle/PostGIS and BigQuery, with Machine Learning for cartography and segmentation of operations across Central America.',
+    },
+    stack: ['Python', 'Oracle / PostGIS', 'BigQuery', 'Machine Learning'],
+    featured: true,
+  },
+  {
+    name: { es: 'Plataforma de Tax Technology (.NET)', en: 'Tax Technology platform (.NET)' },
+    client: 'Ernst & Young (EY)',
+    org: 'Ernst & Young',
+    country: { es: 'Lima, Perú', en: 'Lima, Peru' },
+    period: '2022 – 2025',
+    summary: {
+      es: 'Arquitectura central (.NET) y canal único de servicios digitales para más de 600 usuarios, integrando IA/RPA, automatizaciones y servicios integrados con SUNAT (SIRE, IGV, facturación electrónica).',
+      en: 'Central architecture (.NET) and single digital-services channel for 600+ users, integrating AI/RPA, automations and SUNAT-integrated services (SIRE, IGV, e-invoicing).',
+    },
+    stack: ['.NET', 'React.js', 'Power Platform', 'Python', 'UiPath'],
+  },
+  {
+    name: { es: 'Integración tributaria con SUNAT y facturación electrónica', en: 'SUNAT tax integration & e-invoicing' },
+    client: 'Ernst & Young (EY)',
+    org: 'Ernst & Young',
+    country: { es: 'Lima, Perú', en: 'Lima, Peru' },
+    period: '2022 – 2025',
+    summary: {
+      es: 'Servicios backend integrados con SUNAT (pruebas digitales SIRE, IGV mensual, Invoice Portal) y validación/conciliación de facturación electrónica, con orquestación de APIs y colas sobre .NET/Python; +30% de ingresos del área.',
+      en: 'Backend services integrated with SUNAT (SIRE digital testing, monthly IGV, Invoice Portal) and e-invoicing validation/reconciliation, with API and queue orchestration on .NET/Python; +30% area revenue.',
+    },
+    stack: ['.NET', 'Python', 'REST APIs', 'SUNAT', 'SQL Server'],
+  },
+  {
+    name: { es: 'Componentes de core bancario', en: 'Banking core components' },
+    client: 'Interbank',
+    org: 'EVOL (TSnet)',
+    country: { es: 'Lima, Perú', en: 'Lima, Peru' },
+    period: '2025 – 2026',
+    summary: {
+      es: 'Componentes backend con Java y Spring Boot para el procesamiento de servicios financieros, con controles de cumplimiento AML/PLAFT, flujos ETL (SSIS) y pases a producción sobre Microsoft Azure.',
+      en: 'Backend components in Java and Spring Boot for financial-service processing, with AML/PLAFT compliance controls, ETL flows (SSIS) and production releases on Microsoft Azure.',
+    },
+    stack: ['Java', 'Spring Boot', 'Azure', 'T-SQL', 'SSIS'],
+  },
+];
+
+// Etiquetas de UI (navegación, secciones, botones).
+export const ui = {
+  sections: {
+    about: { es: 'Perfil profesional', en: 'Professional profile' },
+    portfolio: { es: 'Portafolio', en: 'Portfolio' },
+    experience: { es: 'Experiencia profesional', en: 'Professional experience' },
+    skills: { es: 'Áreas de expertise', en: 'Areas of expertise' },
+    certifications: { es: 'Certificaciones', en: 'Certifications' },
+    education: { es: 'Formación académica', en: 'Education' },
+    leadership: { es: 'Liderazgo y voluntariado', en: 'Leadership & volunteering' },
+    contact: { es: 'Contacto', en: 'Contact' },
+  },
+  contact: {
+    intro: {
+      es: 'Disponible para conversaciones sobre arquitectura de software, liderazgo técnico y transformación digital.',
+      en: 'Open to conversations on software architecture, technical leadership and digital transformation.',
+    },
+    emailLabel: { es: 'Correo', en: 'Email' },
+    phoneLabel: { es: 'Teléfono', en: 'Phone' },
+    locationLabel: { es: 'Ubicación', en: 'Location' },
+    linkedinLabel: { es: 'LinkedIn', en: 'LinkedIn' },
+    cvLabel: { es: 'Currículum', en: 'Résumé' },
+  },
+  footer: {
+    rights: { es: 'Todos los derechos reservados.', en: 'All rights reserved.' },
+    tagline: { es: 'Senior Backend Engineer', en: 'Senior Backend Engineer' },
+  },
+} as const;

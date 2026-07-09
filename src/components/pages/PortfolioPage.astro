@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../PageIntro.astro';
+import Projects from '../Projects.astro';
+import type { Lang } from '../../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const meta = {
+  es: {
+    title: 'Portafolio — Anderson Fuentes',
+    description:
+      'Portafolio de proyectos de Anderson Fuentes, Senior Backend Engineer: plataformas web y móviles, transformación digital, banca y analítica de datos con Laravel, Next.js, Java, .NET, Python y Azure.',
+    kicker: 'Portafolio',
+    heading: 'Proyectos seleccionados',
+    lead: 'Una selección de plataformas, aplicaciones y soluciones que he diseñado y construido para clientes en Perú y LATAM — desde desarrollo web y móvil hasta transformación digital, banca y analítica de datos.',
+  },
+  en: {
+    title: 'Portfolio — Anderson Fuentes',
+    description:
+      'Project portfolio of Anderson Fuentes, Senior Backend Engineer: web and mobile platforms, digital transformation, banking and data analytics with Laravel, Next.js, Java, .NET, Python and Azure.',
+    kicker: 'Portfolio',
+    heading: 'Selected projects',
+    lead: 'A selection of platforms, applications and solutions I have designed and built for clients across Peru and LATAM — from web and mobile development to digital transformation, banking and data analytics.',
+  },
+} as const;
+---
+
+<Base lang={lang} routeId="portfolio" title={meta[lang].title} description={meta[lang].description}>
+  <PageIntro kicker={meta[lang].kicker} title={meta[lang].heading} lead={meta[lang].lead} />
+  <Projects lang={lang} />
+</Base>
