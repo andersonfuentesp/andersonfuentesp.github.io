@@ -1,6 +1,6 @@
 # andersonfuentesp.github.io
 
-Portafolio profesional de **Anderson Fuentes Pinedo** — Senior Backend Engineer.
+Portafolio profesional de **Anderson Fuentes** — Senior Backend Engineer.
 Sitio ejecutivo, bilingüe (ES/EN), construido con **Astro + Tailwind CSS + TypeScript** y desplegado en **GitHub Pages**.
 
 ## Desarrollo
@@ -22,20 +22,21 @@ src/
     routes.ts            Definición de rutas y slugs por idioma
   layouts/Base.astro     Layout base (head, SEO, header, footer)
   components/            Secciones reutilizables (Hero, Experience, Skills, ...)
-    pages/               Ensamblado de cada página (Home, Career, Expertise, Contact)
+    pages/               Ensamblado de cada página (Home, Career, Portfolio, Expertise, Contact, CV)
   styles/global.css      Tema ejecutivo (paleta, tipografías, utilidades)
   pages/                 Rutas Astro (ES en raíz, EN bajo /en/)
-old/                     Sitio anterior + CV documentado (respaldo)
 ```
 
 ## Rutas
 
-| Página     | Español         | English            |
-|------------|-----------------|--------------------|
-| Perfil     | `/`             | `/en/`             |
-| Trayectoria| `/trayectoria/` | `/en/career/`      |
-| Expertise  | `/expertise/`   | `/en/expertise/`   |
-| Contacto   | `/contacto/`    | `/en/contact/`     |
+| Página      | Español         | English            |
+|-------------|-----------------|--------------------|
+| Perfil      | `/`             | `/en/`             |
+| Trayectoria | `/trayectoria/` | `/en/career/`      |
+| Portafolio  | `/portafolio/`  | `/en/portfolio/`   |
+| Expertise   | `/expertise/`   | `/en/expertise/`   |
+| Contacto    | `/contacto/`    | `/en/contact/`     |
+| CV          | `/cv/`          | `/en/cv/`          |
 
 ## Editar contenido
 
