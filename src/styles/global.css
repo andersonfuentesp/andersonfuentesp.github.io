@@ -26,6 +26,70 @@
   --color-brass-light: #b79361;
 }
 
+/* ===== Modo oscuro: remapeo de tokens (light mode intacto) ===== */
+:root {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #0e131e;
+  --color-surface: #171f2e;
+  --color-surface-2: #121926;
+  --color-ink: #eef1f6;
+  --color-navy: #e9edf4; /* invertido: titulares claros; botones = píldora clara con texto oscuro */
+  --color-navy-700: #ccd5e4;
+  --color-slate: #aeb8c7;
+  --color-slate-light: #808b9d;
+  --color-hairline: #222b3c;
+  --color-hairline-2: #313c53;
+  --color-brass: #c6a065;
+  --color-brass-light: #d8b884;
+}
+
+/* La hoja del CV y los sellos de logos permanecen claros (documento / marcas) */
+.force-light {
+  color-scheme: light;
+  --color-paper: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-surface-2: #fbfaf7;
+  --color-ink: #16181d;
+  --color-navy: #1a2740;
+  --color-navy-700: #26365a;
+  --color-slate: #55606f;
+  --color-slate-light: #7c8592;
+  --color-hairline: #e6e2d8;
+  --color-hairline-2: #d9d4c7;
+  --color-brass: #9a7b43;
+  --color-brass-light: #b79361;
+}
+
+/* Iconos de marca oscuros: respaldo claro solo en dark para que se vean */
+[data-theme='dark'] .tech-ico {
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Kicker del bloque destacado (se invierte a claro en dark) */
+[data-theme='dark'] .ft-kicker {
+  color: var(--color-brass);
+}
+
+/* Iconos del toggle de tema: luna en claro, sol en oscuro */
+.theme-toggle .icon-sun {
+  display: none;
+}
+[data-theme='dark'] .theme-toggle .icon-sun {
+  display: inline;
+}
+[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;

@@ -337,10 +337,24 @@ export const certifications: CertItem[] = [
     logo: '/logos/uap.svg',
   },
   {
+    name: 'Congreso Internacional de Ingeniería y Arquitectura — IA aplicada',
+    issuer: 'Universidad Autónoma del Perú',
+    year: '2023',
+    url: 'https://drive.google.com/file/d/1cmyvUKJVkmoW4GOnjSXV7lbsmwPL6_F7/view?usp=drive_link',
+    logo: '/logos/uap.svg',
+  },
+  {
     name: 'IEEE Engineering International Research Conference (EIRCON 2021)',
     issuer: 'Sección Perú del IEEE',
     year: '2021',
     url: 'https://drive.google.com/file/d/1vzs6_RsAfZJPpxX-cRcsTYtQTjDn39dZ/view?usp=sharing',
+    logo: '/logos/ieee.jpg',
+  },
+  {
+    name: 'Chair — Rama Estudiantil IEEE, Universidad Autónoma del Perú',
+    issuer: 'IEEE Peru Section',
+    year: '2022',
+    url: 'https://drive.google.com/file/d/1-zB0FnF-mWWu_v6kHFqFDpE8F-Xe5MRX/view?usp=drive_link',
     logo: '/logos/ieee.jpg',
   },
   {
