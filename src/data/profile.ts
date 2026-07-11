@@ -86,7 +86,7 @@ export const about = {
 
 export const experience: ExperienceItem[] = [
   {
-    role: { es: 'Senior Backend Engineer', en: 'Senior Backend Engineer' },
+    role: { es: 'Senior Backend Engineer — Pacífico Seguros', en: 'Senior Backend Engineer — Pacífico Seguros' },
     company: 'IDM Technology',
     context: {
       es: 'Compañía de tecnología y desarrollo de productos digitales.',
@@ -96,12 +96,12 @@ export const experience: ExperienceItem[] = [
     current: true,
     highlights: {
       es: [
-        'Liderazgo técnico en el diseño y evolución de arquitecturas backend escalables para productos digitales de alto tráfico.',
+        'Liderazgo técnico en el diseño y evolución de arquitecturas backend escalables para plataformas de alto tráfico del sector asegurador.',
         'Definición de estándares de ingeniería, buenas prácticas (Clean Code, testing) y mentoring técnico del equipo de desarrollo.',
         'Diseño de APIs, integraciones y servicios sobre infraestructura cloud, priorizando rendimiento, seguridad y observabilidad.',
       ],
       en: [
-        'Technical leadership in the design and evolution of scalable backend architectures for high-traffic digital products.',
+        'Technical leadership in the design and evolution of scalable backend architectures for high-traffic platforms in the insurance sector.',
         'Definition of engineering standards, best practices (Clean Code, testing) and technical mentoring of the development team.',
         'Design of APIs, integrations and services over cloud infrastructure, prioritizing performance, security and observability.',
       ],
@@ -118,21 +118,21 @@ export const experience: ExperienceItem[] = [
     period: { es: 'Dic. 2025 – May. 2026', en: 'Dec 2025 – May 2026' },
     highlights: {
       es: [
-        'Implementación y evolución de componentes backend con Java y Spring Boot, diseñando soluciones escalables y de bajo acoplamiento para el procesamiento de servicios financieros en plataforma bancaria (Clean Code, pruebas unitarias con JUnit y Mockito).',
+        'Evolución del componente distribuido del core bancario, en coordinación con los sistemas host (mainframe) de la entidad, aplicando arquitectura de software y principios de bajo acoplamiento con pruebas automatizadas de alta cobertura.',
         'Orquestación de despliegues y pases a certificación (UAT) sobre Microsoft Azure, validando estabilidad, seguridad y arquitectura previo a producción.',
-        'Reglas, validaciones y controles de calidad sobre core bancario con T-SQL, Stored Procedures y jobs/batches críticos para cumplimiento AML/PLAFT.',
-        'Diseño y ejecución de flujos ETL entre componentes host y distribuido con SQL Server Integration Services (SSIS).',
-        'Entregas bajo Scrum liderando ceremonias clave, gestión en Jira y pases DEV/UAT/PROD con runbooks.',
+        'Reglas, validaciones y controles de calidad sobre el core bancario con Stored Procedures y jobs/batches críticos para cumplimiento AML/PLAFT, reforzando trazabilidad y auditabilidad.',
+        'Diseño y ejecución de flujos ETL entre los componentes host y distribuido con SQL Server Integration Services (SSIS), optimizando la disponibilidad de datos para reportes regulatorios.',
+        'Gestión del proyecto bajo Scrum liderando ceremonias clave, con administración en Jira (historias, tareas, bugs) y pases DEV/UAT/PROD con runbooks y validaciones post-release.',
       ],
       en: [
-        'Built and evolved backend components with Java and Spring Boot, designing scalable, low-coupling solutions for financial-service processing on a banking platform (Clean Code, unit testing with JUnit and Mockito).',
+        'Evolved the distributed component of the banking core in coordination with the bank’s host (mainframe) systems, applying software architecture and low-coupling principles with high-coverage automated testing.',
         'Orchestrated deployments and UAT promotions on Microsoft Azure, validating stability, security and architecture before production.',
-        'Rules, validations and quality controls over banking core with T-SQL, Stored Procedures and critical jobs/batches for AML/PLAFT compliance.',
-        'Designed and executed ETL flows between host and distributed components with SQL Server Integration Services (SSIS).',
-        'Delivered under Scrum leading key ceremonies, Jira management and DEV/UAT/PROD promotions with runbooks.',
+        'Rules, validations and quality controls over the banking core with stored procedures and critical jobs/batches for AML/PLAFT compliance, reinforcing traceability and auditability.',
+        'Designed and executed ETL flows between the host and distributed components with SQL Server Integration Services (SSIS), optimizing data availability for regulatory reporting.',
+        'Managed delivery under Scrum leading key ceremonies, with Jira administration (stories, tasks, bugs) and DEV/UAT/PROD releases with runbooks and post-release validations.',
       ],
     },
-    stack: ['Java', 'Spring Boot', 'JUnit', 'Mockito', 'Azure', 'T-SQL', 'SSIS', 'Jira'],
+    stack: ['Arquitectura de software', 'Desarrollo distribuido', 'Stored Procedures', 'Jobs batch', 'SSIS', 'Azure', 'Jira · Scrum'],
   },
   {
     role: { es: 'Analista Encargado — Tax Technology & Transformation', en: 'Lead Analyst — Tax Technology & Transformation' },
@@ -279,6 +279,10 @@ export const leadershipAreas = [
 
 export const skillGroups = [
   {
+    title: { es: 'Gestión, Seguridad & Estándares', en: 'Management, Security & Standards' } as Record<Lang, string>,
+    items: ['Git', 'ISO 27001', 'Scrum', 'PMBOK', 'OWASP', 'OAuth / JWT'],
+  },
+  {
     title: { es: 'Desarrollo Full-Stack', en: 'Full-Stack Development' } as Record<Lang, string>,
     items: ['.NET / C#', 'Java / Spring', 'Python', 'Node.js', 'Laravel', 'Angular', 'React.js', 'Microservicios'],
   },
@@ -293,10 +297,6 @@ export const skillGroups = [
   {
     title: { es: 'Cloud, DevOps & Plataformas', en: 'Cloud, DevOps & Platforms' } as Record<Lang, string>,
     items: ['Azure', 'AWS', 'Power Platform', 'Docker', 'CI/CD', 'Linux', 'APIs REST'],
-  },
-  {
-    title: { es: 'Gestión, Seguridad & Estándares', en: 'Management, Security & Standards' } as Record<Lang, string>,
-    items: ['Git', 'ISO 27001', 'Scrum', 'PMBOK', 'OWASP', 'OAuth / JWT'],
   },
 ];
 
@@ -330,10 +330,16 @@ export const certifications: CertItem[] = [
     logo: '/logos/scrumstudy.svg',
   },
   {
-    name: 'Software Development, Secure Programming & Database Design (SQL · Java)',
+    name: 'Software Development & Secure Programming',
     issuer: 'Universidad Autónoma del Perú',
-    year: '2020 – 2023',
+    year: '2023',
     url: 'https://drive.google.com/file/d/14y3_kzXJISh7fjRJhYZDow3wQPZHNkbX/view?usp=sharing',
+    logo: '/logos/uap.jpg',
+  },
+  {
+    name: 'Database Design & Programming (SQL · Java)',
+    issuer: 'Universidad Autónoma del Perú',
+    year: '2020',
     logo: '/logos/uap.jpg',
   },
   {

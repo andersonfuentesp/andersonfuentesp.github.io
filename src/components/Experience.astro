@@ -13,25 +13,26 @@ const { lang } = Astro.props;
 
   <ol class="relative">
     <!-- Línea vertical continua (progresión) -->
-    <div class="pointer-events-none absolute left-[7px] top-1 bottom-1 w-px bg-gradient-to-b from-brass via-hairline-2 to-transparent sm:left-[calc(180px+7px)]"></div>
+    <div class="pointer-events-none absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-brass via-hairline-2 to-transparent sm:left-[calc(200px+7px)]"></div>
 
     {
       experience.map((job) => (
-        <li class="reveal relative pb-11 last:pb-0">
-          <div class="grid gap-x-10 gap-y-3 sm:grid-cols-[180px_1fr]">
-            <!-- Meta (periodo + empresa) -->
-            <div class="order-2 pl-9 sm:order-1 sm:pl-0 sm:text-right">
-              <p class="text-xs font-semibold uppercase tracking-wider text-brass">{job.period[lang]}</p>
-              <p class="mt-2 font-serif text-lg text-navy">{job.company}</p>
+        <li class="reveal relative pb-12 last:pb-0">
+          <div class="grid gap-x-12 gap-y-4 sm:grid-cols-[200px_1fr]">
+            <!-- Meta (periodo · empresa · contexto) -->
+            <div class="order-2 pl-10 sm:order-1 sm:pl-0 sm:pr-3 sm:text-right">
+              <p class="font-serif text-sm tracking-wide text-brass">{job.period[lang]}</p>
+              <p class="mt-1.5 font-serif text-xl leading-snug text-navy">{job.company}</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-light">{job.context[lang]}</p>
               {job.current && (
-                <span class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-brass/40 bg-brass/5 px-2.5 py-0.5 text-[11px] font-medium text-brass sm:ml-auto">
+                <span class="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-brass/40 bg-brass/5 px-2.5 py-0.5 text-[11px] font-medium text-brass">
                   {lang === 'es' ? 'Actualidad' : 'Present'}
                 </span>
               )}
             </div>
 
             <!-- Nodo del timeline -->
-            <span class="absolute left-0 top-1.5 flex h-4 w-4 items-center justify-center sm:left-[180px]">
+            <span class="absolute left-0 top-1.5 flex h-4 w-4 items-center justify-center sm:left-[200px]">
               {job.current ? (
                 <>
                   <span class="absolute inline-flex h-4 w-4 animate-ping rounded-full bg-brass/30" />
@@ -42,24 +43,25 @@ const { lang } = Astro.props;
               )}
             </span>
 
-            <!-- Contenido -->
-            <div class="order-3 pl-9 sm:order-2 sm:pl-0">
-              <h3 class="text-base font-semibold text-ink">{job.role[lang]}</h3>
-              <p class="mt-1 text-sm text-slate-light">{job.context[lang]}</p>
+            <!-- Contenido (tarjeta) -->
+            <div class="order-3 pl-10 sm:order-2 sm:pl-0">
+              <div class="border border-hairline-2 bg-surface p-6 transition duration-300 hover:-translate-y-0.5 hover:border-brass/40 hover:shadow-[0_24px_48px_-30px_rgba(26,39,64,0.4)] sm:p-7">
+                <h3 class="font-serif text-lg leading-snug text-navy sm:text-xl">{job.role[lang]}</h3>
 
-              <ul class="mt-4 space-y-2.5">
-                {job.highlights[lang].map((h) => (
-                  <li class="flex gap-3 text-sm leading-relaxed text-slate">
-                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-brass" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
+                <ul class="mt-4 space-y-2.5">
+                  {job.highlights[lang].map((h) => (
+                    <li class="flex gap-3 text-sm leading-relaxed text-slate">
+                      <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-brass" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
-                {job.stack.map((t) => (
-                  <span class="text-xs text-slate-light">{t}</span>
-                ))}
+                <div class="mt-5 flex flex-wrap gap-2 border-t border-hairline pt-4">
+                  {job.stack.map((t) => (
+                    <span class="rounded-md border border-hairline-2 bg-surface-2 px-2.5 py-1 text-xs text-slate">{t}</span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
