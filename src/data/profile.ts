@@ -76,11 +76,11 @@ export const about = {
   } as Record<Lang, string[]>,
   stats: [
     { value: '5+', label: { es: 'Años de experiencia', en: 'Years of experience' } },
-    { value: '50+', label: { es: 'Proyectos entregados', en: 'Projects delivered' } },
-    { value: '10K+', label: { es: 'Usuarios impactados en producción', en: 'Users impacted in production' } },
-    { value: '+40%', label: { es: 'Productividad operativa optimizada', en: 'Operational productivity gained' } },
+    { value: '60+', label: { es: 'Proyectos entregados', en: 'Projects delivered' } },
+    { value: '15K+', label: { es: 'Usuarios impactados en producción', en: 'Users impacted in production' } },
+    { value: '+50%', label: { es: 'Productividad operativa optimizada', en: 'Operational productivity gained' } },
     { value: '6+', label: { es: 'Países en LATAM y Centroamérica', en: 'Countries across LATAM & Central America' } },
-    { value: '2K+', label: { es: 'Horas/año automatizadas', en: 'Hours/year automated' } },
+    { value: '3K+', label: { es: 'Horas/año automatizadas', en: 'Hours/year automated' } },
   ] as { value: string; label: Record<Lang, string> }[],
 };
 
@@ -403,6 +403,20 @@ export const leadership = {
   ],
 };
 
+// Perfil ejecutivo del CV (más profundo que el resumen de la home).
+export const cvProfile: Record<Lang, string[]> = {
+  es: [
+    'Ingeniero de Sistemas colegiado, con más de 5 años de experiencia diseñando software y automatización en consultoría Big Four, banca y servicios TI corporativos. Convierto problemas complejos en soluciones robustas y escalables alineadas a los objetivos del negocio, con impacto medible en eficiencia operativa, cumplimiento normativo y continuidad del servicio.',
+    'Especialista en arquitectura de soluciones backend, microservicios y operación en Cloud, con un dominio complementario de automatización inteligente y transformación digital mediante RPA y Power Platform. Intervengo procesos de extremo a extremo, rediseñando modelos operativos completos en lugar de soluciones aisladas, dentro de entornos regulados y de misión crítica.',
+    'Con una visión técnica que orienta las decisiones de la dirección y el diseño de las soluciones de ingeniería, sostengo entornos de alto rendimiento con metodologías ágiles (Scrum) y prácticas DevOps, respaldadas por estándares internacionales de seguridad de la información y gestión de proyectos como ISO 27001 y PMBOK. Aporto criterio donde la decisión técnica pesa tanto como el resultado de negocio.',
+  ],
+  en: [
+    'Chartered Systems Engineer with over 5 years of experience designing software and automation across Big Four consulting, banking and corporate IT services. I turn complex problems into robust, scalable solutions aligned with business objectives, with measurable impact on operational efficiency, regulatory compliance and service continuity.',
+    'Specialist in backend solution architecture, microservices and cloud operations, complemented by intelligent automation and digital transformation through RPA and Power Platform. I work on processes end to end, redesigning complete operating models rather than isolated fixes, within regulated, mission-critical environments.',
+    'With a technical vision that informs leadership decisions and engineering design, I sustain high-performing environments through agile methodologies (Scrum) and DevOps practices, backed by international standards for information security and project management such as ISO 27001 and PMBOK. I bring judgment where the technical call weighs as much as the business outcome.',
+  ],
+};
+
 // ===== Portafolio de proyectos =====
 export interface Project {
   name: Record<Lang, string>;
@@ -412,35 +426,68 @@ export interface Project {
   period: string;
   summary: Record<Lang, string>;
   stack: string[];
-  featured?: boolean;
 }
 
 export const projects: Project[] = [
   {
-    name: { es: 'Plataforma web de pedidos y tablero operativo', en: 'Order management web platform & operations dashboard' },
+    name: { es: 'Core bancario — evolución del componente distribuido', en: 'Banking core — distributed component evolution' },
+    client: 'Interbank',
+    org: 'EVOL (TSnet)',
+    country: { es: 'Lima, Perú', en: 'Lima, Peru' },
+    period: '2025 – 2026',
+    summary: {
+      es: 'Evolución del core bancario en su componente distribuido, en coordinación con los sistemas host (mainframe) de la entidad: arquitectura de software para el procesamiento de servicios financieros, controles de cumplimiento AML/PLAFT con Stored Procedures y jobs críticos, y flujos de datos para reportes regulatorios, con gestión del proyecto bajo Scrum en Jira y pases certificados a producción.',
+      en: 'Evolution of the banking core on its distributed side, in coordination with the bank’s host (mainframe) systems: software architecture for financial-service processing, AML/PLAFT compliance controls with stored procedures and critical jobs, and data flows for regulatory reporting, managed under Scrum in Jira with certified production releases.',
+    },
+    stack: ['Arquitectura de software', 'Desarrollo distribuido', 'Stored Procedures', 'Jobs batch', 'SSIS', 'Jira · Scrum', 'Azure'],
+  },
+  {
+    name: { es: 'Radar Ciudadano — plataforma de atención municipal', en: 'Radar Ciudadano — municipal citizen-service platform' },
+    client: 'Municipios de CDMX',
+    org: 'Grupo ITAAI',
+    country: { es: 'México · CDMX', en: 'Mexico · CDMX' },
+    period: '2024',
+    summary: {
+      es: 'Plataforma de reporte y atención ciudadana para municipios de la CDMX: portal web administrativo para registrar, asignar y dar seguimiento a los reportes, y aplicación móvil para el ciudadano, con trazabilidad de extremo a extremo del ciclo de atención municipal.',
+      en: 'Citizen reporting and service platform for CDMX municipalities: an administrative web portal to register, assign and track reports, plus a citizen-facing mobile app, with end-to-end traceability of the municipal service cycle.',
+    },
+    stack: ['Laravel', 'Flutter · Dart', 'Android', 'REST APIs', 'MySQL'],
+  },
+  {
+    name: { es: 'Tablero operativo en tiempo real (tacómetro)', en: 'Real-time operations dashboard (tachometer)' },
     client: 'Vendemax',
     org: 'Grupo ITAAI',
     country: { es: 'México · CDMX', en: 'Mexico · CDMX' },
     period: '2024',
     summary: {
-      es: 'Portal web de registro y administración de pedidos con un tablero de indicadores en tiempo real (tacómetro) para el seguimiento operativo del negocio, permitiendo decisiones ágiles sobre datos actualizados al instante.',
-      en: 'Web portal for order registration and management with a real-time indicator dashboard (tachometer) for operational monitoring, enabling fast decisions on live data.',
+      es: 'Tablero de indicadores en tiempo real para la dirección del negocio: consolida la operación diaria de pedidos y ventas en métricas accionables al instante, sobre infraestructura Linux administrada en la nube de IONOS.',
+      en: 'Real-time KPI dashboard for business leadership: it consolidates the daily order and sales operation into instantly actionable metrics, on Linux infrastructure managed on the IONOS cloud.',
     },
-    stack: ['Laravel', 'Next.js', 'Node.js', 'MySQL'],
-    featured: true,
+    stack: ['Next.js', 'Node.js', 'MySQL', 'Linux Ubuntu', 'PM2', 'IONOS'],
   },
   {
-    name: { es: 'App de pedidos en campo', en: 'Field ordering mobile app' },
+    name: { es: 'Plataforma web de pedidos en campo', en: 'Field ordering web platform' },
     client: 'Tortillas Mateo · Vendemax',
     org: 'Grupo ITAAI',
     country: { es: 'México · CDMX', en: 'Mexico · CDMX' },
     period: '2024',
     summary: {
-      es: 'Aplicación móvil nativa en Java / Android integrada con APIs REST para el registro, gestión y trazabilidad de órdenes en campo, agilizando la toma de pedidos del cliente y la sincronización con la operación central.',
-      en: 'Native Java / Android mobile app integrated with REST APIs for field order registration, management and traceability, streamlining customer ordering and sync with the central operation.',
+      es: 'Aplicación web para el registro, gestión y trazabilidad de pedidos en campo, integrada mediante APIs REST con la operación central; agiliza la toma de pedidos del cliente y el control comercial de la distribución.',
+      en: 'Web application for registering, managing and tracing field orders, integrated with the central operation through REST APIs; it streamlines customer order taking and the commercial control of distribution.',
     },
-    stack: ['Java', 'Android', 'REST APIs', 'MySQL'],
-    featured: true,
+    stack: ['Laravel', 'Laravel Breeze', 'REST APIs', 'MySQL', 'IONOS'],
+  },
+  {
+    name: { es: 'Gestión de procesos notariales', en: 'Notarial process management' },
+    client: 'Notaría en CDMX',
+    org: 'Grupo ITAAI',
+    country: { es: 'México · CDMX', en: 'Mexico · CDMX' },
+    period: '2024',
+    summary: {
+      es: 'Aplicativo web para la gestión integral de los procesos de una notaría: expedientes, documentos, clientes y catálogos, digitalizando el flujo documental y el control operativo del despacho.',
+      en: 'Web application for the end-to-end management of a notary office’s processes: case files, documents, clients and catalogs, digitizing the document flow and the operational control of the practice.',
+    },
+    stack: ['Laravel', 'JavaScript', 'REST APIs', 'MySQL', 'IONOS'],
   },
   {
     name: { es: 'Transformación digital institucional', en: 'Institutional digital transformation' },
@@ -449,11 +496,10 @@ export const projects: Project[] = [
     country: { es: 'Lima, Perú', en: 'Lima, Peru' },
     period: '2024',
     summary: {
-      es: 'Implementación integral de la plataforma institucional en la nube sobre Microsoft Azure, Laravel y MySQL, digitalizando y automatizando procesos académicos y administrativos sobre infraestructura escalable.',
-      en: 'End-to-end implementation of the institutional cloud platform on Microsoft Azure, Laravel and MySQL, digitizing and automating academic and administrative processes on scalable infrastructure.',
+      es: 'Implementación integral de la plataforma institucional en la nube, digitalizando y automatizando los procesos académicos y administrativos del instituto sobre infraestructura escalable.',
+      en: 'End-to-end implementation of the institutional cloud platform, digitizing and automating the institute’s academic and administrative processes on scalable infrastructure.',
     },
     stack: ['Microsoft Azure', 'Laravel', 'MySQL', 'Linux / Plesk'],
-    featured: true,
   },
   {
     name: { es: 'Plataforma web y automatización de procesos', en: 'Web platform & process automation' },
@@ -474,11 +520,10 @@ export const projects: Project[] = [
     country: { es: 'Guatemala · Nicaragua · El Salvador', en: 'Guatemala · Nicaragua · El Salvador' },
     period: '2023',
     summary: {
-      es: 'Soluciones de procesamiento masivo de datos y analítica geoespacial en Python sobre Oracle/PostGIS y BigQuery, con Machine Learning para cartografía y segmentación de operaciones en Centroamérica.',
-      en: 'Massive data processing and geospatial analytics in Python over Oracle/PostGIS and BigQuery, with Machine Learning for cartography and segmentation of operations across Central America.',
+      es: 'Soluciones de procesamiento masivo de datos y analítica geoespacial con Machine Learning para cartografía y segmentación de operaciones de telecomunicaciones en Centroamérica, acelerando la entrega de información a las áreas de negocio.',
+      en: 'Massive data processing and geospatial analytics with Machine Learning for cartography and segmentation of telecom operations across Central America, accelerating information delivery to business areas.',
     },
     stack: ['Python', 'Oracle / PostGIS', 'BigQuery', 'Machine Learning'],
-    featured: true,
   },
   {
     name: { es: 'Plataforma de Tax Technology (.NET)', en: 'Tax Technology platform (.NET)' },
@@ -487,34 +532,46 @@ export const projects: Project[] = [
     country: { es: 'Lima, Perú', en: 'Lima, Peru' },
     period: '2022 – 2025',
     summary: {
-      es: 'Arquitectura central (.NET) y canal único de servicios digitales para más de 600 usuarios, integrando IA/RPA, automatizaciones y servicios integrados con SUNAT (SIRE, IGV, facturación electrónica).',
-      en: 'Central architecture (.NET) and single digital-services channel for 600+ users, integrating AI/RPA, automations and SUNAT-integrated services (SIRE, IGV, e-invoicing).',
+      es: 'Arquitectura central y canal único de servicios digitales del área para más de 600 usuarios, integrando IA/RPA, automatizaciones y controles tributario-contables en una operación escalable con control de accesos y monitoreo.',
+      en: 'Central architecture and the area’s single digital-services channel for 600+ users, integrating AI/RPA, automations and tax-accounting controls into a scalable operation with access control and monitoring.',
     },
     stack: ['.NET', 'React.js', 'Power Platform', 'Python', 'UiPath'],
   },
   {
-    name: { es: 'Integración tributaria con SUNAT y facturación electrónica', en: 'SUNAT tax integration & e-invoicing' },
+    name: { es: 'Integración tributaria con SUNAT', en: 'SUNAT tax integration' },
     client: 'Ernst & Young (EY)',
     org: 'Ernst & Young',
     country: { es: 'Lima, Perú', en: 'Lima, Peru' },
     period: '2022 – 2025',
     summary: {
-      es: 'Servicios backend integrados con SUNAT (pruebas digitales SIRE, IGV mensual, Invoice Portal) y validación/conciliación de facturación electrónica, con orquestación de APIs y colas sobre .NET/Python; +30% de ingresos del área.',
-      en: 'Backend services integrated with SUNAT (SIRE digital testing, monthly IGV, Invoice Portal) and e-invoicing validation/reconciliation, with API and queue orchestration on .NET/Python; +30% area revenue.',
+      es: 'Servicios backend integrados con SUNAT (pruebas digitales SIRE, IGV mensual, Invoice Portal) para las validaciones tributarias de la cartera de clientes, con orquestación de APIs y colas; impacto de +30% en los ingresos del área.',
+      en: 'Backend services integrated with SUNAT (SIRE digital testing, monthly IGV, Invoice Portal) for the client portfolio’s tax validations, with API and queue orchestration; +30% impact on area revenue.',
     },
     stack: ['.NET', 'Python', 'REST APIs', 'SUNAT', 'SQL Server'],
   },
   {
-    name: { es: 'Componentes de core bancario', en: 'Banking core components' },
-    client: 'Interbank',
-    org: 'EVOL (TSnet)',
+    name: { es: 'Automatización de estados financieros (EEFF)', en: 'Financial statements automation' },
+    client: 'Ernst & Young (EY)',
+    org: 'Tax Outsourcing Services',
     country: { es: 'Lima, Perú', en: 'Lima, Peru' },
-    period: '2025 – 2026',
+    period: '2021 – 2022',
     summary: {
-      es: 'Componentes backend con Java y Spring Boot para el procesamiento de servicios financieros, con controles de cumplimiento AML/PLAFT, flujos ETL (SSIS) y pases a producción sobre Microsoft Azure.',
-      en: 'Backend components in Java and Spring Boot for financial-service processing, with AML/PLAFT compliance controls, ETL flows (SSIS) and production releases on Microsoft Azure.',
+      es: 'Automatización de la preparación de estados financieros para clientes de múltiples industrias del área de Tax Outsourcing: extracción y procesamiento de datos desde SAP B1 y generación automática de EEFF y reportes, acelerando los cierres contables y liberando horas del equipo.',
+      en: 'Automated preparation of financial statements for clients across industries in Tax Outsourcing: data extraction and processing from SAP B1 with automatic FS and report generation, accelerating closings and freeing team hours.',
     },
-    stack: ['Java', 'Spring Boot', 'Azure', 'T-SQL', 'SSIS'],
+    stack: ['Python', 'VBA', 'RPA', 'SAP B1'],
+  },
+  {
+    name: { es: 'Automatización contable sobre SAP B1', en: 'Accounting automation on SAP B1' },
+    client: 'Ernst & Young (EY)',
+    org: 'Ernst & Young',
+    country: { es: 'Lima, Perú', en: 'Lima, Peru' },
+    period: '2021 – 2023',
+    summary: {
+      es: 'Suite de automatización para los procesos contables de la cartera de clientes de la firma en SAP B1, bajo la metodología EY: conciliaciones bancarias, lectura y validación masiva de XML y herramientas de compras/ventas, elevando la calidad de datos y la puntualidad de los cierres.',
+      en: 'Automation suite for the accounting processes of the firm’s SAP B1 client portfolio, under the EY methodology: bank reconciliations, massive XML reading and validation, and purchase/sales tools, raising data quality and closing punctuality.',
+    },
+    stack: ['Python', 'VBA', 'SQL', 'SAP B1', 'RPA'],
   },
 ];
 

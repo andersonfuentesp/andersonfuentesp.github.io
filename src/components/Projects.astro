@@ -20,12 +20,17 @@ const filterDefs: { key: string; label: Record<Lang, string> }[] = [
 ];
 const count = (k: string) => (k === 'all' ? items.length : items.filter((p) => p.region === k).length);
 const filters = filterDefs.filter((f) => count(f.key) > 0);
+
+const t = {
+  es: { region: 'Región', objective: 'Objetivo de negocio', stack: 'Stack tecnológico' },
+  en: { region: 'Region', objective: 'Business objective', stack: 'Technology stack' },
+}[lang];
 ---
 
-<section class="mx-auto max-w-5xl px-6 py-12 sm:px-8 sm:py-16">
+<section class="mx-auto max-w-5xl px-6 py-10 sm:px-8 sm:py-14">
   <!-- Filtro ejecutivo por región -->
-  <div class="reveal mb-10 flex flex-wrap items-center gap-2.5" role="group" aria-label={lang === 'es' ? 'Filtrar por región' : 'Filter by region'}>
-    <span class="mr-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-light">{lang === 'es' ? 'Región' : 'Region'}</span>
+  <div class="reveal mb-2 flex flex-wrap items-center gap-2.5" role="group" aria-label={lang === 'es' ? 'Filtrar por región' : 'Filter by region'}>
+    <span class="mr-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-light">{t.region}</span>
     {
       filters.map((f, i) => (
         <button type="button" class:list={['pf-filter', { 'is-active': i === 0 }]} data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -36,37 +41,41 @@ const filters = filterDefs.filter((f) => count(f.key) > 0);
     }
   </div>
 
-  <div id="pf-grid" class="grid gap-x-7 gap-y-8 sm:grid-cols-2">
+  <!-- Case studies -->
+  <div id="pf-grid">
     {
       items.map((p, i) => (
-        <article class="pf-card reveal group relative flex flex-col overflow-hidden border border-hairline-2 bg-surface p-7 transition duration-300 hover:-translate-y-1 hover:border-brass/50 hover:shadow-[0_28px_60px_-32px_rgba(26,39,64,0.45)]" data-region={p.region}>
-          <span class="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-brass to-brass-light transition-transform duration-300 group-hover:scale-x-100" />
-
-          <div class="mb-5 flex items-center justify-between gap-3">
-            <span class="font-serif text-lg text-brass">{String(i + 1).padStart(2, '0')}</span>
-            <span class="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-slate-light">
+        <article class="pf-card reveal group grid gap-x-10 gap-y-4 border-b border-hairline py-10 sm:grid-cols-[190px_1fr]" data-region={p.region}>
+          <!-- Meta -->
+          <div>
+            <span class="font-serif text-xl text-brass">{String(i + 1).padStart(2, '0')}</span>
+            <p class="mt-3 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-light">
               <svg class="h-3 w-3 shrink-0 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z" />
                 <circle cx="12" cy="10" r="2.4" />
               </svg>
-              <span>{p.country[lang]}</span>
-              <span class="text-hairline-2">·</span>
-              <span>{p.period}</span>
-            </span>
+              {p.country[lang]}
+            </p>
+            <p class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brass">{p.period}</p>
           </div>
 
-          <h3 class="font-serif text-xl leading-snug text-navy sm:text-[22px]">{p.name[lang]}</h3>
-          <p class="mt-2 text-[13px] font-medium text-ink">
-            {p.client}
-            {p.org && <span class="text-slate-light"> · {p.org}</span>}
-          </p>
+          <!-- Contenido -->
+          <div>
+            <h3 class="font-serif text-[22px] leading-snug text-navy transition-colors sm:text-2xl">{p.name[lang]}</h3>
+            <p class="mt-1.5 text-[13px] font-medium text-ink">
+              {p.client}
+              {p.org && <span class="text-slate-light"> · {p.org}</span>}
+            </p>
 
-          <p class="mt-4 flex-1 text-sm leading-relaxed text-slate">{p.summary[lang]}</p>
+            <p class="mt-5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-light">{t.objective}</p>
+            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate">{p.summary[lang]}</p>
 
-          <div class="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-hairline pt-4">
-            {p.stack.map((t) => (
-              <span class="text-xs text-slate">{t}</span>
-            ))}
+            <p class="mt-5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-light">{t.stack}</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {p.stack.map((s) => (
+                <span class="rounded-md border border-hairline-2 bg-surface px-2.5 py-1 text-xs text-slate transition group-hover:border-brass/40">{s}</span>
+              ))}
+            </div>
           </div>
         </article>
       ))
@@ -97,6 +106,9 @@ const filters = filterDefs.filter((f) => count(f.key) > 0);
     background: var(--color-navy);
     border-color: var(--color-navy);
     color: var(--color-paper);
+  }
+  [data-theme='dark'] .pf-filter.is-active {
+    color: #0e131e;
   }
   .pf-count {
     font-size: 11px;
