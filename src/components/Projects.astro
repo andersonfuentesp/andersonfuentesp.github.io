@@ -45,36 +45,45 @@ const t = {
   <div id="pf-grid">
     {
       items.map((p, i) => (
-        <article class="pf-card reveal group grid gap-x-10 gap-y-4 border-b border-hairline py-10 sm:grid-cols-[190px_1fr]" data-region={p.region}>
-          <!-- Meta -->
-          <div>
-            <span class="font-serif text-xl text-brass">{String(i + 1).padStart(2, '0')}</span>
-            <p class="mt-3 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-light">
-              <svg class="h-3 w-3 shrink-0 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z" />
-                <circle cx="12" cy="10" r="2.4" />
-              </svg>
-              {p.country[lang]}
-            </p>
-            <p class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brass">{p.period}</p>
-          </div>
+        <article class="pf-card reveal group relative border-b border-hairline py-10 transition-colors duration-300 hover:bg-surface-2 sm:-mx-6 sm:px-6" data-region={p.region}>
+          <span class="pointer-events-none absolute bottom-10 left-0 top-10 hidden w-[3px] origin-top scale-y-0 bg-gradient-to-b from-brass to-brass-light transition-transform duration-300 group-hover:scale-y-100 sm:block" />
 
-          <!-- Contenido -->
-          <div>
-            <h3 class="font-serif text-[22px] leading-snug text-navy transition-colors sm:text-2xl">{p.name[lang]}</h3>
-            <p class="mt-1.5 text-[13px] font-medium text-ink">
-              {p.client}
-              {p.org && <span class="text-slate-light"> · {p.org}</span>}
-            </p>
+          <div class="grid gap-x-10 gap-y-5 sm:grid-cols-[180px_1fr]">
+            <!-- Meta -->
+            <div>
+              <span class="font-serif text-2xl leading-none text-brass">{String(i + 1).padStart(2, '0')}</span>
+              <p class="mt-4 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-light">
+                <svg class="h-3 w-3 shrink-0 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.4" />
+                </svg>
+                {p.country[lang]}
+              </p>
+              <p class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brass">{p.period}</p>
+            </div>
 
-            <p class="mt-5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-light">{t.objective}</p>
-            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate">{p.summary[lang]}</p>
+            <!-- Contenido -->
+            <div class="min-w-0">
+              <h3 class="font-serif text-[22px] leading-snug text-navy sm:text-2xl">{p.name[lang]}</h3>
+              <p class="mt-1.5 text-[13px] font-medium text-ink">
+                {p.client}
+                {p.org && <span class="text-slate-light"> · {p.org}</span>}
+              </p>
 
-            <p class="mt-5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-light">{t.stack}</p>
-            <div class="mt-2 flex flex-wrap gap-2">
-              {p.stack.map((s) => (
-                <span class="rounded-md border border-hairline-2 bg-surface px-2.5 py-1 text-xs text-slate transition group-hover:border-brass/40">{s}</span>
-              ))}
+              <div class="mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-[1.6fr_1fr]">
+                <div>
+                  <p class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-light">{t.objective}</p>
+                  <p class="mt-2 text-sm leading-relaxed text-slate">{p.summary[lang]}</p>
+                </div>
+                <div class="lg:border-l lg:border-hairline lg:pl-8">
+                  <p class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-light">{t.stack}</p>
+                  <div class="mt-2.5 flex flex-wrap gap-2">
+                    {p.stack.map((s) => (
+                      <span class="rounded-md border border-hairline-2 bg-surface px-2.5 py-1 text-xs text-slate transition group-hover:border-brass/40">{s}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </article>

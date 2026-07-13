@@ -371,6 +371,13 @@ export const certifications: CertItem[] = [
     logo: '/logos/pucp.jpg',
   },
   {
+    name: 'Ingeniería Inversa, Manufactura Aditiva y Diseño Industrial — SOLIDWORKS (CSWA)',
+    issuer: 'Fundación Universitaria Konrad Lorenz',
+    year: '2022',
+    url: 'https://drive.google.com/file/d/1soN_QifRdY12VfIvVdU8Pi8wka8RG2JS/view?usp=drive_link',
+    logo: '/logos/konradlorenz.jpg',
+  },
+  {
     name: 'Colegiatura Profesional · CIP N.° 373783',
     issuer: 'Colegio de Ingenieros del Perú',
     year: '2025',

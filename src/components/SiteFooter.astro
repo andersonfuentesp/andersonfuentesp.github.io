@@ -1,6 +1,6 @@
 ---
 import { contact, ui, type Lang } from '../data/profile';
-import { routes } from '../data/routes';
+import { navRoutes } from '../data/routes';
 
 interface Props {
   lang: Lang;
@@ -18,7 +18,7 @@ const year = 2026;
       </div>
 
       <nav class="flex flex-wrap gap-x-8 gap-y-2 text-sm">
-        {routes.map((r) => (
+        {navRoutes.map((r) => (
           <a href={r.path[lang]} class="link-underline text-slate transition hover:text-navy">{r.label[lang]}</a>
         ))}
       </nav>

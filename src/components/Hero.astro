@@ -7,7 +7,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const portfolioHref = routeById('portfolio').path[lang];
-const cvHref = routeById('cv').path[lang];
+const careerHref = routeById('career').path[lang];
 const subtitleParts = hero.subtitle[lang].split(' · ');
 ---
 
@@ -41,14 +41,14 @@ const subtitleParts = hero.subtitle[lang].split(' · ');
           {hero.ctaPrimary[lang]}
           <span class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
         </a>
-        <a href={cvHref} class="link-underline text-sm font-medium text-navy">
-          {hero.ctaSecondary[lang]} &rarr;
+        <a href={careerHref} class="link-underline text-sm font-medium text-navy">
+          {lang === 'es' ? 'Ver trayectoria' : 'View career'} &rarr;
         </a>
       </div>
     </div>
 
     <!-- Foto -->
-    <div class="reveal order-1 mx-auto w-full max-w-[248px] md:order-2">
+    <div class="reveal order-1 mx-auto w-full max-w-[224px] md:order-2">
       <div class="relative">
         <div class="absolute -right-2.5 -top-2.5 h-full w-full border border-brass/40"></div>
         <img

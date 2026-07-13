@@ -1,13 +1,11 @@
 ---
 import SectionHead from './SectionHead.astro';
 import { contact, ui, type Lang } from '../data/profile';
-import { routeById } from '../data/routes';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const cvHref = routeById('cv').path[lang];
 
 const channels = [
   {
@@ -29,13 +27,6 @@ const channels = [
     value: contact.location[lang],
     href: null,
     icon: 'M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z M12 10a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
-    external: false,
-  },
-  {
-    label: ui.contact.cvLabel[lang],
-    value: lang === 'es' ? 'Ver CV digital' : 'View digital CV',
-    href: cvHref,
-    icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z',
     external: false,
   },
 ];
@@ -73,7 +64,7 @@ const channels = [
       </div>
 
       <!-- Canales -->
-      <div class="mt-12 grid gap-x-10 gap-y-9 border-t border-paper/15 pt-9 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-12 grid gap-x-10 gap-y-9 border-t border-paper/15 pt-9 sm:grid-cols-3">
         {
           channels.map((c) => {
             const Tag = c.href ? 'a' : 'div';
