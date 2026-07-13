@@ -330,16 +330,16 @@ export const certifications: CertItem[] = [
     logo: '/logos/scrumstudy.svg',
   },
   {
+    name: 'Colegiatura Profesional · CIP N.° 373783',
+    issuer: 'Colegio de Ingenieros del Perú',
+    year: '2025',
+    logo: '/logos/cip.jpg',
+  },
+  {
     name: 'Software Development & Secure Programming',
     issuer: 'Universidad Autónoma del Perú',
     year: '2023',
     url: 'https://drive.google.com/file/d/14y3_kzXJISh7fjRJhYZDow3wQPZHNkbX/view?usp=sharing',
-    logo: '/logos/uap.jpg',
-  },
-  {
-    name: 'Database Design & Programming (SQL · Java)',
-    issuer: 'Universidad Autónoma del Perú',
-    year: '2020',
     logo: '/logos/uap.jpg',
   },
   {
@@ -350,17 +350,24 @@ export const certifications: CertItem[] = [
     logo: '/logos/uap.jpg',
   },
   {
-    name: 'IEEE Engineering International Research Conference (EIRCON 2021)',
-    issuer: 'Sección Perú del IEEE',
-    year: '2021',
-    url: 'https://drive.google.com/file/d/1vzs6_RsAfZJPpxX-cRcsTYtQTjDn39dZ/view?usp=sharing',
-    logo: '/logos/ieee.jpg',
-  },
-  {
     name: 'Chair — Rama Estudiantil IEEE, Universidad Autónoma del Perú',
     issuer: 'IEEE Peru Section',
     year: '2022',
     url: 'https://drive.google.com/file/d/1-zB0FnF-mWWu_v6kHFqFDpE8F-Xe5MRX/view?usp=drive_link',
+    logo: '/logos/ieee.jpg',
+  },
+  {
+    name: 'Ingeniería Inversa, Manufactura Aditiva y Diseño Industrial — SOLIDWORKS (CSWA)',
+    issuer: 'Fundación Universitaria Konrad Lorenz',
+    year: '2022',
+    url: 'https://drive.google.com/file/d/1soN_QifRdY12VfIvVdU8Pi8wka8RG2JS/view?usp=drive_link',
+    logo: '/logos/konradlorenz.jpg',
+  },
+  {
+    name: 'IEEE Engineering International Research Conference (EIRCON 2021)',
+    issuer: 'Sección Perú del IEEE',
+    year: '2021',
+    url: 'https://drive.google.com/file/d/1vzs6_RsAfZJPpxX-cRcsTYtQTjDn39dZ/view?usp=sharing',
     logo: '/logos/ieee.jpg',
   },
   {
@@ -371,17 +378,11 @@ export const certifications: CertItem[] = [
     logo: '/logos/pucp.jpg',
   },
   {
-    name: 'Ingeniería Inversa, Manufactura Aditiva y Diseño Industrial — SOLIDWORKS (CSWA)',
-    issuer: 'Fundación Universitaria Konrad Lorenz',
-    year: '2022',
-    url: 'https://drive.google.com/file/d/1soN_QifRdY12VfIvVdU8Pi8wka8RG2JS/view?usp=drive_link',
-    logo: '/logos/konradlorenz.jpg',
-  },
-  {
-    name: 'Colegiatura Profesional · CIP N.° 373783',
-    issuer: 'Colegio de Ingenieros del Perú',
-    year: '2025',
-    logo: '/logos/cip.jpg',
+    name: 'Database Design & Programming (SQL · Java)',
+    issuer: 'Universidad Autónoma del Perú',
+    year: '2020',
+    url: 'https://drive.google.com/file/d/14y3_kzXJISh7fjRJhYZDow3wQPZHNkbX/view?usp=sharing',
+    logo: '/logos/uap.jpg',
   },
 ];
 
