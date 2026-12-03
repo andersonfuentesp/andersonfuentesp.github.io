@@ -1,0 +1,108 @@
+---
+// Barra "en esta página" para páginas largas: fija bajo el encabezado y resalta la
+// sección que se está leyendo. En móvil se desplaza horizontalmente.
+interface Props {
+  items: { id: string; label: string }[];
+  label: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<nav aria-label={label} class="section-nav sticky top-16 z-40 border-b border-line bg-canvas/85 backdrop-blur-xl backdrop-saturate-150">
+  <div class="wrap">
+    <ul class="section-nav-list flex gap-1 overflow-x-auto py-2.5">
+      {
+        items.map((it) => (
+          <li class="shrink-0">
+            <a href={`#${it.id}`} class="section-link" data-target={it.id}>
+              {it.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .section-nav-list {
+    scrollbar-width: none;
+  }
+  .section-nav-list::-webkit-scrollbar {
+    display: none;
+  }
+  .section-link {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .section-link:hover {
+    background: var(--color-surface-2);
+    color: var(--color-ink);
+  }
+  .section-link.is-active {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+</style>
+
+<script>
+  // Marca como activa la sección que cruza el centro de la pantalla.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.section-link'));
+  const list = document.querySelector<HTMLElement>('.section-nav-list');
+  const setActive = (id: string) => {
+    links.forEach((a) => {
+      const on = a.dataset.target === id;
+      a.classList.toggle('is-active', on);
+      if (on) {
+        a.setAttribute('aria-current', 'true');
+        if (list) list.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  };
+  // Marca la barra como fija (data-stuck) cuando queda pegada bajo el encabezado.
+  const bar = document.querySelector<HTMLElement>('.section-nav');
+  if (bar) {
+    const offset = parseFloat(getComputedStyle(bar).top) || 64;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      bar.toggleAttribute('data-stuck', bar.getBoundingClientRect().top <= offset + 0.5);
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    links.forEach((a) => {
+      const section = document.getElementById(a.dataset.target ?? '');
+      if (section) io.observe(section);
+    });
+  }
+</script>

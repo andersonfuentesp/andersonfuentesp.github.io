@@ -1,0 +1,319 @@
+---
+// Caso de estudio: Pacífico Seguros · notificaciones push (visual y sin datos del cliente).
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../PageHeader.astro';
+import SectionHead from '../SectionHead.astro';
+import KpiGrid from '../KpiGrid.astro';
+import ArchitectureDiagram from '../ArchitectureDiagram.astro';
+import DeliveryPipeline from '../DeliveryPipeline.astro';
+import ContactCta from '../ContactCta.astro';
+import Icon from '../Icon.astro';
+import TechIcon from '../TechIcon.astro';
+import SectionNav from '../SectionNav.astro';
+import { type Lang } from '../../data/profile';
+import { pacificoCase as c } from '../../data/pacifico';
+import { routeById } from '../../data/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const portfolioHref = routeById('portfolio').path[lang];
+const careerHref = routeById('career').path[lang];
+const homeHref = routeById('home').path[lang];
+const initiativesId = lang === 'es' ? 'iniciativas' : 'initiatives';
+
+// Navegación por secciones del caso.
+const ids = {
+  es: { results: 'resultados', challenge: 'reto', arch: 'arquitectura', delivery: 'entrega', decisions: 'decisiones', lead: 'liderazgo', timeline: 'linea-de-tiempo' },
+  en: { results: 'results', challenge: 'challenge', arch: 'architecture', delivery: 'delivery', decisions: 'decisions', lead: 'leadership', timeline: 'timeline' },
+}[lang];
+const nav = {
+  label: lang === 'es' ? 'Secciones del caso' : 'Case sections',
+  items: [
+    { id: ids.results, label: lang === 'es' ? 'Resultados' : 'Results' },
+    { id: ids.challenge, label: lang === 'es' ? 'El reto' : 'Challenge' },
+    { id: ids.arch, label: lang === 'es' ? 'Arquitectura' : 'Architecture' },
+    { id: initiativesId, label: lang === 'es' ? 'Iniciativas' : 'Initiatives' },
+    { id: ids.delivery, label: lang === 'es' ? 'Entrega' : 'Delivery' },
+    { id: ids.decisions, label: lang === 'es' ? 'Decisiones' : 'Decisions' },
+    { id: ids.lead, label: lang === 'es' ? 'Liderazgo' : 'Leadership' },
+    { id: ids.timeline, label: lang === 'es' ? 'Línea de tiempo' : 'Timeline' },
+  ],
+};
+
+const t = {
+  es: {
+    title: 'Caso Pacífico Seguros: plataforma de notificaciones push — Anderson Fuentes',
+    description:
+      'Caso de estudio: diseño, migración y puesta en producción de la plataforma de notificaciones push de Mi Espacio Pacífico sobre Azure (AKS, Service Bus, API Management).',
+    home: 'Inicio',
+    portfolio: 'Portafolio',
+    crumb: 'Pacífico Seguros',
+    resultsEyebrow: 'Resultados',
+    resultsTitle: 'La entrega en cifras',
+    challengeEyebrow: 'El reto',
+    archEyebrow: 'Arquitectura',
+    archTitle: 'Del aplicativo al dispositivo del cliente',
+    initEyebrow: 'Iniciativas',
+    initTitle: 'Ocho iniciativas, de la plataforma a la IA',
+    deliveryEyebrow: 'Entrega',
+    deliveryTitle: 'Cómo llega un cambio a producción',
+    decisionsEyebrow: 'Decisiones técnicas',
+    decisionsTitle: 'Decisiones que hicieron la diferencia',
+    govEyebrow: 'Liderazgo técnico',
+    govTitle: 'Más allá del código',
+    stackEyebrow: 'Stack',
+    stackTitle: 'Tecnologías del caso',
+    timelineEyebrow: 'Línea de tiempo',
+    timelineTitle: '2026, mes a mes',
+    back: 'Volver al portafolio',
+    next: 'Ver la trayectoria completa',
+  },
+  en: {
+    title: 'Pacífico Seguros case: push notification platform — Anderson Fuentes',
+    description:
+      'Case study: design, migration and production rollout of the Mi Espacio Pacífico push notification platform on Azure (AKS, Service Bus, API Management).',
+    home: 'Home',
+    portfolio: 'Portfolio',
+    crumb: 'Pacífico Seguros',
+    resultsEyebrow: 'Results',
+    resultsTitle: 'The delivery in numbers',
+    challengeEyebrow: 'The challenge',
+    archEyebrow: 'Architecture',
+    archTitle: 'From the app to the customer’s device',
+    initEyebrow: 'Initiatives',
+    initTitle: 'Eight initiatives, from platform to AI',
+    deliveryEyebrow: 'Delivery',
+    deliveryTitle: 'How a change reaches production',
+    decisionsEyebrow: 'Technical decisions',
+    decisionsTitle: 'Decisions that made the difference',
+    govEyebrow: 'Technical leadership',
+    govTitle: 'Beyond the code',
+    stackEyebrow: 'Stack',
+    stackTitle: 'Technologies in this case',
+    timelineEyebrow: 'Timeline',
+    timelineTitle: '2026, month by month',
+    back: 'Back to the portfolio',
+    next: 'See the full career',
+  },
+}[lang];
+---
+
+<Base lang={lang} routeId="case-pacifico" title={t.title} description={t.description}>
+  <PageHeader
+    eyebrow={c.eyebrow[lang]}
+    title={c.title[lang]}
+    lead={c.lead[lang]}
+    crumbs={[{ label: t.home, href: homeHref }, { label: t.portfolio, href: portfolioHref }, { label: t.crumb }]}
+  >
+    <dl class="fade-up mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-night-line bg-night-line lg:grid-cols-5" style="--d:240ms">
+      {
+        c.facts.map((f, i) => (
+          <div class:list={['bg-night-2/90 p-5', i === c.facts.length - 1 && 'col-span-2 lg:col-span-1']}>
+            <dt class="meta">{f.label[lang]}</dt>
+            <dd class="mt-2 text-sm leading-snug text-night-ink">{f.value[lang]}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </PageHeader>
+
+  <SectionNav label={nav.label} items={nav.items} />
+
+  <!-- Resultados -->
+  <section id={ids.results} class="py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={t.resultsEyebrow} title={t.resultsTitle} />
+      <KpiGrid items={c.kpis} lang={lang} cols={4} />
+    </div>
+  </section>
+
+  <!-- El reto -->
+  <section id={ids.challenge} class="border-y border-line bg-surface py-16 sm:py-24">
+    <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-16">
+      <div class="reveal">
+        <p class="eyebrow">{t.challengeEyebrow}</p>
+        <h2 class="heading-2 mt-4 text-[1.85rem] sm:text-4xl">{c.challenge.title[lang]}</h2>
+        <p class="mt-6 text-[15px] leading-relaxed sm:text-base">{c.challenge.text[lang]}</p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          c.challenge.outcomes.map((o, i) => (
+            <article class="reveal card card-hover group bg-canvas p-6" style={`--d:${i * 80}ms`}>
+              <span class="icon-tile h-11 w-11 rounded-[0.85rem]">
+                <Icon name={o.icon} class="h-5 w-5" />
+              </span>
+              <h3 class="heading-3 mt-5 text-lg">{o.title[lang]}</h3>
+              <ul class="mt-4 space-y-3">
+                {o.items[lang].map((item) => (
+                  <li class="flex items-center gap-2.5 text-sm">
+                    <Icon name="check" class="h-4 w-4 shrink-0 text-accent" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Arquitectura -->
+  <section id={ids.arch} class="py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={t.archEyebrow} title={t.archTitle} />
+      <ArchitectureDiagram lang={lang} />
+    </div>
+  </section>
+
+  <!-- Iniciativas -->
+  <section id={initiativesId} class="border-y border-line bg-surface py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={t.initEyebrow} title={t.initTitle} />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          c.initiatives.map((it, i) => (
+            <article class="reveal card flex flex-col bg-canvas p-5 sm:p-6" style={`--d:${(i % 4) * 60}ms`}>
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                  <Icon name={it.icon} class="h-5 w-5" />
+                </span>
+                <span class:list={['status', it.status === 'live' ? 'status-live' : 'status-progress']}>{it.statusLabel[lang]}</span>
+              </div>
+              <h3 class="heading-3 mt-5 text-base">{it.title[lang]}</h3>
+              <p class="mt-2 text-sm leading-relaxed">{it.outcome[lang]}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Entrega -->
+  <section id={ids.delivery} class="py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={t.deliveryEyebrow} title={t.deliveryTitle} />
+      <DeliveryPipeline lang={lang} steps={c.pipeline} />
+    </div>
+  </section>
+
+  <!-- Decisiones técnicas -->
+  <section id={ids.decisions} class="border-y border-line bg-surface py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={t.decisionsEyebrow} title={t.decisionsTitle} />
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {
+          c.decisions.map((d, i) => (
+            <article class="reveal card flex gap-4 bg-canvas p-5" style={`--d:${(i % 3) * 60}ms`}>
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <Icon name={d.icon} class="h-5 w-5" />
+              </span>
+              <div>
+                <h3 class="heading-3 text-base">{d.title[lang]}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed">{d.why[lang]}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Liderazgo técnico + stack -->
+  <section id={ids.lead} class="py-16 sm:py-24">
+    <div class="wrap grid gap-14 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <SectionHead eyebrow={t.govEyebrow} title={t.govTitle} />
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {
+            c.governance.map((g, i) => (
+              <li class="reveal flex items-center gap-3 rounded-xl border border-line bg-surface p-4" style={`--d:${i * 40}ms`}>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                  <Icon name={g.icon} class="h-[18px] w-[18px]" />
+                </span>
+                <span class="text-sm font-medium leading-snug text-ink">{g.label[lang]}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <SectionHead eyebrow={t.stackEyebrow} title={t.stackTitle} />
+        <div class="reveal card divide-y divide-line overflow-hidden">
+          {
+            c.stack.map((g) => (
+              <div class="grid gap-3 p-5 sm:grid-cols-[10rem_1fr] sm:items-start sm:gap-5">
+                <p class="flex items-center gap-2.5 text-sm font-semibold text-ink sm:pt-1">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                    <Icon name={g.icon} class="h-4 w-4" />
+                  </span>
+                  {g.title[lang]}
+                </p>
+                <ul class="flex flex-wrap gap-1.5">
+                  {g.items.map((s) => (
+                    <li class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-2/60 px-2.5 py-1.5 text-[12.5px] leading-none text-ink">
+                      <TechIcon si={s.si} icon={s.icon} class="h-3.5 w-3.5 shrink-0 text-body" />
+                      {s.label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Línea de tiempo -->
+  <section id={ids.timeline} class="border-t border-line bg-surface py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={t.timelineEyebrow} title={t.timelineTitle} />
+      <!-- Hitos completados: tramos que unen un hito con el siguiente; el último, destacado -->
+      <ol class="grid gap-7 md:grid-cols-5 md:gap-5">
+        {
+          c.timeline.map((m, i) => {
+            const last = i === c.timeline.length - 1;
+            return (
+              <li class="reveal relative pl-11 md:pl-0" style={`--d:${i * 70}ms`}>
+                {!last && (
+                  <span
+                    class="pointer-events-none absolute -bottom-7 left-[11px] top-6 w-0.5 bg-accent/30 md:-right-5 md:bottom-auto md:left-6 md:top-[11px] md:h-0.5 md:w-auto"
+                    aria-hidden="true"
+                  />
+                )}
+                <span
+                  class:list={[
+                    'absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full md:relative',
+                    last ? 'bg-accent text-on-accent shadow-[0_0_0_5px_var(--color-accent-soft)]' : 'border-2 border-accent bg-surface text-accent',
+                  ]}
+                  aria-hidden="true"
+                >
+                  <Icon name="check" class="h-3 w-3" />
+                </span>
+                <p class="kpi-value text-xl text-ink md:mt-4">{m.when[lang]}</p>
+                <p class="mt-2 text-sm leading-relaxed">{m.text[lang]}</p>
+              </li>
+            );
+          })
+        }
+      </ol>
+
+      <div class="mt-14 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <a href={portfolioHref} class="btn btn-outline">
+          <Icon name="arrow-left" class="h-4 w-4" />
+          {t.back}
+        </a>
+        <a href={careerHref} class="link-arrow">
+          <span>{t.next}</span>
+          <Icon name="arrow-right" class="arrow h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta lang={lang} />
+</Base>

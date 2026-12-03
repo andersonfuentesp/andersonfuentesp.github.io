@@ -1,0 +1,155 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import portrait from '../../assets/anderson-fuentes.jpg';
+import { contact, employers, hero, type Lang } from '../../data/profile';
+import { routeById } from '../../data/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const portfolioHref = routeById('portfolio').path[lang];
+const careerHref = routeById('career').path[lang];
+// Enunciado con el fragmento clave resaltado.
+const statement = hero.statement[lang];
+const highlight = hero.highlight[lang];
+const cut = statement.indexOf(highlight);
+const statementParts = cut >= 0 ? [statement.slice(0, cut), statement.slice(cut + highlight.length)] : null;
+
+// Red de nodos decorativa (arquitectura distribuida) detrás de la ficha.
+const nodes: [number, number][] = [
+  [70, 90], [190, 48], [310, 118], [430, 66], [550, 140], [128, 232], [256, 270],
+  [384, 214], [506, 292], [86, 388], [226, 432], [362, 370], [486, 446], [576, 376],
+];
+const links: [number, number][] = [
+  [0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [2, 6], [2, 7], [3, 7], [4, 8], [5, 6], [6, 7],
+  [7, 8], [5, 9], [6, 10], [7, 11], [8, 12], [8, 13], [9, 10], [10, 11], [11, 12], [12, 13],
+];
+
+const t = {
+  es: { cta1: 'Ver casos de estudio', cta2: 'Trayectoria', exp: 'Experiencia en', photo: 'Retrato de Anderson Fuentes' },
+  en: { cta1: 'View case studies', cta2: 'Career', exp: 'Experience with', photo: 'Portrait of Anderson Fuentes' },
+}[lang];
+---
+
+<section class="night">
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <svg
+    class="cover-network pointer-events-none absolute right-0 top-0 -z-10 hidden h-full w-[62%] lg:block"
+    viewBox="0 0 600 520"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <g stroke="rgb(138 164 255 / 0.18)" stroke-width="1">
+      {links.map(([a, b]) => <line x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} />)}
+    </g>
+    {
+      nodes.map(([x, y], i) => (
+        <circle
+          cx={x}
+          cy={y}
+          r={i % 4 === 0 ? 3.5 : 2.5}
+          fill="#8aa4ff"
+          opacity="0.55"
+          class:list={[i % 3 === 0 && 'node-beat']}
+          style={`--d:${(i % 5) * 640}ms`}
+        />
+      ))
+    }
+  </svg>
+
+  <div class="wrap pb-32 pt-12 sm:pb-36 sm:pt-16 lg:pt-20">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
+      <!-- Propuesta de valor -->
+      <div>
+        <p class="eyebrow fade-up flex items-center gap-3">
+          <span class="h-px w-8 bg-night-accent/70" aria-hidden="true"></span>
+          {hero.title[lang]}
+        </p>
+        <h1 class="display-hero fade-up mt-6 text-[3rem] text-night-ink sm:text-[4.25rem] lg:text-[5rem]" style="--d:80ms">
+          Anderson Fuentes
+        </h1>
+        <p class="fade-up mt-6 max-w-2xl text-[1.45rem] font-medium leading-snug tracking-tight text-night-ink/90 sm:text-[1.8rem]" style="--d:160ms">
+          <!-- prettier-ignore -->
+          {statementParts ? (<>{statementParts[0]}<span class="text-signal">{highlight}</span>{statementParts[1]}</>) : statement}
+        </p>
+        <p class="fade-up mt-5 max-w-xl text-[15px] leading-relaxed sm:text-base" style="--d:240ms">
+          {hero.summary[lang]}
+        </p>
+        <ul class="fade-up mt-7 flex flex-wrap gap-1.5 lg:grid lg:max-w-[25rem] lg:grid-cols-2 xl:flex xl:max-w-none" style="--d:280ms">
+          {
+            hero.capabilities.map((c) => (
+              <li class="inline-flex items-center gap-1.5 rounded-full border border-night-line bg-night-2/70 px-3 py-1.5 text-[12.5px] font-medium text-night-ink shadow-[inset_0_1px_0_rgb(255_255_255_/_0.05)]">
+                <Icon name={c.icon} class="h-4 w-4 text-night-accent" />
+                {c.label[lang]}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="fade-up mt-9 flex flex-wrap items-center gap-3" style="--d:340ms">
+          <a href={portfolioHref} class="btn btn-light">
+            {t.cta1}
+            <Icon name="arrow-right" class="arrow h-4 w-4" />
+          </a>
+          <a href={careerHref} class="btn btn-ghost-night">{t.cta2}</a>
+          <a
+            href={contact.linkedin}
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            class="inline-flex h-[46px] w-[46px] items-center justify-center rounded-[0.65rem] border border-white/15 text-night-text transition hover:border-white/40 hover:text-night-ink"
+          >
+            <Icon name="linkedin" class="h-[18px] w-[18px]" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Ficha ejecutiva -->
+      <aside class="fade-up w-full rounded-2xl border border-night-line bg-night-2/80 p-3 backdrop-blur lg:max-w-[380px] lg:justify-self-end" style="--d:200ms">
+        <div class="grid grid-cols-[96px_1fr] items-center gap-4 sm:grid-cols-[120px_1fr] lg:grid-cols-1">
+          <Image
+            src={portrait}
+            alt={t.photo}
+            widths={[240, 400, 712]}
+            sizes="(min-width: 1024px) 356px, (min-width: 640px) 120px, 96px"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-square w-full rounded-xl object-cover"
+          />
+          <div class="lg:hidden">
+            <p class="text-lg font-semibold tracking-tight text-night-ink">Anderson Fuentes</p>
+            <p class="meta mt-1">{hero.degree[lang]} · {hero.cip}</p>
+          </div>
+        </div>
+        <div class="mx-2 mt-5 rounded-xl border border-night-line bg-night-3/70 px-4 py-3.5 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.05)]">
+          <p class="text-[15px] font-semibold tracking-tight text-night-ink">{hero.role.value[lang]}</p>
+          <p class="mt-1 flex items-center gap-1.5 text-[13px] leading-snug text-night-text">
+            <Icon name="building" class="h-3.5 w-3.5 shrink-0 text-night-accent" />
+            {hero.role.org[lang]}
+          </p>
+        </div>
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-4 px-2 pb-2 pt-5">
+          {
+            hero.credentials.map((c, i) => (
+              <div class:list={['min-w-0', i === hero.credentials.length - 1 && 'col-span-2']}>
+                <dt class="meta">{c.label[lang]}</dt>
+                <dd class="mt-1 text-[13px] leading-snug text-night-ink">{c.value[lang]}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+
+    <!-- Franja de organizaciones -->
+    <div class="fade-up mt-16 flex flex-col gap-4 border-t border-night-line pt-8 sm:flex-row sm:items-center sm:gap-10" style="--d:400ms">
+      <p class="meta shrink-0 uppercase tracking-[0.08em]">{t.exp}</p>
+      <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 text-lg font-semibold tracking-tight text-night-ink/75 sm:text-xl">
+        {employers.map((e) => <li>{e}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

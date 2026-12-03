@@ -1,51 +1,70 @@
 ---
+import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
-import { education, leadership, ui, type Lang } from '../data/profile';
+import { education, languages, leadership, type Lang } from '../data/profile';
 
 interface Props {
   lang: Lang;
 }
+
 const { lang } = Astro.props;
+const t = {
+  es: { eyebrow: 'Formación', title: 'Base académica y liderazgo temprano', edu: 'Formación académica', lead: 'Liderazgo y voluntariado', langs: 'Idiomas' },
+  en: { eyebrow: 'Education', title: 'Academic foundation and early leadership', edu: 'Education', lead: 'Leadership & volunteering', langs: 'Languages' },
+}[lang];
 ---
 
-<section id="formacion" class="mx-auto max-w-5xl scroll-mt-24 px-6 py-16 sm:px-8 sm:py-20">
-  <div class="grid gap-14 lg:grid-cols-2">
-    <div>
-      <SectionHead kicker={ui.sections.education[lang]} title={lang === 'es' ? 'Formación' : 'Education'} />
-      <div class="space-y-6">
-        {
-          education.map((ed) => (
-            <div class="reveal border-l-2 border-hairline-2 pl-5">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="text-[15px] font-semibold text-ink">{ed.title[lang]}</h3>
-                <span class="font-serif text-sm text-brass">{ed.period}</span>
-              </div>
-              <p class="mt-1 text-sm text-slate">{ed.org}</p>
-              {ed.lines && (
-                <div class="mt-1.5 space-y-0.5">
-                  {ed.lines[lang].map((line) => (
-                    <p class="text-xs text-slate-light">{line}</p>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))
-        }
-      </div>
-    </div>
+<SectionHead eyebrow={t.eyebrow} title={t.title} />
 
-    <div>
-      <SectionHead kicker={ui.sections.leadership[lang]} title={lang === 'es' ? 'Liderazgo' : 'Leadership'} />
-      <div class="space-y-6">
-        {
-          leadership.items.map((item) => (
-            <div class="reveal border-l-2 border-hairline-2 pl-5">
-              <h3 class="text-[15px] font-semibold text-ink">{item.role[lang]}</h3>
-              <p class="mt-1 text-sm text-slate">{item.org[lang]}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </div>
-</section>
+<div class="grid gap-4 lg:grid-cols-3">
+  <article class="reveal card p-6 sm:p-7">
+    <p class="meta flex items-center gap-2"><Icon name="graduation" class="h-4 w-4 text-accent" />{t.edu}</p>
+    {
+      education.map((ed) => (
+        <div class="mt-5">
+          <h3 class="heading-3 text-lg">{ed.title[lang]}</h3>
+          <p class="mt-1 text-sm text-ink">{ed.org}</p>
+          <p class="meta mt-1">{ed.period}</p>
+          {ed.lines && (
+            <ul class="mt-4 space-y-2">
+              {ed.lines[lang].map((line) => (
+                <li class="flex gap-2.5 text-sm leading-relaxed">
+                  <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  {line}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))
+    }
+  </article>
+
+  <article class="reveal card p-6 sm:p-7" style="--d:80ms">
+    <p class="meta flex items-center gap-2"><Icon name="users" class="h-4 w-4 text-accent" />{t.lead}</p>
+    <ul class="mt-5 space-y-5">
+      {
+        leadership.items.map((item) => (
+          <li>
+            <h3 class="heading-3 text-base">{item.role[lang]}</h3>
+            <p class="meta mt-1">{item.org[lang]}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+
+  <article class="reveal card p-6 sm:p-7" style="--d:160ms">
+    <p class="meta flex items-center gap-2"><Icon name="globe" class="h-4 w-4 text-accent" />{t.langs}</p>
+    <ul class="mt-5 space-y-4">
+      {
+        languages.map((l) => (
+          <li class="flex items-baseline justify-between gap-4 border-b border-line pb-4 last:border-0 last:pb-0">
+            <span class="heading-3 text-base">{l.name[lang]}</span>
+            <span class="meta">{l.level[lang]}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</div>

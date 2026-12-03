@@ -1,33 +1,138 @@
 ---
+// Expertise en cuatro visuales con poco texto: el rol (Venn), la entrega (pipeline),
+// el stack (explorador por dominio) y la evidencia (matriz por organización).
 import Base from '../../layouts/Base.astro';
-import PageIntro from '../PageIntro.astro';
-import Skills from '../Skills.astro';
-import type { Lang } from '../../data/profile';
+import PageHeader from '../PageHeader.astro';
+import SectionHead from '../SectionHead.astro';
+import SectionNav from '../SectionNav.astro';
+import LeadershipVenn from '../LeadershipVenn.astro';
+import DeliveryFlow from '../DeliveryFlow.astro';
+import DomainExplorer from '../DomainExplorer.astro';
+import EvidenceMatrix from '../EvidenceMatrix.astro';
+import ContactCta from '../ContactCta.astro';
+import { capabilities, deliveryModel, leadershipPillars, type Lang } from '../../data/profile';
 
 interface Props {
   lang: Lang;
 }
+
 const { lang } = Astro.props;
+const toolCount = capabilities.reduce((n, c) => n + c.tools.length, 0);
 
 const meta = {
   es: {
     title: 'Expertise — Anderson Fuentes',
-    description: 'Áreas de expertise técnico y de gestión: arquitecturas backend, datos, automatización (RPA), cloud/DevOps y seguridad.',
-    kicker: 'Expertise',
-    heading: 'Áreas de especialización',
-    lead: 'Un perfil híbrido técnico-funcional que combina arquitectura de software, ingeniería de datos, automatización inteligente y prácticas de seguridad y gestión.',
+    description:
+      'Cómo trabaja y lidera Anderson Fuentes como Tech Lead: el rol, el modelo de entrega, el stack por dominio y dónde lo ha aplicado.',
+    eyebrow: 'Expertise',
+    heading: 'Cómo trabajo y lidero',
+    lead: 'El rol, la forma de entregar y el stack, en una sola vista.',
+    stats: [
+      { v: String(leadershipPillars.length), l: 'frentes de liderazgo' },
+      { v: String(deliveryModel.length), l: 'controles de entrega' },
+      { v: String(capabilities.length), l: 'dominios técnicos' },
+      { v: `${toolCount}+`, l: 'tecnologías' },
+    ],
+    nav: {
+      label: 'Secciones de la página',
+      items: [
+        { id: 'liderazgo', label: 'Liderazgo' },
+        { id: 'entrega', label: 'Entrega' },
+        { id: 'dominios', label: 'Dominios' },
+        { id: 'evidencia', label: 'Evidencia' },
+      ],
+    },
+    leadEyebrow: 'Modelo de liderazgo',
+    leadTitle: 'Tres frentes, un solo rol',
+    deliveryEyebrow: 'Modelo de entrega',
+    deliveryTitle: 'Del diseño a producción, sin atajos',
+    domainsEyebrow: 'Dominios técnicos',
+    domainsTitle: 'Explora el stack por dominio',
+    evidenceEyebrow: 'Evidencia',
+    evidenceTitle: 'Dónde lo he aplicado',
   },
   en: {
     title: 'Expertise — Anderson Fuentes',
-    description: 'Technical and management areas of expertise: backend architectures, data, automation (RPA), cloud/DevOps and security.',
-    kicker: 'Expertise',
-    heading: 'Areas of specialization',
-    lead: 'A hybrid technical-functional profile combining software architecture, data engineering, intelligent automation and security & management practices.',
+    description:
+      'How Anderson Fuentes works and leads as a Tech Lead: the role, the delivery model, the stack by domain and where it has been applied.',
+    eyebrow: 'Expertise',
+    heading: 'How I work and lead',
+    lead: 'The role, the way I deliver and the stack, in a single view.',
+    stats: [
+      { v: String(leadershipPillars.length), l: 'leadership fronts' },
+      { v: String(deliveryModel.length), l: 'delivery controls' },
+      { v: String(capabilities.length), l: 'technical domains' },
+      { v: `${toolCount}+`, l: 'technologies' },
+    ],
+    nav: {
+      label: 'Page sections',
+      items: [
+        { id: 'leadership', label: 'Leadership' },
+        { id: 'delivery', label: 'Delivery' },
+        { id: 'domains', label: 'Domains' },
+        { id: 'evidence', label: 'Evidence' },
+      ],
+    },
+    leadEyebrow: 'Leadership model',
+    leadTitle: 'Three fronts, one role',
+    deliveryEyebrow: 'Delivery model',
+    deliveryTitle: 'From design to production, no shortcuts',
+    domainsEyebrow: 'Technical domains',
+    domainsTitle: 'Explore the stack by domain',
+    evidenceEyebrow: 'Evidence',
+    evidenceTitle: 'Where I have applied it',
   },
-} as const;
+}[lang];
+const [leadId, deliveryId, domainsId, evidenceId] = meta.nav.items.map((i) => i.id);
 ---
 
-<Base lang={lang} routeId="expertise" title={meta[lang].title} description={meta[lang].description}>
-  <PageIntro kicker={meta[lang].kicker} title={meta[lang].heading} lead={meta[lang].lead} />
-  <Skills lang={lang} />
+<Base lang={lang} routeId="expertise" title={meta.title} description={meta.description}>
+  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lead={meta.lead} art="expertise" lang={lang}>
+    <dl class="fade-up mt-10 grid max-w-2xl grid-cols-2 gap-6 border-t border-night-line pt-8 sm:grid-cols-4" style="--d:240ms">
+      {
+        meta.stats.map((s) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="meta mt-2">{s.l}</dt>
+            <dd class="kpi-value text-2xl text-night-ink sm:text-3xl">{s.v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </PageHeader>
+
+  <SectionNav label={meta.nav.label} items={meta.nav.items} />
+
+  <!-- El rol: Venn -->
+  <section id={leadId} class="py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={meta.leadEyebrow} title={meta.leadTitle} />
+      <LeadershipVenn lang={lang} />
+    </div>
+  </section>
+
+  <!-- La entrega: pipeline -->
+  <section id={deliveryId} class="border-y border-line bg-surface py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={meta.deliveryEyebrow} title={meta.deliveryTitle} />
+      <DeliveryFlow lang={lang} />
+    </div>
+  </section>
+
+  <!-- El stack: explorador por dominio -->
+  <section id={domainsId} class="py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={meta.domainsEyebrow} title={meta.domainsTitle} />
+      <DomainExplorer lang={lang} />
+    </div>
+  </section>
+
+  <!-- La evidencia: matriz por organización -->
+  <section id={evidenceId} class="border-t border-line bg-surface py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={meta.evidenceEyebrow} title={meta.evidenceTitle} />
+      <EvidenceMatrix lang={lang} />
+    </div>
+  </section>
+
+  <ContactCta lang={lang} />
 </Base>

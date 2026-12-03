@@ -1,25 +1,152 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Contact from '../Contact.astro';
-import type { Lang } from '../../data/profile';
+import PageHeader from '../PageHeader.astro';
+import Icon from '../Icon.astro';
+import { contact, ui, type IconName, type Lang } from '../../data/profile';
 
 interface Props {
   lang: Lang;
 }
+
 const { lang } = Astro.props;
 
 const meta = {
   es: {
     title: 'Contacto — Anderson Fuentes',
-    description: 'Datos de contacto de Anderson Fuentes, Senior Backend Engineer. Correo, LinkedIn, teléfono y currículum.',
+    description: 'Contacto de Anderson Fuentes, Tech Lead en Lima, Perú. Correo, LinkedIn y GitHub.',
+    eyebrow: 'Contacto',
+    heading: 'Conversemos',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    open: 'Abrir perfil',
+    topics: 'Temas sobre los que converso',
+    zone: 'Hora de Lima (GMT-5)',
   },
   en: {
     title: 'Contact — Anderson Fuentes',
-    description: 'Contact details for Anderson Fuentes, Senior Backend Engineer. Email, LinkedIn, phone and résumé.',
+    description: 'Contact Anderson Fuentes, Tech Lead in Lima, Peru. Email, LinkedIn and GitHub.',
+    eyebrow: 'Contact',
+    heading: "Let's talk",
+    copy: 'Copy',
+    copied: 'Copied',
+    open: 'Open profile',
+    topics: 'Topics I talk about',
+    zone: 'Lima time (GMT-5)',
   },
-} as const;
+}[lang];
+
+const channels: { icon: IconName; label: string; value: string; href: string; external: boolean; cta: string }[] = [
+  { icon: 'linkedin', label: 'LinkedIn', value: contact.linkedinHandle, href: contact.linkedin, external: true, cta: meta.open },
+  { icon: 'github', label: 'GitHub', value: contact.githubHandle, href: contact.github, external: true, cta: meta.open },
+];
+
+const topics: Record<Lang, string[]> = {
+  es: [
+    'Arquitectura de plataformas y microservicios',
+    'Liderazgo técnico de equipos backend',
+    'Modernización y migraciones en Azure',
+    'Integración de IA en canales digitales',
+    'Automatización de procesos y calidad de datos',
+  ],
+  en: [
+    'Platform and microservice architecture',
+    'Technical leadership of backend teams',
+    'Modernization and migrations on Azure',
+    'AI integration in digital channels',
+    'Process automation and data quality',
+  ],
+};
 ---
 
-<Base lang={lang} routeId="contact" title={meta[lang].title} description={meta[lang].description}>
-  <Contact lang={lang} />
+<Base lang={lang} routeId="contact" title={meta.title} description={meta.description}>
+  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lead={ui.contact.intro[lang]} art="contact" lang={lang} />
+
+  <section class="py-16 sm:py-24">
+    <div class="wrap grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="reveal card flex flex-col p-6 sm:col-span-2 sm:p-7">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <Icon name="mail" class="h-5 w-5" />
+          </span>
+          <p class="meta mt-6">{ui.contact.emailLabel[lang]}</p>
+          <p class="mt-1.5 break-all text-xl font-medium tracking-tight text-ink sm:text-2xl">{contact.email}</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a href={`mailto:${contact.email}`} class="btn btn-ink px-4 py-2.5 text-sm">
+              {ui.contact.writeEmail[lang]}
+              <Icon name="arrow-right" class="arrow h-4 w-4" />
+            </a>
+            <button type="button" id="copy-email" data-email={contact.email} data-done={meta.copied} class="btn btn-outline px-4 py-2.5 text-sm">
+              <Icon name="copy" class="h-4 w-4" />
+              <span aria-live="polite">{meta.copy}</span>
+            </button>
+          </div>
+        </div>
+        {
+          channels.map((c, i) => (
+            <a
+              href={c.href}
+              target={c.external ? '_blank' : undefined}
+              rel={c.external ? 'noopener' : undefined}
+              class="reveal card card-hover group flex flex-col p-6 sm:p-7"
+              style={`--d:${(i + 1) * 70}ms`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                  <Icon name={c.icon} class="h-5 w-5" />
+                </span>
+                <Icon name="arrow-up-right" class="h-5 w-5 text-muted transition group-hover:text-accent" />
+              </div>
+              <p class="meta mt-6">{c.label}</p>
+              <p class="mt-1.5 break-all text-lg font-medium tracking-tight text-ink">{c.value}</p>
+              <p class="mt-4 text-sm text-muted">{c.cta}</p>
+            </a>
+          ))
+        }
+        <div class="reveal card flex items-center gap-4 p-6 sm:col-span-2" style="--d:210ms">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <Icon name="map-pin" class="h-5 w-5" />
+          </span>
+          <div>
+            <p class="meta">{ui.contact.locationLabel[lang]}</p>
+            <p class="mt-1 font-medium text-ink">{contact.location[lang]} · <span class="font-normal text-muted">{meta.zone}</span></p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="reveal night rounded-2xl p-7 sm:p-9" style="--d:120ms">
+        <div class="grid-lines" aria-hidden="true"></div>
+        <p class="eyebrow">{meta.topics}</p>
+        <ul class="mt-6 space-y-4">
+          {
+            topics[lang].map((topic) => (
+              <li class="flex gap-3 border-b border-night-line pb-4 text-[15px] leading-snug text-night-ink last:border-0 last:pb-0">
+                <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-night-accent" />
+                {topic}
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </section>
 </Base>
+
+<script>
+  // Copia el correo al portapapeles con confirmación breve; si no se puede, abre el cliente de correo.
+  const copyBtn = document.getElementById('copy-email');
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email ?? '';
+    const label = copyBtn.querySelector('span');
+    const original = label?.textContent ?? '';
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      window.location.href = `mailto:${email}`;
+      return;
+    }
+    if (label) label.textContent = copyBtn.dataset.done ?? original;
+    window.setTimeout(() => {
+      if (label) label.textContent = original;
+    }, 2000);
+  });
+</script>

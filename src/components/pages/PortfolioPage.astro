@@ -1,35 +1,109 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageIntro from '../PageIntro.astro';
+import PageHeader from '../PageHeader.astro';
+import SectionHead from '../SectionHead.astro';
+import PortfolioOverview from '../PortfolioOverview.astro';
+import FeatureCaseCard from '../FeatureCaseCard.astro';
 import Projects from '../Projects.astro';
-import type { Lang } from '../../data/profile';
+import ContactCta from '../ContactCta.astro';
+import { projects, type Lang } from '../../data/profile';
 
 interface Props {
   lang: Lang;
 }
+
 const { lang } = Astro.props;
+const featured = projects.filter((p) => p.featured);
+const sectorCount = new Set(projects.map((p) => p.sector)).size;
 
 const meta = {
   es: {
     title: 'Portafolio — Anderson Fuentes',
     description:
-      'Portafolio de proyectos de Anderson Fuentes, Senior Backend Engineer: plataformas web y móviles, transformación digital, banca y analítica de datos con Laravel, Next.js, Java, .NET, Python y Azure.',
-    kicker: 'Portafolio',
-    heading: 'Proyectos seleccionados',
-    lead: 'Una selección de plataformas, aplicaciones y soluciones que he diseñado y construido para clientes en Perú y LATAM — desde desarrollo web y móvil hasta transformación digital, banca y analítica de datos.',
+      'Casos y proyectos de Anderson Fuentes, Tech Lead: plataformas en la nube para seguros y banca, consultoría Big Four, sector público y plataformas digitales en Perú y LATAM.',
+    eyebrow: 'Portafolio',
+    heading: 'Casos y proyectos',
+    lead: 'Plataformas, integraciones y automatizaciones llevadas a producción en seguros, banca, consultoría Big Four y sector público.',
+    stats: [
+      { v: String(projects.length), l: 'proyectos' },
+      { v: String(sectorCount), l: 'sectores' },
+      { v: '6+', l: 'países' },
+      { v: '2021–26', l: 'periodo' },
+    ],
+    overviewEyebrow: 'Panorama',
+    overviewTitle: 'El portafolio en un vistazo',
+    featuredEyebrow: 'Casos destacados',
+    featuredTitle: 'Cuatro casos, cuatro sectores',
+    featuredLead: 'Cada caso con su arquitectura en una línea, lo que resolvió y las tecnologías que lo sostienen.',
+    moreEyebrow: 'Más proyectos',
+    moreTitle: 'Consultoría, datos y plataformas digitales',
   },
   en: {
     title: 'Portfolio — Anderson Fuentes',
     description:
-      'Project portfolio of Anderson Fuentes, Senior Backend Engineer: web and mobile platforms, digital transformation, banking and data analytics with Laravel, Next.js, Java, .NET, Python and Azure.',
-    kicker: 'Portfolio',
-    heading: 'Selected projects',
-    lead: 'A selection of platforms, applications and solutions I have designed and built for clients across Peru and LATAM — from web and mobile development to digital transformation, banking and data analytics.',
+      'Cases and projects by Anderson Fuentes, Tech Lead: cloud platforms for insurance and banking, Big Four consulting, public sector and digital platforms across Peru and LATAM.',
+    eyebrow: 'Portfolio',
+    heading: 'Cases and projects',
+    lead: 'Platforms, integrations and automations taken to production across insurance, banking, Big Four consulting and the public sector.',
+    stats: [
+      { v: String(projects.length), l: 'projects' },
+      { v: String(sectorCount), l: 'sectors' },
+      { v: '6+', l: 'countries' },
+      { v: '2021–26', l: 'timeframe' },
+    ],
+    overviewEyebrow: 'Overview',
+    overviewTitle: 'The portfolio at a glance',
+    featuredEyebrow: 'Featured cases',
+    featuredTitle: 'Four cases, four sectors',
+    featuredLead: 'Each case with its architecture at a glance, what it solved and the technology behind it.',
+    moreEyebrow: 'More projects',
+    moreTitle: 'Consulting, data and digital platforms',
   },
-} as const;
+}[lang];
 ---
 
-<Base lang={lang} routeId="portfolio" title={meta[lang].title} description={meta[lang].description}>
-  <PageIntro kicker={meta[lang].kicker} title={meta[lang].heading} lead={meta[lang].lead} />
-  <Projects lang={lang} />
+<Base lang={lang} routeId="portfolio" title={meta.title} description={meta.description}>
+  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lead={meta.lead} art="portfolio" lang={lang}>
+    <dl class="fade-up mt-10 grid max-w-2xl grid-cols-2 gap-6 border-t border-night-line pt-8 sm:grid-cols-4" style="--d:240ms">
+      {
+        meta.stats.map((s) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="meta mt-2">{s.l}</dt>
+            <dd class="kpi-value whitespace-nowrap text-2xl text-night-ink sm:text-3xl lg:text-[1.65rem]">{s.v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </PageHeader>
+
+  <section class="py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={meta.overviewEyebrow} title={meta.overviewTitle} />
+      <PortfolioOverview lang={lang} />
+    </div>
+  </section>
+
+  <section id={lang === 'es' ? 'casos-destacados' : 'featured-cases'} class="border-y border-line bg-surface py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={meta.featuredEyebrow} title={meta.featuredTitle} lead={meta.featuredLead} />
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          featured.map((p, i) => (
+            <div class="reveal" style={`--d:${(i % 2) * 80}ms`}>
+              <FeatureCaseCard project={p} lang={lang} class="bg-canvas" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={meta.moreEyebrow} title={meta.moreTitle} />
+      <Projects lang={lang} />
+    </div>
+  </section>
+
+  <ContactCta lang={lang} />
 </Base>

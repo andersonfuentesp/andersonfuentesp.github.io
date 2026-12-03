@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cv/
+Disallow: /en/cv/
+
+Sitemap: https://andersonfuentesp.github.io/sitemap.xml

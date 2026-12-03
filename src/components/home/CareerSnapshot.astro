@@ -1,0 +1,111 @@
+---
+import Icon from '../Icon.astro';
+import SectionHead from '../SectionHead.astro';
+import { careerMilestones, certifications, loc, type Lang } from '../../data/profile';
+import { routeById } from '../../data/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const careerHref = routeById('career').path[lang];
+const certsHref = `${careerHref}#${lang === 'es' ? 'certificaciones' : 'certifications'}`;
+const professional = certifications.filter((c) => c.kind === 'professional');
+const t = {
+  es: {
+    eyebrow: 'Trayectoria',
+    title: 'Cinco años de progresión, de la automatización al liderazgo técnico.',
+    link: 'Ver trayectoria completa',
+    via: 'vía',
+    now: 'Actual',
+    certs: 'Certificaciones profesionales',
+    allCerts: 'Ver todas las certificaciones',
+  },
+  en: {
+    eyebrow: 'Career',
+    title: 'Five years of progression, from automation to technical leadership.',
+    link: 'See full career',
+    via: 'via',
+    now: 'Current',
+    certs: 'Professional certifications',
+    allCerts: 'See all certifications',
+  },
+}[lang];
+---
+
+<section class="border-y border-line bg-surface py-20 sm:py-28">
+  <div class="wrap">
+    <SectionHead eyebrow={t.eyebrow} title={t.title} link={{ label: t.link, href: careerHref }} />
+
+    <!-- Riel de línea de tiempo (escritorio): nodos alineados con cada etapa -->
+    <div class="relative mb-5 hidden lg:grid lg:grid-cols-5" aria-hidden="true">
+      <span class="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-line-strong via-line-strong to-accent"></span>
+      {
+        careerMilestones.map((m) => (
+          <span class="relative flex pl-5 xl:pl-6">
+            {m.current ? (
+              <span class="relative flex h-3.5 w-3.5">
+                <span class="ripple absolute -inset-1.5 rounded-full bg-accent/40" />
+                <span class="relative h-3.5 w-3.5 rounded-full border-2 border-surface bg-accent" />
+              </span>
+            ) : (
+              <span class="h-3 w-3 rounded-full border-2 border-line-strong bg-surface" />
+            )}
+          </span>
+        ))
+      }
+    </div>
+
+    <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+      {
+        careerMilestones.map((m, i) => (
+          <li
+            class:list={['reveal relative flex flex-col p-6 lg:p-5 xl:p-6', m.current ? 'bg-surface-2 sm:col-span-2 lg:col-span-1' : 'bg-surface']}
+            style={`--d:${i * 70}ms`}
+          >
+            {m.current && <span class="absolute inset-x-0 top-0 h-[3px] bg-accent" aria-hidden="true" />}
+            <div class="flex items-center justify-between gap-2">
+              <p class="meta">{m.period[lang]}</p>
+              {m.current && <span class="status status-live">{t.now}</span>}
+            </div>
+            <p class="heading-3 mt-4 text-lg">{m.org}</p>
+            {m.via && (
+              <p class="meta mt-1">
+                {t.via} {m.via}
+              </p>
+            )}
+            <p class="mt-3 text-sm font-medium text-ink">{m.role[lang]}</p>
+            <p class="mt-3 text-sm leading-relaxed">{m.note[lang]}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- Certificaciones profesionales -->
+    <div class="reveal mt-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <p class="eyebrow">{t.certs}</p>
+        <a href={certsHref} class="link-arrow">
+          <span>{t.allCerts}</span>
+          <Icon name="arrow-right" class="arrow h-4 w-4" />
+        </a>
+      </div>
+      <ul class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
+        {
+          professional.map((c) => (
+            <li class="flex items-center gap-3 rounded-xl border border-line bg-canvas p-3.5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-white p-1.5">
+                <img src={c.logo} alt={c.issuer} width="40" height="40" loading="lazy" class="h-full w-full object-contain" />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-[13px] font-medium leading-tight text-ink">{loc(c.short ?? c.name, lang)}</span>
+                <span class="mt-1 block text-xs text-muted">{c.year}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

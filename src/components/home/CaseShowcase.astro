@@ -1,0 +1,59 @@
+---
+// Mosaico de casos para la portada: una pieza grande y dos apiladas, con poco texto.
+import Icon from '../Icon.astro';
+import CaseFlow from '../CaseFlow.astro';
+import { sectorIcons, sectors, type Lang, type Project } from '../../data/profile';
+
+interface Props {
+  items: Project[];
+  lang: Lang;
+  href: string;
+}
+
+const { items, lang, href } = Astro.props;
+const viewLabel = lang === 'es' ? 'Ver caso' : 'View case';
+---
+
+<div class="grid gap-4 lg:grid-cols-[1.2fr_1fr] lg:grid-rows-2">
+  {
+    items.map((p, i) => {
+      const big = i === 0;
+      return (
+        <a
+          href={href}
+          class:list={['night-card group reveal flex flex-col p-6 sm:p-8', big ? 'min-h-[22rem] lg:row-span-2 lg:min-h-[32rem]' : 'min-h-[16rem]']}
+          style={`--d:${i * 90}ms`}
+          aria-label={`${p.name[lang]} — ${viewLabel}`}
+        >
+          <div class="grid-lines" aria-hidden="true" />
+          <div class:list={['glow', !big && 'glow-left']} aria-hidden="true" />
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="chip chip-night">
+              <Icon name={sectorIcons[p.sector]} class="h-3.5 w-3.5" />
+              {sectors[p.sector][lang]}
+            </span>
+            <span class="meta">{p.period}</span>
+          </div>
+
+          {p.flow && (
+            <div class={big ? 'my-auto py-12' : 'mt-7'}>
+              <CaseFlow steps={p.flow} lang={lang} size={big ? 'lg' : 'md'} />
+            </div>
+          )}
+
+          <div class:list={['flex items-end justify-between gap-6', big ? '' : 'mt-auto pt-7']}>
+            <div class="min-w-0">
+              <p class="text-sm text-night-muted">{p.client}</p>
+              <h3 class:list={['mt-1 font-semibold tracking-tight text-night-ink', big ? 'text-[1.75rem] sm:text-3xl' : 'text-xl']}>{p.short[lang]}</h3>
+              {p.tagline && <p class="mt-2 max-w-md text-[15px] leading-snug text-night-text">{p.tagline[lang]}</p>}
+            </div>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-night-line text-night-ink transition group-hover:border-night-accent group-hover:bg-night-accent group-hover:text-night">
+              <Icon name="arrow-up-right" class="h-5 w-5" />
+            </span>
+          </div>
+        </a>
+      );
+    })
+  }
+</div>

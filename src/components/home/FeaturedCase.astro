@@ -1,0 +1,101 @@
+---
+// Caso destacado: Pacífico Seguros. Texto + arquitectura en una línea (sin cifras de clientes).
+import Icon from '../Icon.astro';
+import { loc, projects, type IconName, type L, type Lang } from '../../data/profile';
+import { pacificoCase } from '../../data/pacifico';
+import { routeById } from '../../data/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = projects.find((x) => x.id === 'pacifico-push')!;
+const href = routeById('case-pacifico').path[lang];
+
+const flow: { icon: IconName; label: string | L }[] = [
+  { icon: 'phone', label: { es: 'App Mi Espacio Pacífico', en: 'Mi Espacio Pacífico app' } },
+  { icon: 'layers', label: 'Azure API Management' },
+  { icon: 'server', label: { es: 'Microservicios reactivos · AKS', en: 'Reactive microservices · AKS' } },
+  { icon: 'workflow', label: { es: 'Azure Service Bus · tópicos', en: 'Azure Service Bus · topics' } },
+  { icon: 'send', label: 'Firebase Cloud Messaging' },
+  { icon: 'bell', label: { es: 'Cliente notificado', en: 'Customer notified' } },
+];
+
+const highlights: L<string[]> = {
+  es: [
+    'Arquitectura orientada a eventos en Azure, del contrato de la API al pase a producción.',
+    'Migración de toda la base de clientes desde la solución anterior, sin interrumpir el servicio.',
+    'Campañas masivas y segmentadas, e integración con canales de IA conversacional.',
+  ],
+  en: [
+    'Event-driven architecture on Azure, from API contract to production release.',
+    'The entire customer base migrated from the legacy solution, with no service disruption.',
+    'Mass and segmented campaigns, plus integration with conversational AI channels.',
+  ],
+};
+
+const t = {
+  es: { live: 'En producción', sector: 'Seguros', via: 'vía', read: 'Leer el caso completo', flow: 'La arquitectura en una línea', k1: 'iniciativas en producción', k2: 'vulnerabilidades al pasar a producción' },
+  en: { live: 'Live', sector: 'Insurance', via: 'via', read: 'Read the full case', flow: 'The architecture at a glance', k1: 'initiatives in production', k2: 'vulnerabilities when shipping' },
+}[lang];
+---
+
+<article class="reveal group grid overflow-hidden rounded-2xl border border-line bg-canvas lg:grid-cols-[1.2fr_1fr]">
+  <div class="flex flex-col p-7 sm:p-10">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="status status-live">{t.live}</span>
+      <span class="chip">{t.sector}</span>
+      <span class="chip">2026</span>
+    </div>
+    <h3 class="heading-2 mt-6 text-[1.6rem] sm:text-[2rem]">{pacificoCase.title[lang]}</h3>
+    <p class="meta mt-3">Pacífico Seguros · {t.via} IDM Technology</p>
+    <p class="mt-5 text-[15px] leading-relaxed sm:text-base">{p.summary[lang]}</p>
+    <ul class="mt-6 space-y-3">
+      {
+        highlights[lang].map((h) => (
+          <li class="flex gap-3 text-[15px] leading-relaxed">
+            <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+            <span>{h}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-auto pt-9">
+      <a href={href} class="btn btn-ink">
+        {t.read}
+        <Icon name="arrow-right" class="arrow h-4 w-4" />
+      </a>
+    </div>
+  </div>
+
+  <div class="night border-t border-night-line p-7 sm:p-10 lg:border-l lg:border-t-0">
+    <div class="grid-lines" aria-hidden="true"></div>
+    <p class="meta uppercase tracking-[0.08em]">{t.flow}</p>
+    <ol class="relative mt-6 space-y-3">
+      <span
+        class="absolute bottom-5 left-[19px] top-5 w-px bg-gradient-to-b from-night-accent/70 via-night-line to-night-accent/70"
+        aria-hidden="true"></span>
+      {
+        flow.map((f, i) => (
+          <li class="relative flex items-center gap-4">
+            <span class="flow-node relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-night-line bg-night-2 text-night-accent" style={`--i:${i}`}>
+              <Icon name={f.icon} class="h-[18px] w-[18px]" />
+            </span>
+            <span class="text-sm font-medium text-night-ink">{loc(f.label, lang)}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="mt-8 grid grid-cols-2 gap-4 border-t border-night-line pt-6">
+      <div>
+        <p class="kpi-value text-3xl text-night-ink">5</p>
+        <p class="mt-2 text-xs">{t.k1}</p>
+      </div>
+      <div>
+        <p class="kpi-value text-3xl text-night-ink">0</p>
+        <p class="mt-2 text-xs">{t.k2}</p>
+      </div>
+    </div>
+  </div>
+</article>

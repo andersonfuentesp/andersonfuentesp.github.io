@@ -1,0 +1,114 @@
+---
+// Stack por dominio como explorador: pestañas (a la izquierda en escritorio, en fila en
+// móvil) y el dominio activo con sus tecnologías en mosaicos con logo. Sin JS se ven todos.
+import Icon from './Icon.astro';
+import TechIcon from './TechIcon.astro';
+import { capabilities, loc, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const label = lang === 'es' ? 'Dominios técnicos' : 'Technical domains';
+---
+
+<div class="explorer grid gap-6 lg:grid-cols-[16.5rem_1fr] lg:gap-8" data-explorer>
+  <div class="explorer-tabs" role="tablist" aria-label={label}>
+    {
+      capabilities.map((cap, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`domain-tab-${i}`}
+          aria-controls={`domain-panel-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="explorer-tab"
+        >
+          <span class="explorer-tab-icon">
+            <Icon name={cap.icon} class="h-4 w-4" />
+          </span>
+          <span class="explorer-tab-label">{cap.short[lang]}</span>
+          <span class="explorer-tab-count" aria-hidden="true">
+            {cap.tools.length}
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="min-w-0">
+    {
+      capabilities.map((cap, i) => (
+        <section
+          role="tabpanel"
+          id={`domain-panel-${i}`}
+          aria-labelledby={`domain-tab-${i}`}
+          tabindex="0"
+          class:list={['explorer-panel card p-6 sm:p-8', i === 0 && 'is-active']}
+        >
+          <header class="flex items-center gap-4">
+            <span class="icon-tile h-12 w-12">
+              <Icon name={cap.icon} class="h-6 w-6" />
+            </span>
+            <div class="min-w-0">
+              <h3 class="heading-3 text-lg sm:text-xl">{cap.title[lang]}</h3>
+              <p class="mt-1 text-sm leading-snug text-muted">{cap.desc[lang]}</p>
+            </div>
+          </header>
+          <ul class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+            {cap.tools.map((tool) => (
+              <li class="tool-tile">
+                <TechIcon si={tool.si} icon={tool.icon} class="h-7 w-7" />
+                <span class="text-[13px] font-medium leading-tight">{loc(tool.label, lang)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  // Pestañas accesibles (patrón WAI-ARIA): clic, flechas, Inicio y Fin.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-explorer]')) {
+    const list = root.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, j) => {
+        const on = j === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[j]?.classList.toggle('is-active', on);
+      });
+      const tab = tabs[index];
+      if (focus) tab.focus({ preventScroll: true });
+      // En móvil la fila de pestañas se desplaza para mostrar la activa.
+      if (list && list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: tab.offsetLeft - 16, behavior: 'smooth' });
+      }
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const moves: Record<string, number> = {
+          ArrowRight: i === last ? 0 : i + 1,
+          ArrowDown: i === last ? 0 : i + 1,
+          ArrowLeft: i === 0 ? last : i - 1,
+          ArrowUp: i === 0 ? last : i - 1,
+          Home: 0,
+          End: last,
+        };
+        if (!(e.key in moves)) return;
+        e.preventDefault();
+        select(moves[e.key], true);
+      });
+    });
+  }
+</script>

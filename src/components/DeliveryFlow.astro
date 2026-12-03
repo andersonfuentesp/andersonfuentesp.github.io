@@ -1,0 +1,38 @@
+---
+// Modelo de entrega como la ejecución de un pipeline: cinco etapas conectadas, cada una
+// con su control aprobado. Horizontal desde lg; vertical en pantallas menores.
+import Icon from './Icon.astro';
+import { deliveryModel, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const passed = lang === 'es' ? 'Control aprobado' : 'Control passed';
+---
+
+<ol class="flow grid gap-9 lg:grid-cols-5 lg:gap-4">
+  {
+    deliveryModel.map((s, i) => (
+      <li class="reveal relative flex items-start gap-5 lg:flex-col lg:items-center lg:text-center" style={`--d:${i * 90}ms`}>
+        {i < deliveryModel.length - 1 && <span class="flow-link" aria-hidden="true" />}
+        <span class="relative z-10 shrink-0">
+          <span class="icon-tile h-14 w-14 rounded-2xl">
+            <Icon name={s.icon} class="h-6 w-6" />
+          </span>
+          <span class="flow-check" aria-hidden="true">
+            <Icon name="check" class="h-3 w-3" />
+          </span>
+        </span>
+        <div class="min-w-0 lg:mt-5">
+          <h3 class="heading-3 text-base">{s.title[lang]}</h3>
+          <p class="flow-gate mt-2.5">
+            <span class="sr-only">{passed}: </span>
+            {s.gate[lang]}
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

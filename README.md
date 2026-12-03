@@ -1,7 +1,7 @@
 # andersonfuentesp.github.io
 
-Portafolio profesional de **Anderson Fuentes** — Senior Backend Engineer.
-Sitio ejecutivo, bilingüe (ES/EN), construido con **Astro + Tailwind CSS + TypeScript** y desplegado en **GitHub Pages**.
+Portafolio profesional de **Anderson Fuentes** — Senior Backend Engineer · Tech Lead.
+Sitio ejecutivo y bilingüe (ES/EN), construido con **Astro + Tailwind CSS + TypeScript** y desplegado en **GitHub Pages**.
 
 ## Desarrollo
 
@@ -15,36 +15,42 @@ npm run preview  # previsualizar el build
 ## Estructura
 
 ```
-public/                  Recursos estáticos (foto, logos, favicon)
+public/                    Recursos estáticos (foto, logos, favicon)
 src/
   data/
-    profile.ts           Contenido bilingüe (experiencia, skills, etc.) — fuente única
-    routes.ts            Definición de rutas y slugs por idioma
-  layouts/Base.astro     Layout base (head, SEO, header, footer)
-  components/            Secciones reutilizables (Hero, Experience, Skills, ...)
-    pages/               Ensamblado de cada página (Home, Career, Portfolio, Expertise, Contact, CV)
-  styles/global.css      Tema ejecutivo (paleta, tipografías, utilidades)
-  pages/                 Rutas Astro (ES en raíz, EN bajo /en/)
+    profile.ts             Contenido bilingüe (perfil, experiencia, proyectos, expertise) — fuente única
+    pacifico.ts            Caso de estudio Pacífico Seguros (contenido depurado para web pública)
+    routes.ts              Rutas y slugs por idioma
+    icons.ts               Iconografía de línea (solo build)
+    techIcons.ts           Logos de tecnologías vía simple-icons (solo build)
+  layouts/Base.astro       Layout base (SEO, hreflang, schema.org, header, footer)
+  components/
+    home/                  Bloques de la portada (Cover, ValuePillars, FeaturedCase, CareerSnapshot)
+    pages/                 Ensamblado de cada página
+    …                      Piezas reutilizables (PortfolioOverview, FeatureCaseCard, LeadershipHub, TechWall, …)
+  styles/global.css        Sistema visual "Ink & Signal" (tokens claro/oscuro, tipografía Geist)
+  pages/                   Rutas Astro (ES en raíz, EN bajo /en/)
 ```
 
 ## Rutas
 
-| Página      | Español         | English            |
-|-------------|-----------------|--------------------|
-| Perfil      | `/`             | `/en/`             |
-| Trayectoria | `/trayectoria/` | `/en/career/`      |
-| Portafolio  | `/portafolio/`  | `/en/portfolio/`   |
-| Expertise   | `/expertise/`   | `/en/expertise/`   |
-| Contacto    | `/contacto/`    | `/en/contact/`     |
-| CV          | `/cv/`          | `/en/cv/`          |
+| Página                 | Español                          | English                             |
+|------------------------|----------------------------------|-------------------------------------|
+| Inicio                 | `/`                              | `/en/`                              |
+| Portafolio             | `/portafolio/`                   | `/en/portfolio/`                    |
+| Caso Pacífico Seguros  | `/portafolio/pacifico-seguros/`  | `/en/portfolio/pacifico-seguros/`   |
+| Trayectoria            | `/trayectoria/`                  | `/en/career/`                       |
+| Expertise              | `/expertise/`                    | `/en/expertise/`                    |
+| Contacto               | `/contacto/`                     | `/en/contact/`                      |
+| CV (oculto)            | `/cv/`                           | `/en/cv/`                           |
 
 ## Editar contenido
 
-Casi todo el contenido vive en [`src/data/profile.ts`](src/data/profile.ts).
-Editar ahí actualiza ambos idiomas y todas las páginas.
+Casi todo el contenido vive en [`src/data/profile.ts`](src/data/profile.ts); el caso de estudio, en
+[`src/data/pacifico.ts`](src/data/pacifico.ts). Editar ahí actualiza ambos idiomas y todas las páginas.
 
 - **Foto de perfil:** `public/anderson-fuentes.jpg`
-- **CV digital:** página `/cv/` generada desde los mismos datos, con opción de imprimir/descargar como PDF desde el navegador
+- **CV digital:** página `/cv/` generada desde los mismos datos (fuera de la navegación), con opción de imprimir/descargar como PDF
 
 ## Despliegue
 

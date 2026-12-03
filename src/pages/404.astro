@@ -1,0 +1,39 @@
+---
+// Página 404: GitHub Pages sirve un único 404.html para cualquier ruta,
+// así que el mensaje es bilingüe y ofrece volver al inicio en ambos idiomas.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { routeById } from '../data/routes';
+
+const home = routeById('home');
+const portfolio = routeById('portfolio');
+---
+
+<Base
+  lang="es"
+  routeId="notfound"
+  title="Página no encontrada — Anderson Fuentes"
+  description="La página que buscas no existe o cambió de dirección."
+  noindex
+>
+  <section class="night min-h-[70vh]">
+    <div class="grid-lines" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap flex min-h-[70vh] flex-col justify-center py-20">
+      <p class="eyebrow fade-up">Error 404</p>
+      <h1 class="display-hero fade-up mt-5 text-[4.5rem] text-night-ink sm:text-[7rem]" style="--d:80ms">404</h1>
+      <p class="fade-up mt-4 text-2xl font-medium tracking-tight text-night-ink sm:text-3xl" style="--d:160ms">
+        Esta página no existe o cambió de dirección.
+      </p>
+      <p class="fade-up mt-2 text-base sm:text-lg" lang="en" style="--d:200ms">This page doesn’t exist or has moved.</p>
+      <div class="fade-up mt-10 flex flex-wrap gap-3" style="--d:260ms">
+        <a href={home.path.es} class="btn btn-light">
+          Ir al inicio
+          <Icon name="arrow-right" class="arrow h-4 w-4" />
+        </a>
+        <a href={portfolio.path.es} class="btn btn-ghost-night">Ver portafolio</a>
+        <a href={home.path.en} class="btn btn-ghost-night" lang="en" hreflang="en">English home</a>
+      </div>
+    </div>
+  </section>
+</Base>

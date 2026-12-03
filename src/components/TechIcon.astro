@@ -1,0 +1,25 @@
+---
+// Logo de tecnología si existe en simple-icons; si no, un icono de línea genérico.
+import Icon from './Icon.astro';
+import { brandIconPath } from '../data/techIcons';
+import type { IconName } from '../data/icons';
+
+interface Props {
+  si?: string;
+  icon?: IconName;
+  class?: string;
+}
+
+const { si, icon = 'code', class: className = 'h-5 w-5' } = Astro.props;
+const path = si ? brandIconPath(si) : null;
+---
+
+{
+  path ? (
+    <svg class={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={path} />
+    </svg>
+  ) : (
+    <Icon name={icon} class={className} />
+  )
+}

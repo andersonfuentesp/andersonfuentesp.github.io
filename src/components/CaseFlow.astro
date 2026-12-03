@@ -1,0 +1,41 @@
+---
+// Arquitectura en una línea: nodos con icono conectados horizontalmente.
+import Icon from './Icon.astro';
+import { loc, type FlowStep, type Lang } from '../data/profile';
+
+interface Props {
+  steps: FlowStep[];
+  lang: Lang;
+  size?: 'md' | 'lg';
+  class?: string;
+}
+
+const { steps, lang, size = 'md', class: className } = Astro.props;
+const edge = `${50 / steps.length}%`;
+const lg = size === 'lg';
+---
+
+<ol class:list={['relative grid', className]} style={`grid-template-columns: repeat(${steps.length}, minmax(0, 1fr))`}>
+  <span
+    class:list={['absolute h-px bg-gradient-to-r from-night-accent/70 via-night-line to-night-accent/70', lg ? 'top-[22px] sm:top-7' : 'top-5']}
+    style={`left:${edge};right:${edge}`}
+    aria-hidden="true"></span>
+  {
+    steps.map((s, i) => (
+      <li class="relative flex flex-col items-center text-center">
+        <span
+          class:list={[
+            'flow-node relative z-10 flex items-center justify-center border border-night-line bg-night-2 text-night-accent',
+            lg ? 'h-11 w-11 rounded-xl sm:h-14 sm:w-14 sm:rounded-2xl' : 'h-10 w-10 rounded-xl',
+          ]}
+          style={`--i:${i}`}
+        >
+          <Icon name={s.icon} class={lg ? 'h-5 w-5 sm:h-6 sm:w-6' : 'h-[18px] w-[18px]'} />
+        </span>
+        <span class:list={['mt-2.5 px-0.5 leading-tight break-words hyphens-auto text-night-text', lg ? 'text-[11px] sm:text-xs' : 'text-[11px]']}>
+          {loc(s.label, lang)}
+        </span>
+      </li>
+    ))
+  }
+</ol>

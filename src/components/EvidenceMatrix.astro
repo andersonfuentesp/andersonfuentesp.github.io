@@ -1,0 +1,132 @@
+---
+// Evidencia: en qué organizaciones apliqué cada dominio técnico. Matriz de puntos construida
+// como tabla accesible; la organización actual (BCP vía NTT DATA) va primero y destacada.
+// Al pasar el mouse por una celda se resaltan su fila y su organización.
+import Icon from './Icon.astro';
+import { capabilities, careerMilestones, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+// Columnas de la más reciente a la más antigua; el periodo sale de la trayectoria.
+// key = nombre usado en `evidence`; match = nombre de la organización en la trayectoria.
+const orgs = [
+  { key: 'BCP', name: 'BCP', full: 'Banco de Crédito del Perú', match: 'Banco de Crédito del Perú', via: 'NTT DATA', current: true },
+  { key: 'Pacífico Seguros', name: 'Pacífico Seguros', full: 'Pacífico Seguros', match: 'Pacífico Seguros' },
+  { key: 'Interbank', name: 'Interbank', full: 'Interbank', match: 'Interbank' },
+  { key: 'EY', name: 'EY', full: 'EY', match: 'EY' },
+  { key: 'Brightcomms', name: 'Brightcomms', full: 'Brightcomms', match: 'Brightcomms' },
+].map((o) => ({
+  ...o,
+  mono: o.key === 'Pacífico Seguros' ? 'PS' : o.key === 'Interbank' ? 'IB' : o.key === 'Brightcomms' ? 'BC' : o.key,
+  period: careerMilestones.find((m) => m.org.includes(o.match))?.period[lang] ?? '',
+}));
+
+const t = {
+  es: {
+    caption: 'Dominios técnicos aplicados en cada organización',
+    domain: 'Dominio',
+    yes: 'Aplicado',
+    no: 'No aplicado',
+    via: 'vía',
+    current: 'Actual',
+    key: 'Aplicado en proyectos reales de la organización',
+  },
+  en: {
+    caption: 'Technical domains applied at each organization',
+    domain: 'Domain',
+    yes: 'Applied',
+    no: 'Not applied',
+    via: 'via',
+    current: 'Current',
+    key: 'Applied in real projects at the organization',
+  },
+}[lang];
+---
+
+<div class="reveal card overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="matrix w-full border-collapse">
+      <caption class="sr-only">{t.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="matrix-corner">{t.domain}</th>
+          {
+            orgs.map((o) => (
+              <th scope="col" class:list={['matrix-col', o.current && 'is-current']}>
+                <span class="sr-only">
+                  {`${o.full}${o.via ? ` (${t.via} ${o.via})` : ''}, ${o.period}${o.current ? ` · ${t.current}` : ''}`}
+                </span>
+                <span class="flex flex-col items-center" aria-hidden="true">
+                  <span class="matrix-mono">
+                    {o.mono}
+                    {o.current && <span class="matrix-live" />}
+                  </span>
+                  <span class="matrix-col-name">{o.name}</span>
+                  {o.via && (
+                    <span class="matrix-col-via">
+                      {t.via} {o.via}
+                    </span>
+                  )}
+                  <span class="matrix-col-period">{o.period}</span>
+                </span>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          capabilities.map((cap) => (
+            <tr class="matrix-row">
+              <th scope="row" class="matrix-rowhead">
+                <span class="flex items-center gap-3">
+                  <span class="matrix-row-icon" aria-hidden="true">
+                    <Icon name={cap.icon} class="h-4 w-4" />
+                  </span>
+                  <span>{cap.short[lang]}</span>
+                </span>
+              </th>
+              {orgs.map((o, j) => {
+                const on = cap.evidence.includes(o.key);
+                return (
+                  <td class:list={['matrix-cell', o.current && 'is-current']}>
+                    <span
+                      class="matrix-hit viz-tip"
+                      data-tip={`${cap.short[lang]} · ${o.name}: ${on ? t.yes : t.no}`}
+                      data-align={j >= orgs.length - 2 ? 'end' : undefined}
+                    >
+                      <span class:list={['matrix-dot', on && 'is-on']} aria-hidden="true">
+                        {on && <Icon name="check" class="h-3.5 w-3.5" />}
+                      </span>
+                      <span class="sr-only">{on ? t.yes : t.no}</span>
+                    </span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="flex flex-col gap-3 border-t border-line px-5 py-4 text-xs text-muted lg:flex-row lg:items-center lg:justify-between lg:px-6">
+    <p class="flex items-center gap-2.5">
+      <span class="matrix-dot is-on h-5 w-5" aria-hidden="true"><Icon name="check" class="h-3 w-3" /></span>
+      {t.key}
+    </p>
+    <p class="flex flex-wrap gap-x-3 gap-y-1 lg:hidden" aria-hidden="true">
+      {
+        orgs.map((o) => (
+          <span>
+            <span class="font-semibold text-ink">{o.mono}</span> {o.full}
+            {o.via && ` (${t.via} ${o.via})`}
+          </span>
+        ))
+      }
+    </p>
+  </div>
+</div>

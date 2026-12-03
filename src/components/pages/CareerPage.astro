@@ -1,37 +1,86 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageIntro from '../PageIntro.astro';
+import PageHeader from '../PageHeader.astro';
+import SectionHead from '../SectionHead.astro';
 import Experience from '../Experience.astro';
-import Certifications from '../Certifications.astro';
 import Education from '../Education.astro';
-import type { Lang } from '../../data/profile';
+import Certifications from '../Certifications.astro';
+import ContactCta from '../ContactCta.astro';
+import SectionNav from '../SectionNav.astro';
+import { loc, profileStats, type Lang } from '../../data/profile';
 
 interface Props {
   lang: Lang;
 }
+
 const { lang } = Astro.props;
+
+// Navegación por secciones de esta página.
+const nav = {
+  es: { label: 'Secciones de la página', items: [{ id: 'experiencia', label: 'Experiencia' }, { id: 'formacion', label: 'Formación' }, { id: 'certificaciones', label: 'Certificaciones' }] },
+  en: { label: 'Page sections', items: [{ id: 'experience', label: 'Experience' }, { id: 'education', label: 'Education' }, { id: 'certifications', label: 'Certifications' }] },
+}[lang];
 
 const meta = {
   es: {
     title: 'Trayectoria — Anderson Fuentes',
-    description: 'Experiencia profesional, formación académica y certificaciones de Anderson Fuentes, Senior Backend Engineer.',
-    kicker: 'Trayectoria',
+    description:
+      'Experiencia profesional, formación y certificaciones de Anderson Fuentes, Tech Lead: NTT DATA, Pacífico Seguros, Interbank, EY y Brightcomms.',
+    eyebrow: 'Trayectoria',
     heading: 'Experiencia y formación',
-    lead: 'Más de cinco años construyendo y liderando soluciones backend en banca, consultoría Big Four y servicios TI a escala empresarial.',
+    lead: 'Más de cinco años construyendo y liderando soluciones backend en seguros, banca, consultoría Big Four y servicios TI a escala empresarial.',
+    expEyebrow: 'Experiencia profesional',
+    expTitle: 'Una progresión de impacto medible',
+    expLead: 'De la automatización en consultoría Big Four al liderazgo técnico de plataformas en la nube.',
   },
   en: {
     title: 'Career — Anderson Fuentes',
-    description: 'Professional experience, education and certifications of Anderson Fuentes, Senior Backend Engineer.',
-    kicker: 'Career',
+    description:
+      'Professional experience, education and certifications of Anderson Fuentes, Tech Lead: NTT DATA, Pacífico Seguros, Interbank, EY and Brightcomms.',
+    eyebrow: 'Career',
     heading: 'Experience and education',
-    lead: 'Over five years building and leading backend solutions across banking, Big Four consulting and enterprise-scale IT services.',
+    lead: 'Over five years building and leading backend solutions across insurance, banking, Big Four consulting and enterprise-scale IT services.',
+    expEyebrow: 'Professional experience',
+    expTitle: 'A progression of measurable impact',
+    expLead: 'From automation in Big Four consulting to technical leadership of cloud platforms.',
   },
-} as const;
+}[lang];
 ---
 
-<Base lang={lang} routeId="career" title={meta[lang].title} description={meta[lang].description}>
-  <PageIntro kicker={meta[lang].kicker} title={meta[lang].heading} lead={meta[lang].lead} />
-  <Experience lang={lang} />
-  <Education lang={lang} />
-  <Certifications lang={lang} />
+<Base lang={lang} routeId="career" title={meta.title} description={meta.description}>
+  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lead={meta.lead} art="career" lang={lang}>
+    <dl class="fade-up mt-10 grid max-w-3xl grid-cols-2 gap-6 border-t border-night-line pt-8 sm:grid-cols-4" style="--d:240ms">
+      {
+        profileStats.map((s) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="mt-2 text-xs leading-snug">{s.label[lang]}</dt>
+            <dd class="kpi-value text-3xl text-night-ink">{loc(s.value, lang)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </PageHeader>
+
+  <SectionNav label={nav.label} items={nav.items} />
+
+  <section id={nav.items[0].id} class="py-16 sm:py-24">
+    <div class="wrap">
+      <SectionHead eyebrow={meta.expEyebrow} title={meta.expTitle} lead={meta.expLead} />
+      <Experience lang={lang} />
+    </div>
+  </section>
+
+  <section id={lang === 'es' ? 'formacion' : 'education'} class="border-y border-line bg-surface py-16 sm:py-24">
+    <div class="wrap">
+      <Education lang={lang} />
+    </div>
+  </section>
+
+  <section id={lang === 'es' ? 'certificaciones' : 'certifications'} class="py-16 sm:py-24">
+    <div class="wrap">
+      <Certifications lang={lang} />
+    </div>
+  </section>
+
+  <ContactCta lang={lang} />
 </Base>

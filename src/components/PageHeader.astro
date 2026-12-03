@@ -1,0 +1,61 @@
+---
+// Portada de página interior: banda nocturna con título, bajada, contenido opcional
+// y, en escritorio, una ilustración propia de cada página.
+import HeaderArt, { type ArtVariant } from './HeaderArt.astro';
+import type { Lang } from '../data/profile';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  crumbs?: { label: string; href?: string }[];
+  art?: ArtVariant;
+  lang?: Lang;
+}
+
+const { eyebrow, title, lead, crumbs, art, lang = 'es' } = Astro.props;
+---
+
+<section class="night border-b border-night-line">
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap pb-14 pt-12 sm:pb-20 sm:pt-16 lg:pt-20">
+    <div class:list={[art && 'lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-center lg:gap-12']}>
+      <div class="min-w-0">
+        {
+          crumbs && (
+            <nav aria-label="Breadcrumb" class="fade-up mb-8">
+              <ol class="flex flex-wrap items-center gap-2 text-[13px] text-night-muted">
+                {crumbs.map((c, i) => (
+                  <li class="flex items-center gap-2">
+                    {i > 0 && <span aria-hidden="true">/</span>}
+                    {c.href ? (
+                      <a href={c.href} class="transition hover:text-night-ink">
+                        {c.label}
+                      </a>
+                    ) : (
+                      <span class="text-night-text" aria-current="page">
+                        {c.label}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+        <p class="eyebrow fade-up">{eyebrow}</p>
+        <h1 class="heading-1 fade-up mt-5 max-w-4xl text-[2.4rem] text-night-ink sm:text-5xl lg:text-[3.6rem]" style="--d:80ms">{title}</h1>
+        {lead && <p class="fade-up mt-6 max-w-2xl text-base leading-relaxed sm:text-lg" style="--d:160ms">{lead}</p>}
+        <slot />
+      </div>
+      {
+        art && (
+          <div class="fade-up hidden justify-end lg:flex" style="--d:240ms">
+            <HeaderArt variant={art} lang={lang} />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
