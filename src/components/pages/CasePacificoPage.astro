@@ -58,6 +58,7 @@ const t = {
     archTitle: 'Del aplicativo al dispositivo del cliente',
     initEyebrow: 'Iniciativas',
     initTitle: 'Ocho iniciativas, de la plataforma a la IA',
+    initStatus: 'Todas en producción',
     deliveryEyebrow: 'Entrega',
     deliveryTitle: 'Cómo llega un cambio a producción',
     decisionsEyebrow: 'Decisiones técnicas',
@@ -85,6 +86,7 @@ const t = {
     archTitle: 'From the app to the customer’s device',
     initEyebrow: 'Initiatives',
     initTitle: 'Eight initiatives, from platform to AI',
+    initStatus: 'All in production',
     deliveryEyebrow: 'Delivery',
     deliveryTitle: 'How a change reaches production',
     decisionsEyebrow: 'Technical decisions',
@@ -172,17 +174,16 @@ const t = {
   <!-- Iniciativas -->
   <section id={initiativesId} class="border-y border-line bg-surface py-16 sm:py-24">
     <div class="wrap">
-      <SectionHead eyebrow={t.initEyebrow} title={t.initTitle} />
+      <SectionHead eyebrow={t.initEyebrow} title={t.initTitle}>
+        <span slot="aside" class="status status-live">{t.initStatus}</span>
+      </SectionHead>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           c.initiatives.map((it, i) => (
             <article class="reveal card flex flex-col bg-canvas p-5 sm:p-6" style={`--d:${(i % 4) * 60}ms`}>
-              <div class="flex items-center justify-between gap-3">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                  <Icon name={it.icon} class="h-5 w-5" />
-                </span>
-                <span class:list={['status', it.status === 'live' ? 'status-live' : 'status-progress']}>{it.statusLabel[lang]}</span>
-              </div>
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <Icon name={it.icon} class="h-5 w-5" />
+              </span>
               <h3 class="heading-3 mt-5 text-base">{it.title[lang]}</h3>
               <p class="mt-2 text-sm leading-relaxed">{it.outcome[lang]}</p>
             </article>

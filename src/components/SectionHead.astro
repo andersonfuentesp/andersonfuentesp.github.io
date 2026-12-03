@@ -26,4 +26,11 @@ const { eyebrow, title, lead, link, class: className } = Astro.props;
       </a>
     )
   }
+  {
+    Astro.slots.has('aside') && (
+      <div class="shrink-0">
+        <slot name="aside" />
+      </div>
+    )
+  }
 </div>

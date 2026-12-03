@@ -324,7 +324,7 @@ body {
     background-size: 100% 1px;
   }
 
-  /* Estados (en producción / en curso) */
+  /* Estado: en producción */
   .status {
     display: inline-flex;
     align-items: center;
@@ -348,11 +348,6 @@ body {
     color: var(--color-positive);
     border-color: color-mix(in oklab, var(--color-positive) 35%, transparent);
     background: color-mix(in oklab, var(--color-positive) 8%, transparent);
-  }
-  .status-progress {
-    color: var(--color-pending);
-    border-color: color-mix(in oklab, var(--color-pending) 35%, transparent);
-    background: color-mix(in oklab, var(--color-pending) 8%, transparent);
   }
   .night .status-live {
     color: #48d6a0;

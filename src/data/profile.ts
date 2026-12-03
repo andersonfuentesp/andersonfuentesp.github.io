@@ -274,7 +274,7 @@ export const experience: ExperienceItem[] = [
       en: 'IT consultancy · digital backend chapter of Mi Espacio Pacífico, the customer self-service channel.',
     },
     period: { es: 'Jul. 2026 – Dic. 2026', en: 'Jul 2026 – Dec 2026' },
-    metric: { value: '5', label: { es: 'iniciativas en producción', en: 'initiatives in production' } },
+    metric: { value: '8', label: { es: 'iniciativas en producción', en: 'initiatives in production' } },
     highlights: {
       es: [
         'Diseño API-First y puesta en producción de los servicios centrales de la plataforma de notificaciones push de Mi Espacio Pacífico: microservicios reactivos (Java 17, Spring WebFlux) en AKS, mensajería en Azure Service Bus y APIs en Azure API Management.',

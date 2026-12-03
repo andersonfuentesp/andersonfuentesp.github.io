@@ -15,8 +15,6 @@ export interface ArchNode {
 export interface Initiative {
   icon: IconName;
   title: L;
-  status: 'live' | 'progress';
-  statusLabel: L;
   outcome: L;
 }
 
@@ -41,7 +39,7 @@ export const pacificoCase = {
 
   // Indicadores propios de la entrega, sin datos operativos del cliente.
   kpis: [
-    { value: '5', label: { es: 'iniciativas llevadas a producción', en: 'initiatives taken to production' }, icon: 'send' },
+    { value: '8', label: { es: 'iniciativas llevadas a producción', en: 'initiatives taken to production' }, icon: 'send' },
     { value: '100%', label: { es: 'de la base migrada, sin reactivar notificaciones', en: 'of the base migrated, no re-opt-in needed' }, icon: 'database' },
     { value: '0', label: { es: 'vulnerabilidades de dependencias al pasar a producción', en: 'dependency vulnerabilities when shipping' }, icon: 'shield' },
     { value: '3', label: { es: 'tipos de envío: individual, toda la base y segmentos', en: 'delivery types: individual, whole base and segments' }, icon: 'workflow' },
@@ -119,7 +117,7 @@ export const pacificoCase = {
       },
     ] as { label: L; nodes: ArchNode[] }[],
     aiLane: {
-      label: { es: 'Canal de IA conversacional · en curso', en: 'Conversational AI channel · in progress' } as L,
+      label: { es: 'Canal de IA conversacional', en: 'Conversational AI channel' } as L,
       steps: [
         { es: 'Asistente conversacional', en: 'Conversational assistant' },
         { es: 'Fachada · API Management', en: 'Facade · API Management' },
@@ -133,8 +131,6 @@ export const pacificoCase = {
     {
       icon: 'bell',
       title: { es: 'Plataforma de notificaciones', en: 'Notification platform' },
-      status: 'live',
-      statusLabel: { es: 'En producción', en: 'Live' },
       outcome: {
         es: 'Enrolamiento, preferencias y bandeja sobre microservicios reactivos, diseñados API-First.',
         en: 'Enrollment, preferences and inbox on reactive microservices, designed API-first.',
@@ -143,8 +139,6 @@ export const pacificoCase = {
     {
       icon: 'database',
       title: { es: 'Migración de clientes', en: 'Customer migration' },
-      status: 'live',
-      statusLabel: { es: 'En producción', en: 'Live' },
       outcome: {
         es: 'Toda la base trasladada en ventanas nocturnas, con script idempotente y plan de reversa.',
         en: 'The whole base moved in overnight windows, with an idempotent script and rollback plan.',
@@ -153,8 +147,6 @@ export const pacificoCase = {
     {
       icon: 'workflow',
       title: { es: 'Campañas masivas', en: 'Mass campaigns' },
-      status: 'live',
-      statusLabel: { es: 'En producción', en: 'Live' },
       outcome: {
         es: 'Tópicos de Service Bus con suscripciones filtradas y segmentos por archivo.',
         en: 'Service Bus topics with filtered subscriptions and file-based segments.',
@@ -163,8 +155,6 @@ export const pacificoCase = {
     {
       icon: 'shield',
       title: { es: 'Spring Boot 4 y seguridad', en: 'Spring Boot 4 and security' },
-      status: 'live',
-      statusLabel: { es: 'En producción', en: 'Live' },
       outcome: {
         es: 'Catálogo de versiones corporativo y vulnerabilidades de dependencias en cero.',
         en: 'Corporate version catalog and zero dependency vulnerabilities.',
@@ -173,8 +163,6 @@ export const pacificoCase = {
     {
       icon: 'check-circle',
       title: { es: 'Indicador de no leídas', en: 'Unread indicator' },
-      status: 'live',
-      statusLabel: { es: 'En producción', en: 'Live' },
       outcome: {
         es: 'Evolución retrocompatible del contrato, sin romper el aplicativo.',
         en: 'Backward-compatible contract evolution, without breaking the app.',
@@ -183,8 +171,6 @@ export const pacificoCase = {
     {
       icon: 'message',
       title: { es: 'Asistente conversacional', en: 'Conversational assistant' },
-      status: 'progress',
-      statusLabel: { es: 'En curso', en: 'In progress' },
       outcome: {
         es: 'Envíos por la nueva arquitectura, con una sola fuente de clientes y preferencias.',
         en: 'Delivery through the new architecture, with a single source of customers and preferences.',
@@ -193,8 +179,6 @@ export const pacificoCase = {
     {
       icon: 'bot',
       title: { es: 'APIs para un agente de IA', en: 'APIs for an AI agent' },
-      status: 'progress',
-      statusLabel: { es: 'En curso', en: 'In progress' },
       outcome: {
         es: 'Fachadas gobernadas en API Management para consultas de pólizas y pagos.',
         en: 'Governed API Management facades for policy and payment queries.',
@@ -203,11 +187,9 @@ export const pacificoCase = {
     {
       icon: 'send',
       title: { es: 'Envío a Firebase', en: 'Firebase delivery' },
-      status: 'progress',
-      statusLabel: { es: 'En desarrollo', en: 'In development' },
       outcome: {
-        es: 'Definición técnica y acompañamiento del microservicio que reemplaza al componente heredado.',
-        en: 'Technical definition and coaching for the microservice replacing the legacy component.',
+        es: 'Definición técnica y acompañamiento del microservicio que reemplazó al componente heredado.',
+        en: 'Technical definition and coaching for the microservice that replaced the legacy component.',
       },
     },
   ] as Initiative[],
