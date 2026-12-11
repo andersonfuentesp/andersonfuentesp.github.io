@@ -33,10 +33,11 @@ const meta = {
     overviewEyebrow: 'Panorama',
     overviewTitle: 'El portafolio en un vistazo',
     featuredEyebrow: 'Casos destacados',
-    featuredTitle: 'Cuatro casos, cuatro sectores',
-    featuredLead: 'Cada caso con su arquitectura en una línea, lo que resolvió y las tecnologías que lo sostienen.',
+    featuredTitle: 'Cada caso, en tres pasos',
+    featuredLead: 'Cuatro proyectos en cuatro sectores, contados igual: el reto, lo que hice y el resultado.',
     moreEyebrow: 'Más proyectos',
-    moreTitle: 'Consultoría, datos y plataformas digitales',
+    moreTitle: 'Qué resolvió cada uno, en una línea',
+    moreLead: 'Filtra por sector o abre el detalle para ver el alcance y las tecnologías.',
   },
   en: {
     title: 'Portfolio — Anderson Fuentes',
@@ -54,10 +55,11 @@ const meta = {
     overviewEyebrow: 'Overview',
     overviewTitle: 'The portfolio at a glance',
     featuredEyebrow: 'Featured cases',
-    featuredTitle: 'Four cases, four sectors',
-    featuredLead: 'Each case with its architecture at a glance, what it solved and the technology behind it.',
+    featuredTitle: 'Each case, in three steps',
+    featuredLead: 'Four projects across four sectors, told the same way: the challenge, what I did and the result.',
     moreEyebrow: 'More projects',
-    moreTitle: 'Consulting, data and digital platforms',
+    moreTitle: 'What each one solved, in one line',
+    moreLead: 'Filter by sector or open the details for scope and technology.',
   },
 }[lang];
 ---
@@ -100,7 +102,7 @@ const meta = {
 
   <section class="py-16 sm:py-24">
     <div class="wrap">
-      <SectionHead eyebrow={meta.moreEyebrow} title={meta.moreTitle} />
+      <SectionHead eyebrow={meta.moreEyebrow} title={meta.moreTitle} lead={meta.moreLead} />
       <Projects lang={lang} />
     </div>
   </section>

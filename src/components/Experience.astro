@@ -1,6 +1,7 @@
 ---
-// Experiencia agrupada por organización. Los roles consecutivos en la misma
-// empresa (p. ej. EY) se muestran como una progresión con sus promociones.
+// Experiencia agrupada por organización, unida por una línea de tiempo vertical.
+// La posición actual se presenta en un panel nocturno; los roles consecutivos en la
+// misma empresa (p. ej. EY) se muestran como una progresión con sus promociones.
 import Icon from './Icon.astro';
 import { experience, loc, stackLabel, type ExperienceItem, type Lang } from '../data/profile';
 import { routeById } from '../data/routes';
@@ -40,110 +41,119 @@ const monogram = (name: string) =>
     .toUpperCase();
 
 const t = {
-  es: { current: 'Actualidad', via: 'vía', roles: 'roles con promociones', path: 'Progresión', readCase: 'Leer el caso de estudio' },
-  en: { current: 'Current', via: 'via', roles: 'roles through promotions', path: 'Progression', readCase: 'Read the case study' },
+  es: { current: 'Actualidad', via: 'vía', roles: 'roles con promociones', readCase: 'Leer el caso de estudio' },
+  en: { current: 'Current', via: 'via', roles: 'roles through promotions', readCase: 'Read the case study' },
 }[lang];
 ---
 
-<div class="space-y-5">
+<ol class="career-rail">
   {
     groups.map((g) => {
       const newest = g.items[0];
       const oldest = g.items[g.items.length - 1];
       const multi = g.items.length > 1;
+      const cur = Boolean(newest.current);
       const span = multi ? `${oldest.period[lang].split(' – ')[0]} – ${newest.period[lang].split(' – ')[1]}` : newest.period[lang];
       return (
-        <article class="reveal card overflow-hidden">
-          <div class="grid lg:grid-cols-[300px_1fr]">
-            <header class="border-b border-line bg-surface-2/60 p-6 sm:p-8 lg:border-b-0 lg:border-r">
-              <div class="mb-5 flex items-center justify-between gap-3">
-                <span
-                  class:list={[
-                    'flex h-12 w-12 items-center justify-center rounded-xl text-sm font-semibold tracking-tight',
-                    newest.current ? 'bg-ink text-on-ink' : 'bg-accent-soft text-accent',
-                  ]}
-                  aria-hidden="true"
-                >
-                  {monogram(g.client ?? g.company)}
-                </span>
-                {newest.current && <span class="status status-live">{t.current}</span>}
-              </div>
-              <p class="meta">{span}</p>
-              <h3 class="heading-2 mt-3 text-2xl">{g.client ?? g.company}</h3>
-              {g.client && (
-                <p class="mt-1.5 text-sm text-muted">
-                  {t.via} {g.company}
-                </p>
-              )}
-              <p class="mt-4 text-sm leading-relaxed">{newest.context[lang]}</p>
-
-              {multi && (
-                <div class="mt-6">
-                  <p class="meta flex items-center gap-2">
-                    <Icon name="award" class="h-4 w-4 text-accent" />
-                    {g.items.length} {t.roles}
+        <li class:list={['career-step', cur && 'is-current']}>
+          <span class="career-dot" aria-hidden="true" />
+          <article class:list={['reveal card overflow-hidden', cur && 'exp-current night']}>
+            {cur && <div class="grid-lines" aria-hidden="true" />}
+            {cur && <div class="exp-glow" aria-hidden="true" />}
+            <div class="grid lg:grid-cols-[300px_1fr]">
+              <header
+                class:list={[
+                  'border-b p-6 sm:p-8 lg:border-b-0 lg:border-r',
+                  cur ? 'border-night-line bg-night-2/50' : 'border-line bg-surface-2/60',
+                ]}
+              >
+                <div class="mb-5 flex items-center justify-between gap-3">
+                  <span class:list={['exp-mono', cur && 'is-current']} aria-hidden="true">
+                    {monogram(g.client ?? g.company)}
+                    {cur && <span class="exp-live" />}
+                  </span>
+                  {cur && <span class="status status-live">{t.current}</span>}
+                </div>
+                <p class="meta">{span}</p>
+                <h3 class:list={['heading-2 mt-3 text-2xl', cur && 'text-night-ink']}>{g.client ?? g.company}</h3>
+                {g.client && (
+                  <p class:list={['mt-1.5 text-sm', cur ? 'text-night-text' : 'text-muted']}>
+                    {t.via} {g.company}
                   </p>
-                  <ol class="relative mt-4 space-y-3 pl-5">
-                    <span class="absolute bottom-1.5 left-[3px] top-1.5 w-px bg-line-strong" aria-hidden="true" />
-                    {g.items.map((job, i) => (
-                      <li class="relative">
-                        <span
-                          class:list={['absolute -left-5 top-[5px] h-[7px] w-[7px] rounded-full', i === 0 ? 'bg-accent' : 'border border-line-strong bg-surface']}
-                          aria-hidden="true"
-                        />
-                        <p class:list={['text-sm leading-snug', i === 0 ? 'font-medium text-ink' : 'text-body']}>{shortRole(job.role[lang])}</p>
-                        <p class="meta">{years(job.period[lang])}</p>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
+                )}
+                <p class="mt-4 text-sm leading-relaxed">{newest.context[lang]}</p>
 
-              {g.client === 'Pacífico Seguros' && (
-                <a href={caseHref} class="link-arrow mt-6">
-                  <span>{t.readCase}</span>
-                  <Icon name="arrow-right" class="arrow h-4 w-4" />
-                </a>
-              )}
-            </header>
+                {multi && (
+                  <div class="mt-6">
+                    <p class="meta flex items-center gap-2">
+                      <Icon name="award" class="h-4 w-4 text-accent" />
+                      {g.items.length} {t.roles}
+                    </p>
+                    <ol class="relative mt-4 space-y-3 pl-5">
+                      <span class="absolute bottom-1.5 left-[3px] top-1.5 w-px bg-line-strong" aria-hidden="true" />
+                      {g.items.map((job, i) => (
+                        <li class="relative">
+                          <span
+                            class:list={['absolute -left-5 top-[5px] h-[7px] w-[7px] rounded-full', i === 0 ? 'bg-accent' : 'border border-line-strong bg-surface']}
+                            aria-hidden="true"
+                          />
+                          <p class:list={['text-sm leading-snug', i === 0 ? 'font-medium text-ink' : 'text-body']}>{shortRole(job.role[lang])}</p>
+                          <p class="meta">{years(job.period[lang])}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
 
-            <div class="divide-y divide-line">
-              {g.items.map((job, idx) => (
-                <div class="p-6 sm:p-8">
-                  <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div class="min-w-0">
-                      <h4 class="heading-3 text-lg">{job.role[lang]}</h4>
-                      <p class="meta mt-1.5">
-                        {job.period[lang]}
-                        {multi && idx > 0 && <> · {job.context[lang]}</>}
-                      </p>
-                    </div>
-                    {job.metric && (
-                      <div class="shrink-0 rounded-xl border border-line bg-surface-2/60 px-4 py-3 sm:text-right">
-                        <p class="kpi-value text-2xl text-ink">{loc(job.metric.value, lang)}</p>
-                        <p class="mt-1 text-xs text-muted">{job.metric.label[lang]}</p>
+                {g.client === 'Pacífico Seguros' && (
+                  <a href={caseHref} class="link-arrow mt-6">
+                    <span>{t.readCase}</span>
+                    <Icon name="arrow-right" class="arrow h-4 w-4" />
+                  </a>
+                )}
+              </header>
+
+              <div class:list={['divide-y', cur ? 'divide-night-line' : 'divide-line']}>
+                {g.items.map((job, idx) => (
+                  <div class="p-6 sm:p-8">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div class="min-w-0">
+                        <h4 class:list={['heading-3 text-lg', cur && 'text-night-ink']}>{job.role[lang]}</h4>
+                        <p class="meta mt-1.5">
+                          {job.period[lang]}
+                          {multi && idx > 0 && <> · {job.context[lang]}</>}
+                        </p>
                       </div>
-                    )}
+                      {job.metric && (
+                        <div class="shrink-0 rounded-xl border border-line bg-surface-2/60 px-4 py-3 sm:text-right">
+                          <p class="kpi-value text-2xl text-ink">{loc(job.metric.value, lang)}</p>
+                          <p class="mt-1 text-xs text-muted">{job.metric.label[lang]}</p>
+                        </div>
+                      )}
+                    </div>
+                    <ul class="mt-5 space-y-3">
+                      {job.highlights[lang].map((h) => (
+                        <li class="flex gap-3 text-[15px] leading-relaxed">
+                          <span
+                            class:list={['mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full', cur ? 'bg-night-accent' : 'bg-accent/70']}
+                            aria-hidden="true"
+                          />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="mt-5 flex flex-wrap gap-1.5">
+                      {job.stack.map((s) => (
+                        <span class:list={['chip', cur && 'chip-night']}>{stackLabel(s, lang)}</span>
+                      ))}
+                    </div>
                   </div>
-                  <ul class="mt-5 space-y-3">
-                    {job.highlights[lang].map((h) => (
-                      <li class="flex gap-3 text-[15px] leading-relaxed">
-                        <span class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div class="mt-5 flex flex-wrap gap-1.5">
-                    {job.stack.map((s) => (
-                      <span class="chip">{stackLabel(s, lang)}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </li>
       );
     })
   }
-</div>
+</ol>

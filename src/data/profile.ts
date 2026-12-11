@@ -47,6 +47,7 @@ export interface EducationItem {
   title: L;
   org: string;
   period: string;
+  honor?: L; // distinción académica, destacada como insignia
   lines?: L<string[]>;
 }
 
@@ -97,15 +98,22 @@ export const hero = {
   ] as { icon: IconName; label: L }[],
   role: {
     label: { es: 'Rol actual', en: 'Current role' } as L,
-    value: { es: 'Senior Engineer – Tech Lead', en: 'Senior Engineer – Tech Lead' } as L,
-    org: { es: 'Banco de Crédito del Perú · vía NTT DATA', en: 'Banco de Crédito del Perú · via NTT DATA' } as L,
+    // Espacios no separables: el cargo solo se parte después del guion ("Tech Lead" no se corta).
+    value: { es: 'Senior Engineer\u00a0– Tech\u00a0Lead', en: 'Senior Engineer\u00a0– Tech\u00a0Lead' } as L,
+    org: { es: 'Banco de Crédito del Perú', en: 'Banco de Crédito del Perú' } as L,
+    via: { es: 'vía NTT\u00a0DATA', en: 'via NTT\u00a0DATA' } as L,
   },
   // Ficha de la portada: sin idiomas (solo ubicación, colegiatura y formación).
   credentials: [
-    { label: { es: 'Ubicación', en: 'Location' }, value: { es: 'Lima, Perú', en: 'Lima, Peru' } },
-    { label: { es: 'Colegiatura', en: 'Chartered' }, value: { es: 'CIP N.º 373783', en: 'CIP No. 373783' } },
-    { label: { es: 'Formación', en: 'Education' }, value: { es: 'Ingeniería de Sistemas · Summa Cum Laude', en: 'Systems Engineering · Summa Cum Laude' } },
-  ] as { label: L; value: L }[],
+    { icon: 'map-pin', label: { es: 'Ubicación', en: 'Location' }, value: { es: 'Lima, Perú', en: 'Lima, Peru' } },
+    { icon: 'shield', label: { es: 'Colegiatura', en: 'Registration' }, value: { es: 'CIP N.º 373783', en: 'CIP No. 373783' } },
+    {
+      icon: 'graduation',
+      label: { es: 'Formación', en: 'Education' },
+      value: { es: 'Ingeniería de Sistemas', en: 'Systems Engineering' },
+      honor: { es: 'Summa Cum Laude', en: 'Summa Cum Laude' },
+    },
+  ] as { icon: IconName; label: L; value: L; honor?: L }[],
   degree: { es: 'Ingeniero de Sistemas', en: 'Systems Engineer' } as L,
   cip: 'CIP N.º 373783',
 };
@@ -777,9 +785,10 @@ export const education: EducationItem[] = [
     title: { es: 'Ingeniería de Sistemas', en: 'Systems Engineering' },
     org: 'Universidad Autónoma del Perú',
     period: '2019 – 2023',
+    honor: { es: 'Summa Cum Laude · Primer puesto', en: 'Summa Cum Laude · Top of class' },
     lines: {
-      es: ['Título profesional · Summa Cum Laude (Primer puesto)', 'Bachiller en Ingeniería de Sistemas'],
-      en: ['Professional degree · Summa Cum Laude (Top of class)', "Bachelor's in Systems Engineering"],
+      es: ['Título profesional', 'Bachiller en Ingeniería de Sistemas'],
+      en: ['Professional degree', "Bachelor's in Systems Engineering"],
     },
   },
 ];
@@ -844,7 +853,9 @@ export interface FlowStep {
 export interface Project {
   id: string;
   name: L;
-  tagline?: L; // una línea para el mosaico de la portada
+  tagline?: L; // una línea: qué resolvió (mosaico de la portada y fichas del portafolio)
+  headline?: L; // subtítulo en lenguaje simple (casos destacados)
+  story?: { challenge: L; solution: L; result: L }; // el reto, qué hice y el resultado
   short: L; // nombre corto para la línea de tiempo
   client: string;
   org: string;
@@ -865,6 +876,12 @@ export const projects: Project[] = [
   {
     id: 'pacifico-push',
     name: { es: 'Plataforma de notificaciones push — Mi Espacio Pacífico', en: 'Push notification platform — Mi Espacio Pacífico' },
+    headline: { es: 'Notificaciones push para la app de sus clientes', en: 'Push notifications for its customer app' },
+    story: {
+      challenge: { es: 'Avisar a sus clientes desde la app Mi Espacio Pacífico con una plataforma propia, moderna y segura.', en: 'Reach customers from the Mi Espacio Pacífico app with its own modern, secure platform.' },
+      solution: { es: 'Diseñé los servicios en Azure, los llevé a producción y migré a todos los clientes desde la solución anterior, sin cortar el servicio.', en: 'I designed the services on Azure, took them to production and moved every customer off the legacy solution with no downtime.' },
+      result: { es: 'Notificaciones, campañas masivas y canales de IA funcionando en producción.', en: 'Notifications, mass campaigns and AI channels running in production.' },
+    },
     short: { es: 'Canal digital de seguros', en: 'Digital insurance channel' },
     client: 'Pacífico Seguros',
     org: 'IDM Technology',
@@ -873,6 +890,7 @@ export const projects: Project[] = [
     sector: 'insurance',
     status: 'live',
     featured: true,
+    metric: { value: '8', label: { es: 'iniciativas en producción', en: 'initiatives in production' } },
     summary: {
       es: 'Servicios centrales con los que el canal de autoservicio de Pacífico Seguros notifica a sus clientes, sobre Azure y con el mismo ciclo de calidad y seguridad que el resto del ecosistema.',
       en: 'The core services Pacífico Seguros’ self-service channel uses to notify its customers, on Azure and under the same quality and security cycle as the rest of the ecosystem.',
@@ -894,6 +912,12 @@ export const projects: Project[] = [
   {
     id: 'interbank-core',
     name: { es: 'Core bancario — evolución del componente distribuido', en: 'Banking core — distributed component evolution' },
+    headline: { es: 'Evolución del core bancario', en: 'Banking core evolution' },
+    story: {
+      challenge: { es: 'Hacer evolucionar el core del banco sin perder el control regulatorio ni la coordinación con el mainframe.', en: 'Evolve the bank’s core without losing regulatory control or alignment with the mainframe.' },
+      solution: { es: 'Construí la evolución del componente distribuido, con controles antilavado (AML/PLAFT) y flujos de datos para los reportes regulatorios.', en: 'I built the evolution of the distributed component, with anti-money-laundering (AML/PLAFT) controls and data flows for regulatory reporting.' },
+      result: { es: 'Controles de cumplimiento auditables y pases a producción certificados.', en: 'Auditable compliance controls and certified production releases.' },
+    },
     short: { es: 'Core bancario', en: 'Banking core' },
     tagline: { es: 'Evolución del core distribuido con controles AML/PLAFT auditables.', en: 'Distributed core evolution with auditable AML/PLAFT controls.' },
     client: 'Interbank',
@@ -922,6 +946,12 @@ export const projects: Project[] = [
   {
     id: 'ey-taxtech',
     name: { es: 'Plataforma de Tax Technology (.NET)', en: 'Tax Technology platform (.NET)' },
+    headline: { es: 'Plataforma digital del área de impuestos', en: 'Digital platform for the tax practice' },
+    story: {
+      challenge: { es: 'Ordenar los servicios digitales y las automatizaciones del área de impuestos en una operación que pudiera crecer.', en: 'Bring the tax practice’s digital services and automations into one operation that could scale.' },
+      solution: { es: 'Diseñé la arquitectura central y un portal único en .NET, con RPA e IA integrados, control de accesos y monitoreo.', en: 'I designed the core architecture and a single .NET portal, with built-in RPA and AI, access control and monitoring.' },
+      result: { es: 'Un solo canal para los servicios digitales del área, con la automatización como parte del día a día.', en: 'One channel for the practice’s digital services, with automation built into daily work.' },
+    },
     short: { es: 'Tax Technology', en: 'Tax Technology' },
     tagline: { es: 'Plataforma .NET con RPA e IA para más de 600 usuarios.', en: '.NET platform with RPA and AI for 600+ users.' },
     client: 'Ernst & Young (EY)',
@@ -951,6 +981,12 @@ export const projects: Project[] = [
   {
     id: 'radar-ciudadano',
     name: { es: 'Radar Ciudadano — plataforma de atención municipal', en: 'Radar Ciudadano — municipal citizen-service platform' },
+    headline: { es: 'Radar Ciudadano: atención de reportes vecinales', en: 'Radar Ciudadano: citizen report management' },
+    story: {
+      challenge: { es: 'Que los municipios reciban, asignen y atiendan los reportes de los vecinos de forma ordenada y trazable.', en: 'Help municipalities receive, assign and resolve residents’ reports in an orderly, traceable way.' },
+      solution: { es: 'Construí la app móvil para el ciudadano y el portal web con el que el municipio gestiona cada reporte.', en: 'I built the citizen mobile app and the web portal the municipality uses to manage every report.' },
+      result: { es: 'Cada reporte con seguimiento de punta a punta, desde que se envía hasta que se atiende.', en: 'Every report tracked end to end, from submission to resolution.' },
+    },
     short: { es: 'Radar Ciudadano', en: 'Radar Ciudadano' },
     tagline: { es: 'App móvil y portal municipal con trazabilidad de punta a punta.', en: 'Mobile app and municipal portal with end-to-end traceability.' },
     client: 'Municipios de CDMX',
@@ -978,6 +1014,7 @@ export const projects: Project[] = [
   {
     id: 'ey-sunat',
     name: { es: 'Integración tributaria con SUNAT', en: 'SUNAT tax integration' },
+    tagline: { es: 'Validaciones tributarias automáticas, conectadas directamente con SUNAT.', en: 'Automated tax validations, connected directly to SUNAT.' },
     short: { es: 'Integración SUNAT', en: 'SUNAT integration' },
     client: 'Ernst & Young (EY)',
     org: 'Ernst & Young',
@@ -994,6 +1031,7 @@ export const projects: Project[] = [
   {
     id: 'brightcomms-b2b',
     name: { es: 'Modernización de plataforma B2B de e-commerce', en: 'B2B e-commerce platform modernization' },
+    tagline: { es: 'Una plataforma B2B renovada, con APIs documentadas y probadas.', en: 'A renewed B2B platform, with documented and tested APIs.' },
     short: { es: 'E-commerce B2B', en: 'B2B e-commerce' },
     client: 'Brightcomms',
     org: 'Brightcomms',
@@ -1009,6 +1047,7 @@ export const projects: Project[] = [
   {
     id: 'brightcomms-geo',
     name: { es: 'Procesamiento y analítica de datos geoespaciales', en: 'Geospatial data processing & analytics' },
+    tagline: { es: 'Mapas y segmentación con Machine Learning para operaciones de telecomunicaciones.', en: 'Machine-learning maps and segmentation for telecom operations.' },
     short: { es: 'Analítica geoespacial', en: 'Geospatial analytics' },
     client: 'Brightcomms',
     org: 'Brightcomms',
@@ -1024,6 +1063,7 @@ export const projects: Project[] = [
   {
     id: 'vendemax-dashboard',
     name: { es: 'Tablero operativo en tiempo real (tacómetro)', en: 'Real-time operations dashboard (tachometer)' },
+    tagline: { es: 'Las ventas y los pedidos del día, convertidos en indicadores al instante.', en: 'The day’s sales and orders, turned into live indicators.' },
     short: { es: 'Tablero en tiempo real', en: 'Real-time dashboard' },
     client: 'Vendemax',
     org: 'Grupo ITAAI',
@@ -1039,6 +1079,7 @@ export const projects: Project[] = [
   {
     id: 'vendemax-orders',
     name: { es: 'Plataforma web de pedidos en campo', en: 'Field ordering web platform' },
+    tagline: { es: 'Toma de pedidos en campo, conectada con la operación central.', en: 'Field order taking, connected to the central operation.' },
     short: { es: 'Pedidos en campo', en: 'Field orders' },
     client: 'Tortillas Mateo · Vendemax',
     org: 'Grupo ITAAI',
@@ -1054,6 +1095,7 @@ export const projects: Project[] = [
   {
     id: 'notaria',
     name: { es: 'Gestión de procesos notariales', en: 'Notarial process management' },
+    tagline: { es: 'Expedientes, documentos y clientes de la notaría en un solo sistema.', en: 'The notary’s case files, documents and clients in a single system.' },
     short: { es: 'Gestión notarial', en: 'Notary management' },
     client: 'Notaría en CDMX',
     org: 'Grupo ITAAI',
@@ -1069,6 +1111,7 @@ export const projects: Project[] = [
   {
     id: 'ippc',
     name: { es: 'Transformación digital institucional', en: 'Institutional digital transformation' },
+    tagline: { es: 'Procesos académicos y administrativos del instituto, digitalizados en la nube.', en: 'The institute’s academic and admin processes, digitized in the cloud.' },
     short: { es: 'Plataforma institucional', en: 'Institutional platform' },
     client: 'Instituto Peruano de Psicología Contextual',
     org: '',
@@ -1084,6 +1127,7 @@ export const projects: Project[] = [
   {
     id: 'iptc',
     name: { es: 'Plataforma web y automatización de procesos', en: 'Web platform & process automation' },
+    tagline: { es: 'Sitio institucional y procesos internos digitalizados, con entregas iterativas.', en: 'Institutional website and digitized internal processes, delivered iteratively.' },
     short: { es: 'Web y automatización', en: 'Web & automation' },
     client: 'Instituto Peruano de Terapias Conductuales',
     org: '',
@@ -1099,6 +1143,7 @@ export const projects: Project[] = [
   {
     id: 'ey-sapb1',
     name: { es: 'Automatización contable sobre SAP B1', en: 'Accounting automation on SAP B1' },
+    tagline: { es: 'Conciliaciones y validaciones contables automáticas sobre SAP B1.', en: 'Automated reconciliations and accounting checks on SAP B1.' },
     short: { es: 'Automatización SAP B1', en: 'SAP B1 automation' },
     client: 'Ernst & Young (EY)',
     org: 'Ernst & Young',
@@ -1114,6 +1159,7 @@ export const projects: Project[] = [
   {
     id: 'ey-eeff',
     name: { es: 'Automatización de estados financieros (EEFF)', en: 'Financial statements automation' },
+    tagline: { es: 'Estados financieros generados automáticamente, para cierres más rápidos.', en: 'Financial statements generated automatically, for faster closings.' },
     short: { es: 'Automatización EEFF', en: 'FS automation' },
     client: 'Ernst & Young (EY)',
     org: 'Tax Outsourcing Services',

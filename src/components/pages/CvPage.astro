@@ -142,7 +142,11 @@ const t = {
                   <span class="text-[11px] font-semibold uppercase tracking-wider text-accent">{ed.period}</span>
                 </div>
                 <p class="text-[12.5px] text-ink">{ed.org}</p>
-                {ed.lines && <p class="mt-0.5 text-[12px]">{ed.lines[lang].join(' · ')}</p>}
+                {(ed.lines || ed.honor) && (
+                  <p class="mt-0.5 text-[12px]">
+                    {[ed.lines?.[lang][0], ed.honor?.[lang], ...(ed.lines?.[lang].slice(1) ?? [])].filter(Boolean).join(' · ')}
+                  </p>
+                )}
               </div>
             ))
           }

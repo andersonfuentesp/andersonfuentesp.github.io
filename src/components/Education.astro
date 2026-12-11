@@ -25,6 +25,12 @@ const t = {
           <h3 class="heading-3 text-lg">{ed.title[lang]}</h3>
           <p class="mt-1 text-sm text-ink">{ed.org}</p>
           <p class="meta mt-1">{ed.period}</p>
+          {ed.honor && (
+            <p class="honor-badge mt-4">
+              <Icon name="award" class="h-4 w-4" />
+              {ed.honor[lang]}
+            </p>
+          )}
           {ed.lines && (
             <ul class="mt-4 space-y-2">
               {ed.lines[lang].map((line) => (

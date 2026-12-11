@@ -1,7 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import portrait from '../../assets/anderson-fuentes.jpg';
 import { contact, employers, hero, type Lang } from '../../data/profile';
 import { routeById } from '../../data/routes';
 
@@ -29,8 +27,8 @@ const links: [number, number][] = [
 ];
 
 const t = {
-  es: { cta1: 'Ver casos de estudio', cta2: 'Trayectoria', exp: 'Experiencia en', photo: 'Retrato de Anderson Fuentes' },
-  en: { cta1: 'View case studies', cta2: 'Career', exp: 'Experience with', photo: 'Portrait of Anderson Fuentes' },
+  es: { cta1: 'Ver casos de estudio', cta2: 'Trayectoria', exp: 'Experiencia en', card: 'Ficha profesional', current: 'Posición actual' },
+  en: { cta1: 'View case studies', cta2: 'Career', exp: 'Experience with', card: 'Professional profile', current: 'Current position' },
 }[lang];
 ---
 
@@ -107,36 +105,42 @@ const t = {
         </div>
       </div>
 
-      <!-- Ficha ejecutiva -->
-      <aside class="fade-up w-full rounded-2xl border border-night-line bg-night-2/80 p-3 backdrop-blur lg:max-w-[380px] lg:justify-self-end" style="--d:200ms">
-        <div class="grid grid-cols-[96px_1fr] items-center gap-4 sm:grid-cols-[120px_1fr] lg:grid-cols-1">
-          <Image
-            src={portrait}
-            alt={t.photo}
-            widths={[240, 400, 712]}
-            sizes="(min-width: 1024px) 356px, (min-width: 640px) 120px, 96px"
-            loading="eager"
-            fetchpriority="high"
-            class="aspect-square w-full rounded-xl object-cover"
-          />
-          <div class="lg:hidden">
-            <p class="text-lg font-semibold tracking-tight text-night-ink">Anderson Fuentes</p>
-            <p class="meta mt-1">{hero.degree[lang]} · {hero.cip}</p>
+      <!-- Ficha profesional: posición actual y credenciales (sin retrato: quien llega desde
+           LinkedIn ya vio la foto; aquí pesan más el rol y las credenciales) -->
+      <aside class="cover-card fade-up w-full lg:max-w-[400px] lg:justify-self-end" style="--d:200ms" aria-label={t.card}>
+        <div class="cover-card-glow" aria-hidden="true"></div>
+        <div class="flex items-center gap-4">
+          <span class="cover-mark" aria-hidden="true">
+            BCP
+            <span class="cover-live"></span>
+          </span>
+          <div class="min-w-0">
+            <p class="sr-only">{t.current}</p>
+            <p class="text-[1.15rem] font-semibold leading-snug tracking-tight text-night-ink">{hero.role.value[lang]}</p>
+            <p class="mt-1 text-[13.5px] leading-snug text-night-text">
+              {hero.role.org[lang]}<span class="hidden sm:inline"> · </span><span class="block sm:inline">{hero.role.via[lang]}</span>
+            </p>
           </div>
         </div>
-        <div class="mx-2 mt-5 rounded-xl border border-night-line bg-night-3/70 px-4 py-3.5 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.05)]">
-          <p class="text-[15px] font-semibold tracking-tight text-night-ink">{hero.role.value[lang]}</p>
-          <p class="mt-1 flex items-center gap-1.5 text-[13px] leading-snug text-night-text">
-            <Icon name="building" class="h-3.5 w-3.5 shrink-0 text-night-accent" />
-            {hero.role.org[lang]}
-          </p>
-        </div>
-        <dl class="grid grid-cols-2 gap-x-4 gap-y-4 px-2 pb-2 pt-5">
+        <dl class="mt-6 space-y-[1.1rem] border-t border-night-line pt-6">
           {
-            hero.credentials.map((c, i) => (
-              <div class:list={['min-w-0', i === hero.credentials.length - 1 && 'col-span-2']}>
-                <dt class="meta">{c.label[lang]}</dt>
-                <dd class="mt-1 text-[13px] leading-snug text-night-ink">{c.value[lang]}</dd>
+            hero.credentials.map((c) => (
+              <div class="flex items-center gap-3.5">
+                <span class="cover-fact-icon" aria-hidden="true">
+                  <Icon name={c.icon} class="h-[17px] w-[17px]" />
+                </span>
+                <div class="min-w-0">
+                  <dt class="meta">{c.label[lang]}</dt>
+                  <dd class="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[14px] leading-snug text-night-ink">
+                    {c.value[lang]}
+                    {c.honor && (
+                      <span class="cover-honor">
+                        <Icon name="award" class="h-3.5 w-3.5" />
+                        {c.honor[lang]}
+                      </span>
+                    )}
+                  </dd>
+                </div>
               </div>
             ))
           }

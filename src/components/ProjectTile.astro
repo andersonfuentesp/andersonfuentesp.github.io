@@ -1,5 +1,5 @@
 ---
-// Proyecto compacto: sector y año junto al icono, título, cliente y stack resumido.
+// Proyecto compacto: sector y año, título, qué resolvió en una línea, cliente y stack resumido.
 // "Ver detalle" abre un panel (ver Projects.astro) para no alterar la rejilla.
 import Icon from './Icon.astro';
 import { loc, sectorIcons, sectors, stackLabel, type Lang, type Project } from '../data/profile';
@@ -28,7 +28,11 @@ const client = p.org && !p.client.includes(p.org) ? `${p.client} · ${p.org}` : 
   </div>
 
   <h3 class="heading-3 mt-5 text-[17px] leading-snug">{p.name[lang]}</h3>
-  <p class="mt-1.5 text-sm text-muted">{p.client}</p>
+  {p.tagline && <p class="mt-2 text-[15px] leading-relaxed text-body">{p.tagline[lang]}</p>}
+  <p class="meta mt-3 flex items-center gap-1.5">
+    <Icon name="building" class="h-3.5 w-3.5 shrink-0" />
+    {p.client}
+  </p>
   {
     p.metric && (
       <p class="mt-3 flex items-baseline gap-2">
